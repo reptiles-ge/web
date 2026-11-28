@@ -3,9 +3,12 @@ import { describe, expect, it } from "vitest";
 import {
   localeShortLabel,
   type LocaleSwitchIndex,
+  packLocaleSwitchIndex,
   resolvePageContextFromIndex,
   speciesHrefFromIndex,
+  unpackLocaleSwitchIndex,
 } from "@/lib/localeSwitch";
+import { getLocaleSwitchIndex } from "@/lib/localeSwitchData";
 
 const index: LocaleSwitchIndex = {
   groupById: { "natrix-natrix": "snake", "testudo-graeca": "turtle" },
@@ -166,5 +169,26 @@ describe("localeShortLabel", () => {
     expect(localeShortLabel("en")).toBe("EN");
     expect(localeShortLabel("ru")).toBe("RU");
     expect(localeShortLabel("tr")).toBe("TR");
+  });
+});
+
+describe("packed locale switch index", () => {
+  it("unpacks to the index it was packed from", () => {
+    const built = getLocaleSwitchIndex([
+      { group: "snake", id: "macrovipera-lebetina", slug: "giurza" },
+      { group: "bird", id: "accipiter-gentilis", slug: "kori" },
+      { group: "turtle", id: "testudo-graeca", slug: "xmelis-kua" },
+    ]);
+    const packed = packLocaleSwitchIndex(built);
+    expect(packed.species).toEqual([
+      "7 macrovipera-lebetina giurza",
+      "1 accipiter-gentilis kori",
+      "9 testudo-graeca xmelis-kua",
+    ]);
+    const unpacked = unpackLocaleSwitchIndex(packed);
+    expect(unpacked).toEqual(built);
+    expect(Object.keys(unpacked.kaSlugById)).toEqual(
+      Object.keys(built.kaSlugById),
+    );
   });
 });

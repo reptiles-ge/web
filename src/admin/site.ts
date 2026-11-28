@@ -26,3 +26,9 @@ export async function fetchPageGroups(): Promise<PageGroup[]> {
   checkAdminResponse(response, "Page groups failed");
   return (await response.json()).data;
 }
+
+export async function fetchPendingCacheClear(): Promise<null | string> {
+  const response = await api.v1.admin.site["cache-clear"].$get();
+  checkAdminResponse(response, "Pending cache clear failed");
+  return (await response.json()).data.dueAt;
+}

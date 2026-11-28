@@ -25,7 +25,11 @@ export const catalog = new Hono<ApiEnv>()
       const { "x-locale": locale } = c.req.valid("header");
       const { cursor, limit, page, sort, view, ...filters } =
         c.req.valid("query");
-      const rows = await readLocalizedCatalog(c.env.DB, locale, view);
+      const rows = await readLocalizedCatalog(
+        c.env.DB,
+        locale,
+        view === "slugs" ? "card" : view,
+      );
       const index = rows.map((row) => row.index);
       const entryById = new Map(rows.map((row) => [row.index.id, row.entry]));
       const matches = sortCatalog(filterCatalog(index, filters), sort, locale);
@@ -39,9 +43,18 @@ export const catalog = new Hono<ApiEnv>()
         }
       }
       const end = limit === undefined ? matches.length : start + limit;
-      const data = matches
+      const entries = matches
         .slice(start, end)
         .map((entry) => entryById.get(entry.id)!);
+      const data =
+        view === "slugs"
+          ? entries.map(({ group, id, slug, slugAliases }) => ({
+              group,
+              id,
+              slug,
+              slugAliases: slugAliases ?? [],
+            }))
+          : entries;
       const nextCursor =
         end < matches.length ? (matches[end - 1]?.id ?? null) : null;
       c.header("Cache-Control", PUBLIC_CACHE);

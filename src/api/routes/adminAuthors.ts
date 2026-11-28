@@ -13,10 +13,10 @@ import {
   writeAuthor,
   writeAuthorTexts,
 } from "../db/authors";
-import { inBackground } from "../lib/background";
 import { NO_STORE } from "../lib/cache";
 import { ApiError } from "../lib/errors";
 import { clearCaches, ensureSiteRevalidated } from "../lib/revalidateSite";
+import { scheduleCacheClear } from "../lib/scheduledCacheClear";
 import { validate } from "../lib/validate";
 import { rateLimitAdmin } from "../middleware/rateLimitAdmin";
 import { requireAdmin } from "../middleware/requireAdmin";
@@ -118,7 +118,7 @@ export const adminAuthors = new Hono<ApiEnv>()
       }
       const record = checked.data as AuthorRecord;
       await writeAuthorTexts(c.env.DB, record);
-      inBackground(c, clearCaches(c.env));
+      await scheduleCacheClear(c.env);
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { id } }, 200);
     },
@@ -153,7 +153,7 @@ export const adminAuthors = new Hono<ApiEnv>()
         );
       }
       await writeAuthor(c.env.DB, author);
-      inBackground(c, clearCaches(c.env));
+      await scheduleCacheClear(c.env);
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { id } }, 200);
     },

@@ -19,6 +19,7 @@ import {
   catalogFullResponse,
   catalogPhotosResponse,
   catalogQuizResponse,
+  catalogSlugsResponse,
   contributorListResponse,
   contributorResponse,
   errorResponse,
@@ -70,6 +71,8 @@ describe("documented response schemas", () => {
       );
       const quiz = await getJson("/v1/catalog?view=quiz", locale);
       expectValid(catalogQuizResponse, quiz.body, `catalog quiz ${locale}`);
+      const slugs = await getJson("/v1/catalog?view=slugs", locale);
+      expectValid(catalogSlugsResponse, slugs.body, `catalog slugs ${locale}`);
     }
   });
 
@@ -222,6 +225,7 @@ describe("documented response schemas", () => {
     expectValid(catalogCardResponse, RESPONSE_EXAMPLES.catalogCard, "card");
     expectValid(catalogFullResponse, RESPONSE_EXAMPLES.catalogFull, "full");
     expectValid(catalogQuizResponse, RESPONSE_EXAMPLES.catalogQuiz, "quiz");
+    expectValid(catalogSlugsResponse, RESPONSE_EXAMPLES.catalogSlugs, "slugs");
     expectValid(
       catalogPhotosResponse,
       RESPONSE_EXAMPLES.catalogPhotos,

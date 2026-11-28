@@ -17,12 +17,12 @@ import {
   setNewsStatus,
   writeNewsCopy,
 } from "../db/newsWrite";
-import { inBackground } from "../lib/background";
 import { NO_STORE } from "../lib/cache";
 import { REGION_IDS } from "../lib/catalogFilter";
 import { ApiError } from "../lib/errors";
 import { newsCopyIssues } from "../lib/newsCopy";
 import { clearCaches, ensureSiteRevalidated } from "../lib/revalidateSite";
+import { scheduleCacheClear } from "../lib/scheduledCacheClear";
 import { stableJson } from "../lib/stableJson";
 import { validate } from "../lib/validate";
 import { rateLimitAdmin } from "../middleware/rateLimitAdmin";
@@ -197,7 +197,7 @@ export const adminNews = new Hono<ApiEnv>()
         }
         throw error;
       }
-      inBackground(c, clearCaches(c.env));
+      await scheduleCacheClear(c.env);
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { id: slug, status, version } }, 200);
     },
