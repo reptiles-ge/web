@@ -96,8 +96,9 @@ describe("DraftsPage", () => {
 
   it("merges the selected ready drafts and reports the ones it could not", async () => {
     vi.mocked(mergeDrafts).mockResolvedValue({
+      cacheClearAt: null,
       results: [{ draftId: 2, speciesId: "x", status: "approved", version: 4 }],
-      revalidated: false,
+      scheduled: false,
     });
     render(<DraftsPage onSessionExpired={vi.fn()} />);
     const ready = (await screen.findByText("#2")).closest("tr")!;
@@ -116,7 +117,7 @@ describe("DraftsPage", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "The site cache could not be cleared. Use Clear species cache.",
+        "The site cache clear could not be scheduled. Use Clear species cache.",
       ),
     ).toBeInTheDocument();
     expect(mergeDrafts).toHaveBeenCalledExactlyOnceWith([2]);
@@ -128,6 +129,7 @@ describe("DraftsPage", () => {
 
   it("lists drafts a bulk merge skipped", async () => {
     vi.mocked(mergeDrafts).mockResolvedValue({
+      cacheClearAt: null,
       results: [
         {
           code: "version_conflict",
@@ -136,7 +138,7 @@ describe("DraftsPage", () => {
           status: "failed",
         },
       ],
-      revalidated: true,
+      scheduled: true,
     });
     render(<DraftsPage onSessionExpired={vi.fn()} />);
     const ready = (await screen.findByText("#2")).closest("tr")!;

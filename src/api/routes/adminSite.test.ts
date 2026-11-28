@@ -7,6 +7,11 @@ import { SITE_PAGE_GROUPS } from "@/lib/sitePageGroups";
 import type { ApiBindings } from "../env";
 
 import { app } from "../app";
+import {
+  readPendingCacheClear,
+  recordPendingCacheClear,
+} from "../db/pendingCacheClear";
+import { CACHE_CLEAR_QUIET_MS } from "../lib/scheduledCacheClear";
 import { adminSessionHeaders } from "../testing/adminSession";
 import { type ErrorBody, requestJson } from "../testing/request";
 import { createSpeciesTestDatabase } from "../testing/sqliteDatabase";
@@ -168,6 +173,44 @@ describe("POST /v1/admin/site/revalidate", () => {
     const response = await app.request("/v1/docs/openapi.json", {}, env);
     const document = (await response.json()) as { paths: object };
     expect(Object.keys(document.paths).join()).not.toContain("/admin/site");
+  });
+});
+
+describe("GET /v1/admin/site/cache-clear", () => {
+  it("answers when the scheduled cache clear runs, or null", async () => {
+    const headers = await adminSessionHeaders(sqlite);
+    const none = await requestJson<{ data: { dueAt: null | string } }>(
+      "/v1/admin/site/cache-clear",
+      env,
+      { headers },
+    );
+    expect(none.response.status).toBe(200);
+    expect(none.response.headers.get("Cache-Control")).toBe("no-store");
+    expect(none.body.data.dueAt).toBeNull();
+    const at = Date.UTC(2026, 10, 29, 10, 0, 0);
+    await recordPendingCacheClear(env.DB, at);
+    const pending = await requestJson<{ data: { dueAt: null | string } }>(
+      "/v1/admin/site/cache-clear",
+      env,
+      { headers },
+    );
+    expect(pending.body.data.dueAt).toBe(
+      new Date(at + CACHE_CLEAR_QUIET_MS).toISOString(),
+    );
+  });
+
+  it("refuses everyone but admins", async () => {
+    const { response } = await requestJson("/v1/admin/site/cache-clear", env);
+    expect(response.status).toBe(401);
+  });
+});
+
+describe("Clear cache and a scheduled clear", () => {
+  it("drops the scheduled clear once the whole cache is cleared", async () => {
+    await recordPendingCacheClear(env.DB, Date.now() - 60_000);
+    const { response } = await revalidate(await signedIn());
+    expect(response.status).toBe(200);
+    expect(await readPendingCacheClear(env.DB)).toBeNull();
   });
 });
 

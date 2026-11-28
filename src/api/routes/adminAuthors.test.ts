@@ -6,6 +6,7 @@ import type { AuthorRecord } from "../db/authors";
 import type { ApiBindings } from "../env";
 
 import { app } from "../app";
+import { readPendingCacheClear } from "../db/pendingCacheClear";
 import { authorRecordSchema } from "../schemas/authors";
 import {
   ADMIN_SESSION_COOKIE,
@@ -190,14 +191,11 @@ describe("PUT /v1/admin/authors/:id", () => {
     expect(later.updated_at! > "2026-01-01T00:00:00.000Z").toBe(true);
   });
 
-  it("revalidates the contributor, species and news pages after a write", async () => {
+  it("schedules a cache clear after a write instead of clearing at once", async () => {
     const { body } = await getAuthor("charles-j-sharp");
     expect((await put("charles-j-sharp", body.data)).response.status).toBe(200);
-    expect(siteFetch).toHaveBeenCalledTimes(1);
-    const [request] = siteFetch.mock.calls[0]!;
-    expect(request.url).toBe("https://reptiles.ge/api/revalidate");
-    expect(request.headers.get("Authorization")).toBe("Bearer site-secret");
-    expect(request.body).toBeNull();
+    expect(siteFetch).not.toHaveBeenCalled();
+    expect(await readPendingCacheClear(env.DB)).not.toBeNull();
   });
 
   it("refuses an alias that belongs to another author", async () => {
@@ -614,8 +612,8 @@ describe("POST /v1/admin/authors/:id/texts", () => {
     expect(authorDates(ID).updated_at! > "2026-09-16T13:17:00.000Z").toBe(true);
     expect(authorDates(ID).published_at).toBe("2026-09-16T13:17:00.000Z");
     expect(linkedMedia(ID)).toBeGreaterThan(0);
-    expect(siteFetch).toHaveBeenCalledTimes(1);
-    expect(await sentBody()).toBeNull();
+    expect(siteFetch).not.toHaveBeenCalled();
+    expect(await readPendingCacheClear(env.DB)).not.toBeNull();
   });
 
   it("refuses invalid texts and unknown authors", async () => {

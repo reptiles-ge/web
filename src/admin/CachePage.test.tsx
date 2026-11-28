@@ -5,17 +5,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SITE_PAGE_GROUPS } from "@/lib/sitePageGroups";
 
 import { CachePage } from "./CachePage";
-import { clearPageGroupCache, fetchPageGroups } from "./site";
+import {
+  clearPageGroupCache,
+  fetchPageGroups,
+  fetchPendingCacheClear,
+} from "./site";
 import { SessionExpiredError } from "./species";
 
 vi.mock("./site", () => ({
   clearPageGroupCache: vi.fn(),
   fetchPageGroups: vi.fn(),
+  fetchPendingCacheClear: vi.fn(),
 }));
 
 beforeEach(() => {
   vi.mocked(fetchPageGroups).mockReset().mockResolvedValue(SITE_PAGE_GROUPS);
   vi.mocked(clearPageGroupCache).mockReset();
+  vi.mocked(fetchPendingCacheClear).mockReset().mockResolvedValue(null);
 });
 
 async function clearRow(label: string) {
@@ -33,6 +39,22 @@ async function clearRow(label: string) {
 }
 
 describe("CachePage", () => {
+  it("says when a scheduled cache clear will run", async () => {
+    vi.mocked(fetchPendingCacheClear).mockResolvedValue(
+      "2026-11-29T10:15:00.000Z",
+    );
+    render(<CachePage onSessionExpired={vi.fn()} />);
+    expect(
+      await screen.findByText(/Recent changes reach the site by 14:15/),
+    ).toBeInTheDocument();
+  });
+
+  it("shows no notice without a scheduled clear", async () => {
+    render(<CachePage onSessionExpired={vi.fn()} />);
+    expect(await screen.findByText("About")).toBeInTheDocument();
+    expect(screen.queryByText(/Recent changes reach the site/)).toBeNull();
+  });
+
   it("lists every page group with its routes", async () => {
     render(<CachePage onSessionExpired={vi.fn()} />);
     expect(await screen.findByText("About")).toBeInTheDocument();

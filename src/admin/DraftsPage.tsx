@@ -14,6 +14,7 @@ import { useState } from "react";
 import { AdminLink } from "./AdminLink";
 import { AdminListView } from "./AdminListView";
 import { SessionExpiredError } from "./adminResponse";
+import { formatClearTime } from "./cacheClearTime";
 import {
   type AdminDraft,
   DRAFT_STATUS_COLORS,
@@ -48,7 +49,7 @@ export function DraftsPage({
   async function mergeSelected() {
     setMerging(true);
     try {
-      const { results, revalidated } = await mergeDrafts(
+      const { cacheClearAt, results, scheduled } = await mergeDrafts(
         selected.toSorted((a, b) => a - b),
       );
       const failed = results.filter(
@@ -62,9 +63,13 @@ export function DraftsPage({
           `Not merged: ${failed.map((result) => `#${result.draftId} (${result.message})`).join(", ")}`,
         );
       }
-      if (!revalidated) {
+      if (!scheduled) {
         void messages.warning(
-          "The site cache could not be cleared. Use Clear species cache.",
+          "The site cache clear could not be scheduled. Use Clear species cache.",
+        );
+      } else if (cacheClearAt) {
+        void messages.info(
+          `The site shows the changes by ${formatClearTime(cacheClearAt)}.`,
         );
       }
       setSelected([]);

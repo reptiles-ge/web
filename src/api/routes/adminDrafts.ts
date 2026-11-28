@@ -7,7 +7,7 @@ import { listDrafts, readDraft } from "../db/speciesDrafts";
 import { readSpeciesRecord } from "../db/speciesWrite";
 import { NO_STORE } from "../lib/cache";
 import { ApiError, type ApiErrorCode } from "../lib/errors";
-import { clearCaches } from "../lib/revalidateSite";
+import { scheduleCacheClear } from "../lib/scheduledCacheClear";
 import {
   approveSpeciesDraft,
   pendingSpeciesDraft,
@@ -63,9 +63,10 @@ export const adminDrafts = new Hono<ApiEnv>()
           ),
         ),
       ];
-      const revalidated = species.length === 0 || (await clearCaches(c.env));
+      const cacheClearAt =
+        species.length === 0 ? null : await scheduleCacheClear(c.env);
       c.header("Cache-Control", NO_STORE);
-      return c.json({ data: { results, revalidated } }, 200);
+      return c.json({ data: { cacheClearAt, results } }, 200);
     },
   )
   .post(
@@ -84,7 +85,7 @@ export const adminDrafts = new Hono<ApiEnv>()
         draft,
         c.var.user!.name,
       ).then(async (version) => ({
-        revalidated: await clearCaches(c.env),
+        cacheClearAt: await scheduleCacheClear(c.env),
         speciesId: draft.speciesId,
         status: "approved" as const,
         version,

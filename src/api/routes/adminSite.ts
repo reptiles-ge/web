@@ -8,6 +8,7 @@ import { readSpeciesIdsRevisedSince } from "../db/species";
 import { NO_STORE } from "../lib/cache";
 import { ApiError } from "../lib/errors";
 import { clearCaches, ensureSiteRevalidated } from "../lib/revalidateSite";
+import { readCacheClearDueAt } from "../lib/scheduledCacheClear";
 import { validate } from "../lib/validate";
 import { rateLimitAdmin } from "../middleware/rateLimitAdmin";
 import { requireAdmin } from "../middleware/requireAdmin";
@@ -18,6 +19,10 @@ import { sitePageGroupParam } from "../schemas/common";
 const REVISED_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 export const adminSite = new Hono<ApiEnv>()
+  .get("/cache-clear", requireAdmin, async (c) => {
+    c.header("Cache-Control", NO_STORE);
+    return c.json({ data: { dueAt: await readCacheClearDueAt(c.env) } }, 200);
+  })
   .get("/pages", requireAdmin, (c) => {
     c.header("Cache-Control", NO_STORE);
     return c.json(

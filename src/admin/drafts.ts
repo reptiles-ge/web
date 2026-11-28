@@ -73,7 +73,8 @@ export async function mergeDraft(id: number) {
 
 export async function mergeDrafts(ids: number[]) {
   const results: DraftMergeResult[] = [];
-  let revalidated = true;
+  let cacheClearAt: null | string = null;
+  let scheduled = true;
   for (const draftIds of adminBatches(ids)) {
     const response = await api.v1.admin.drafts.merge.$post({
       json: { draftIds },
@@ -81,9 +82,11 @@ export async function mergeDrafts(ids: number[]) {
     if (!responseOk(response)) throw await decisionError(response);
     const { data } = await response.json();
     results.push(...data.results);
-    revalidated &&= data.revalidated;
+    const merged = data.results.some((result) => result.status === "approved");
+    if (merged && !data.cacheClearAt) scheduled = false;
+    cacheClearAt = data.cacheClearAt ?? cacheClearAt;
   }
-  return { results, revalidated };
+  return { cacheClearAt, results, scheduled };
 }
 
 export async function rejectDraft(id: number) {

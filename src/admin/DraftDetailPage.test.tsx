@@ -91,7 +91,7 @@ describe("DraftDetailPage", () => {
 
   it("merges after confirmation and reloads", async () => {
     vi.mocked(mergeDraft).mockResolvedValue({
-      revalidated: true,
+      cacheClearAt: "2026-11-29T10:15:00.000Z",
       speciesId: "macrovipera-lebetina",
       status: "approved",
       version: 4,
@@ -101,15 +101,15 @@ describe("DraftDetailPage", () => {
     expect(mergeDraft).toHaveBeenCalledExactlyOnceWith(4);
     expect(
       await screen.findByText(
-        "Merged as version 4. The species page is refreshed.",
+        "Merged as version 4. The site shows it by 14:15.",
       ),
     ).toBeInTheDocument();
     await vi.waitFor(() => expect(fetchDraft).toHaveBeenCalledTimes(2));
   });
 
-  it("warns when the merge could not clear the cache", async () => {
+  it("warns when the merge could not schedule the cache clear", async () => {
     vi.mocked(mergeDraft).mockResolvedValue({
-      revalidated: false,
+      cacheClearAt: null,
       speciesId: "macrovipera-lebetina",
       status: "approved",
       version: 4,
@@ -118,7 +118,7 @@ describe("DraftDetailPage", () => {
     await confirm("Merge", "Merge this draft?");
     expect(
       await screen.findByText(
-        "Merged as version 4, but the site cache could not be cleared. Use Clear cache on the species.",
+        "Merged as version 4, but the site cache clear could not be scheduled. Use Clear cache on the species.",
       ),
     ).toBeInTheDocument();
   });
