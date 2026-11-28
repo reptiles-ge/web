@@ -52,7 +52,7 @@ describe("getSpeciesProfile", () => {
     const profile = await getSpeciesProfile("macrovipera-lebetina", "ka");
     requests.stop();
     expect(requests.urls).toEqual([
-      "https://api.reptiles.ge/v1/catalog?view=slugs",
+      "https://api.reptiles.ge/v1/catalog?view=card",
       "https://api.reptiles.ge/v1/species/giurza",
     ]);
     expect(profile?.species.id).toBe("macrovipera-lebetina");

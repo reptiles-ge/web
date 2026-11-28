@@ -9,7 +9,7 @@ import { publishedSpeciesSlugRows } from "@/lib/speciesSlugTable";
 export const getLiveLocaleSwitchIndex = cache(
   async (): Promise<LocaleSwitchIndex> => {
     try {
-      return getLocaleSwitchIndex(await getSpeciesCatalog("ka", "slugs"));
+      return getLocaleSwitchIndex(await getSpeciesCatalog("ka", "card"));
     } catch (error) {
       console.error(
         "Locale switch index fell back to the build-time slug table",

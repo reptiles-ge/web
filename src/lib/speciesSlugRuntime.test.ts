@@ -96,7 +96,7 @@ describe("species slug maps from the live catalog", () => {
     const first = await getSpeciesSlugMaps();
     requests.stop();
     expect(requests.urls).toEqual([
-      "https://api.reptiles.ge/v1/catalog?view=slugs",
+      "https://api.reptiles.ge/v1/catalog?view=card",
     ]);
     expect(first.kaSlugById["macrovipera-lebetina"]).toBe("giurza");
     expect(await resolveLiveSpeciesIdInHub("snakes", "giurza")).toBe(
