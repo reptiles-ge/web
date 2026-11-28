@@ -48,9 +48,7 @@ export function DraftsPage({
   async function mergeSelected() {
     setMerging(true);
     try {
-      const { results, revalidated } = await mergeDrafts(
-        selected.toSorted((a, b) => a - b),
-      );
+      const results = await mergeDrafts(selected.toSorted((a, b) => a - b));
       const failed = results.filter(
         (result): result is Extract<DraftMergeResult, { status: "failed" }> =>
           result.status === "failed",
@@ -62,9 +60,9 @@ export function DraftsPage({
           `Not merged: ${failed.map((result) => `#${result.draftId} (${result.message})`).join(", ")}`,
         );
       }
-      if (!revalidated) {
-        void messages.warning(
-          "The site cache could not be cleared. Use Clear species cache.",
+      if (merged > 0) {
+        void messages.info(
+          "The site shows the changes after Clear species cache.",
         );
       }
       setSelected([]);

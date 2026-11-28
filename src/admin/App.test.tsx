@@ -24,6 +24,7 @@ vi.mock("./site", () => ({
   clearPageGroupCache: vi.fn(),
   clearSiteCache: vi.fn(),
   fetchPageGroups: vi.fn(async () => []),
+  fetchPendingCacheClear: vi.fn(async () => null),
 }));
 
 vi.mock("./ratings", () => ({

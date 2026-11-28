@@ -33,6 +33,7 @@ import { apiOrigin } from "@/lib/apiClient";
 import { getFooterData } from "@/lib/footerData";
 import { kaMetaDescriptionOverride } from "@/lib/kaMetaDescriptionOverrides";
 import { getLiveLocaleSwitchIndex } from "@/lib/liveLocaleSwitchIndex";
+import { packLocaleSwitchIndex } from "@/lib/localeSwitch";
 import { getNavbarData } from "@/lib/navbarData";
 import { newsFeedUrl } from "@/lib/newsFeed";
 import { localePath, siteGraphJsonLd } from "@/lib/site";
@@ -75,7 +76,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <RootDocument feedUrl={newsFeedUrl(locale)} locale={locale}>
       <IntlProvider locale={locale} messages={messages}>
-        <LocaleSwitchProvider index={switchIndex}>
+        <LocaleSwitchProvider index={packLocaleSwitchIndex(switchIndex)}>
           <JsonLd data={siteGraphJsonLd(locale, siteDescription)} />
           <SkipLink label={t("skipToContent")} />
           <NavigationProgress />

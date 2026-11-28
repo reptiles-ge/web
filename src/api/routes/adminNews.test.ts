@@ -9,6 +9,7 @@ import type { ApiBindings } from "../env";
 import { NEWS_ARTICLES } from "../../../tests/fixtures/newsArticlesSnapshot";
 import { app } from "../app";
 import { readNewsRecords } from "../db/news";
+import { readPendingCacheClear } from "../db/pendingCacheClear";
 import {
   ADMIN_SESSION_COOKIE,
   adminSessionHeaders,
@@ -173,7 +174,7 @@ describe("POST /v1/admin/news", () => {
 });
 
 describe("POST /v1/admin/news/:slug/status", () => {
-  it("publishes a draft, revalidates the site and serves it", async () => {
+  it("publishes a draft, schedules a cache clear and serves it", async () => {
     await create();
     const { body, response } = await publish(article.id, 1);
     expect(response.status).toBe(200);
@@ -188,8 +189,8 @@ describe("POST /v1/admin/news/:slug/status", () => {
     );
     expect(served.response.status).toBe(200);
     expect(served.body.data.title).toBe(article.copy.ka.title);
-    const [request] = siteFetch.mock.calls[0]!;
-    expect(request.body).toBeNull();
+    expect(siteFetch).not.toHaveBeenCalled();
+    expect(await readPendingCacheClear(env.DB)).not.toBeNull();
     expect(
       sqlite
         .prepare("SELECT version, source FROM news_revisions ORDER BY version")

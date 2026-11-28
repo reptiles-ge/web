@@ -260,6 +260,22 @@ export const RESPONSE_EXAMPLES = {
     total: 145,
     view: "quiz",
   },
+  catalogSlugs: {
+    data: [
+      {
+        group: levantineViper.group,
+        id: levantineViper.id,
+        slug: levantineViper.slug,
+        slugAliases: [],
+      },
+    ],
+    facets: catalogFacets,
+    locale: "en",
+    nextCursor: null,
+    stats: catalogStats,
+    total: 145,
+    view: "slugs",
+  },
   contributor: {
     data: {
       affiliations: ["borjomi-kharagauli-national-park"],

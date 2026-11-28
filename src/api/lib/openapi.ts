@@ -294,7 +294,7 @@ const OPERATIONS: Operation[] = [
   },
   {
     description:
-      "Published species with groups, habitats and lookalike ids. Use `card` for lists and cards, `photos` for photo credits (the card fields plus the gallery), `quiz` for identification quizzes (the card fields plus identification, facts and gallery), and `full` only when you need every text, for example to build a search index. Filter with `group`, `danger`, `habitat`, `region` and `q`, and order with `sort`. Pagination is optional: pass `limit`, then either `page` for a numbered page or each response's `nextCursor` as `cursor` until it is `null`. `total` counts every match; `facets` count the matches for each filter value and `stats` sum over every match, so a page never needs the whole catalog for its counts.",
+      "Published species with groups, habitats and lookalike ids. Use `card` for lists and cards, `photos` for photo credits (the card fields plus the gallery), `quiz` for identification quizzes (the card fields plus identification, facts and gallery), `slugs` for links and redirects (only `id`, `group`, `slug` and `slugAliases`), and `full` only when you need every text, for example to build a search index. Filter with `group`, `danger`, `habitat`, `region` and `q`, and order with `sort`. Pagination is optional: pass `limit`, then either `page` for a numbered page or each response's `nextCursor` as `cursor` until it is `null`. `total` counts every match; `facets` count the matches for each filter value and `stats` sum over every match, so a page never needs the whole catalog for its counts.",
     errors: [400],
     header: localeHeader,
     method: "get",
@@ -320,6 +320,10 @@ const OPERATIONS: Operation[] = [
           summary: "quiz view, one species shown and shortened",
           value: RESPONSE_EXAMPLES.catalogQuiz,
         },
+        slugs: {
+          summary: "slugs view, one species shown",
+          value: RESPONSE_EXAMPLES.catalogSlugs,
+        },
       },
       schema: {
         discriminator: { propertyName: "view" },
@@ -328,6 +332,7 @@ const OPERATIONS: Operation[] = [
           ref("CatalogFullResponse"),
           ref("CatalogPhotosResponse"),
           ref("CatalogQuizResponse"),
+          ref("CatalogSlugsResponse"),
         ],
       },
     },

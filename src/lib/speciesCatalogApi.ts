@@ -7,6 +7,7 @@ import type {
   CatalogFullSpecies,
   CatalogPhotoSpecies,
   CatalogQuizSpecies,
+  CatalogSlugSpecies,
 } from "@/data/speciesCatalogTypes";
 
 import { type AppLocale, routing } from "@/i18n/routing";
@@ -21,9 +22,11 @@ type CatalogEntries<View extends CatalogView> = View extends "full"
     ? CatalogQuizSpecies[]
     : View extends "photos"
       ? CatalogPhotoSpecies[]
-      : CatalogCard[];
+      : View extends "slugs"
+        ? CatalogSlugSpecies[]
+        : CatalogCard[];
 
-type CatalogView = "card" | "full" | "photos" | "quiz";
+type CatalogView = "card" | "full" | "photos" | "quiz" | "slugs";
 
 const VENOMOUS_SNAKE_LIMIT = 20;
 

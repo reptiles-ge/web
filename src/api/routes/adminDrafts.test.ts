@@ -43,7 +43,7 @@ async function decide(
 ) {
   return requestJson<
     ErrorBody & {
-      data: { revalidated: boolean; speciesId: string; version: number };
+      data: { speciesId: string; version: number };
     }
   >(`/v1/admin/drafts/${draftId}/${action}`, env, {
     headers: headers ?? (await signedIn()),
@@ -260,14 +260,13 @@ describe("GET /v1/admin/drafts/:draftId", () => {
 });
 
 describe("POST /v1/admin/drafts/:draftId/merge", () => {
-  it("saves the draft as a new version, then clears the species cache", async () => {
+  it("saves the draft as a new version and leaves every cache alone", async () => {
     const draftId = await propose((record) => {
       record.base.overview = "AI overview";
     });
     const { body, response } = await decide(draftId, "merge");
     expect(response.status).toBe(200);
     expect(body.data).toEqual({
-      revalidated: true,
       speciesId: ID,
       status: "approved",
       version: 2,
@@ -281,8 +280,13 @@ describe("POST /v1/admin/drafts/:draftId/merge", () => {
     expect(
       sqlite.prepare("SELECT status, decided_by FROM species_drafts").all(),
     ).toEqual([{ decided_by: "Admin", status: "approved" }]);
-    expect(siteFetch).toHaveBeenCalledOnce();
-    expect(siteFetch.mock.calls[0]![0].body).toBeNull();
+    expect(siteFetch).not.toHaveBeenCalled();
+    expect(
+      sqlite.prepare("SELECT COUNT(*) AS n FROM pending_cache_clear").get(),
+    ).toEqual({ n: 0 });
+    expect(
+      sqlite.prepare("SELECT generation FROM api_cache_generation").get(),
+    ).toEqual({ generation: 0 });
   });
 
   it("merges a draft saved before classification fields with the live values", async () => {
@@ -310,17 +314,6 @@ describe("POST /v1/admin/drafts/:draftId/merge", () => {
       featured: before.featured,
       order: before.order,
     });
-  });
-
-  it("reports a merge whose cache clear failed without undoing it", async () => {
-    siteFetch.mockResolvedValue(new Response(null, { status: 500 }));
-    const draftId = await propose((record) => {
-      record.base.overview = "AI overview";
-    });
-    const { body, response } = await decide(draftId, "merge");
-    expect(response.status).toBe(200);
-    expect(body.data.revalidated).toBe(false);
-    expect((await live()).version).toBe(2);
   });
 
   it("keeps the live field records and range map when merging a draft saved without them", async () => {
@@ -382,7 +375,7 @@ describe("POST /v1/admin/drafts/:draftId/merge", () => {
     expect(again.response.status).toBe(400);
     expect(again.body.error.message).toBe("Draft is already approved");
     expect((await live()).version).toBe(2);
-    expect(siteFetch).toHaveBeenCalledOnce();
+    expect(siteFetch).not.toHaveBeenCalled();
   });
 
   it("refuses a stale draft and leaves the live record alone", async () => {
@@ -473,7 +466,6 @@ describe("POST /v1/admin/drafts/merge", () => {
       ErrorBody & {
         data: {
           results: Array<Record<string, unknown>>;
-          revalidated: boolean;
         };
       }
     >("/v1/admin/drafts/merge", env, {
@@ -486,7 +478,7 @@ describe("POST /v1/admin/drafts/merge", () => {
     });
   }
 
-  it("merges each draft, reports the ones it could not, and clears the cache once", async () => {
+  it("merges each draft, reports the ones it could not, and clears no cache", async () => {
     const first = await propose((record) => {
       record.base.overview = "AI overview";
     });
@@ -512,7 +504,6 @@ describe("POST /v1/admin/drafts/merge", () => {
           status: "failed",
         },
       ],
-      revalidated: true,
     });
     const { record, version } = await live();
     expect(version).toBe(2);
@@ -524,25 +515,7 @@ describe("POST /v1/admin/drafts/merge", () => {
       { decided_by: "Admin", status: "approved" },
       { decided_by: null, status: "pending" },
     ]);
-    expect(siteFetch).toHaveBeenCalledOnce();
-    expect(siteFetch.mock.calls[0]![0].body).toBeNull();
-  });
-
-  it("does not clear the cache when nothing was merged", async () => {
-    const { body } = await mergeMany([9999]);
-    expect(body.data.revalidated).toBe(true);
-    expect(body.data.results[0]!.status).toBe("failed");
     expect(siteFetch).not.toHaveBeenCalled();
-  });
-
-  it("reports a failed cache clear without undoing the merges", async () => {
-    siteFetch.mockResolvedValue(new Response(null, { status: 500 }));
-    const draftId = await propose((record) => {
-      record.base.overview = "AI overview";
-    });
-    const { body } = await mergeMany([draftId]);
-    expect(body.data.revalidated).toBe(false);
-    expect((await live()).version).toBe(2);
   });
 
   it.each([

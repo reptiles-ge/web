@@ -16,6 +16,7 @@ import {
 } from "@/i18n/clientMessages";
 import { routing } from "@/i18n/routing";
 import { getLiveLocaleSwitchIndex } from "@/lib/liveLocaleSwitchIndex";
+import { packLocaleSwitchIndex } from "@/lib/localeSwitch";
 import { getNavbarData } from "@/lib/navbarData";
 import { notFoundMetadata } from "@/lib/notFoundMetadata";
 
@@ -37,7 +38,7 @@ export default async function RootNotFound() {
   return (
     <RootDocument locale={locale}>
       <IntlProvider locale={locale} messages={messages}>
-        <LocaleSwitchProvider index={switchIndex}>
+        <LocaleSwitchProvider index={packLocaleSwitchIndex(switchIndex)}>
           <SkipLink label={t("skipToContent")} />
           <LogoPreload />
           <Navbar {...getNavbarData(stats)} />

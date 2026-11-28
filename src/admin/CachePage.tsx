@@ -1,11 +1,17 @@
 import type { ColumnsType } from "antd/es/table";
 
-import { Space, Tag, Typography } from "antd";
-import { useMemo, useState } from "react";
+import { Alert, Space, Tag, Typography } from "antd";
+import { useEffect, useMemo, useState } from "react";
 
 import { AdminListView } from "./AdminListView";
+import { formatClearTime } from "./cacheClearTime";
 import { ClearCacheButton } from "./ClearCacheButton";
-import { clearPageGroupCache, fetchPageGroups, type PageGroup } from "./site";
+import {
+  clearPageGroupCache,
+  fetchPageGroups,
+  fetchPendingCacheClear,
+  type PageGroup,
+} from "./site";
 import { includesQuery, useAdminList } from "./useAdminList";
 
 const WHOLE_SITE = "site";
@@ -21,6 +27,12 @@ export function CachePage({
     status,
   } = useAdminList(fetchPageGroups, onSessionExpired);
   const [query, setQuery] = useState("");
+  const [dueAt, setDueAt] = useState<null | string>(null);
+  useEffect(() => {
+    fetchPendingCacheClear()
+      .then(setDueAt)
+      .catch(() => setDueAt(null));
+  }, [status]);
   const visible = useMemo(
     () =>
       groups.filter((group) =>
@@ -94,6 +106,15 @@ export function CachePage({
       rows={visible}
       searchPlaceholder="Page or section"
       status={status}
+      summary={
+        dueAt ? (
+          <Alert
+            message={`Recent changes reach the site by ${formatClearTime(dueAt)}: the whole cache clears 15 minutes after the last change, at most an hour after the first. Clear cache below to show them now.`}
+            showIcon
+            type="info"
+          />
+        ) : undefined
+      }
       title="Cache"
       total={groups.length}
     />

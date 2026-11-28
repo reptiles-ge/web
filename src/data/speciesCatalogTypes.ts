@@ -16,6 +16,11 @@ export type CatalogPhotoSpecies = CatalogExtras & SpeciesPhotoFields;
 
 export type CatalogQuizSpecies = CatalogExtras & SpeciesQuizFields;
 
+export type CatalogSlugSpecies = Pick<
+  CatalogCard,
+  "group" | "id" | "slug" | "slugAliases"
+>;
+
 type CatalogExtras = SpeciesAtlasMeta & {
   checklistStatus: HerpetofaunaChecklistStatus | null;
   class: null | string;

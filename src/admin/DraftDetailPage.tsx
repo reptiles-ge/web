@@ -164,15 +164,9 @@ function DraftReview({
     try {
       if (action === "merge") {
         const result = await mergeDraft(draft.id);
-        if (result.revalidated) {
-          void messages.success(
-            `Merged as version ${result.version}. The species page is refreshed.`,
-          );
-        } else {
-          void messages.warning(
-            `Merged as version ${result.version}, but the site cache could not be cleared. Use Clear cache on the species.`,
-          );
-        }
+        void messages.success(
+          `Merged as version ${result.version}. The site shows it after Clear cache on the species.`,
+        );
       } else {
         await rejectDraft(draft.id);
         void messages.success("Draft rejected.");

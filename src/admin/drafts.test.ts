@@ -78,7 +78,6 @@ describe("drafts client", () => {
         posted.push(`${String(params.id)}/${String(params.action)}`);
         return HttpResponse.json({
           data: {
-            revalidated: true,
             speciesId: "x",
             status: "approved",
             version: 3,
@@ -105,16 +104,14 @@ describe("drafts client", () => {
               status: "approved",
               version: 2,
             })),
-            revalidated: sent.length === 1,
           },
         });
       }),
     );
     const ids = Array.from({ length: 30 }, (_, i) => i + 1);
-    const { results, revalidated } = await mergeDrafts(ids);
+    const results = await mergeDrafts(ids);
     expect(sent.map((batch) => batch.length)).toEqual([25, 5]);
     expect(results.map((result) => result.draftId)).toEqual(ids);
-    expect(revalidated).toBe(false);
   });
 
   it("stops a bulk merge on a refused batch", async () => {
