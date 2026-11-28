@@ -38,7 +38,7 @@ export function speciesSlugMapsFromCatalog(
 }
 
 export const getSpeciesSlugMaps = cache(async (): Promise<SpeciesSlugMaps> =>
-  speciesSlugMapsFromCatalog(await getSpeciesCatalog("ka", "card")),
+  speciesSlugMapsFromCatalog(await getSpeciesCatalog("ka", "slugs")),
 );
 
 export function liveSpeciesAlternates(
@@ -88,7 +88,7 @@ export async function readFreshSpeciesSlugMaps(
   options: FreshFetchOptions,
 ): Promise<SpeciesSlugMaps | undefined> {
   const response = await api.v1.catalog.$get(
-    { header: { "x-locale": "ka" }, query: { view: "card" } },
+    { header: { "x-locale": "ka" }, query: { view: "slugs" } },
     options,
   );
   if (!responseOk(response)) return undefined;
