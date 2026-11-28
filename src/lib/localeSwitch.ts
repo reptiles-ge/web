@@ -2,6 +2,7 @@ import type { AnimalGroup } from "@/data/speciesAtlasMeta";
 import type { AppLocale } from "@/i18n/routing";
 import type { PageType } from "@/lib/analytics";
 
+import { ANIMAL_GROUPS } from "@/lib/animalGroups";
 import {
   SPECIES_HUB_BY_PAGE,
   SPECIES_HUBS,
@@ -39,6 +40,12 @@ export type LocaleSwitchQuiz = {
   slugs: Record<AppLocale, string>;
 };
 
+export type PackedLocaleSwitchIndex = {
+  guides: LocaleSwitchIndex["guides"];
+  quizzes: LocaleSwitchQuiz[];
+  species: string[];
+};
+
 export type ResolvedPageContext = {
   entity_id?: string;
   group?: AnimalGroup;
@@ -62,8 +69,28 @@ const STANDALONE_GUIDES = new Set([
   "/venomous-snakes",
 ]);
 
+const PACKED_FIELD = " ";
+
+const HUB_BY_GROUP: ReadonlyMap<AnimalGroup, SpeciesHubId> = new Map(
+  SPECIES_HUBS.map((hub) => [hub.group, hub.id]),
+);
+
 export function localeShortLabel(code: AppLocale) {
   return code === "ka" ? "ქა" : code.toUpperCase();
+}
+
+export function packLocaleSwitchIndex(
+  index: LocaleSwitchIndex,
+): PackedLocaleSwitchIndex {
+  return {
+    guides: index.guides,
+    quizzes: index.quizzes,
+    species: Object.entries(index.kaSlugById).map(([id, slug]) =>
+      [ANIMAL_GROUPS.indexOf(index.groupById[id]!), id, slug].join(
+        PACKED_FIELD,
+      ),
+    ),
+  };
 }
 
 export function resolvePageContextFromIndex(
@@ -195,6 +222,36 @@ export function speciesHrefFromIndex(
   const hub = index.hubById[id];
   const slug = locale === "ka" ? (index.kaSlugById[id] ?? id) : id;
   return speciesHrefForHub(hub, slug);
+}
+
+export function unpackLocaleSwitchIndex(
+  packed: PackedLocaleSwitchIndex,
+): LocaleSwitchIndex {
+  const groupById: LocaleSwitchIndex["groupById"] = {};
+  const hubById: LocaleSwitchIndex["hubById"] = {};
+  const idBySlug: LocaleSwitchIndex["idBySlug"] = {};
+  const kaSlugById: LocaleSwitchIndex["kaSlugById"] = {};
+  for (const entry of packed.species) {
+    const [groupIndex, id, slug] = entry.split(PACKED_FIELD) as [
+      string,
+      string,
+      string,
+    ];
+    const group = ANIMAL_GROUPS[Number(groupIndex)]!;
+    groupById[id] = group;
+    hubById[id] = HUB_BY_GROUP.get(group)!;
+    idBySlug[id] = id;
+    idBySlug[slug] = id;
+    kaSlugById[id] = slug;
+  }
+  return {
+    groupById,
+    guides: packed.guides,
+    hubById,
+    idBySlug,
+    kaSlugById,
+    quizzes: packed.quizzes,
+  };
 }
 
 function resolveSpeciesIdFromIndex(index: LocaleSwitchIndex, slug: string) {

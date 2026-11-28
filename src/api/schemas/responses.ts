@@ -333,6 +333,21 @@ const catalogCard = component(
   "Species in the light `card` view of the catalog.",
 );
 
+const catalogSlugSpecies = component(
+  "CatalogSlugSpecies",
+  z.strictObject({
+    group,
+    id: speciesId,
+    slug,
+    slugAliases: doc(
+      z.array(z.string()),
+      "Older or alternative Georgian Latin-script slugs that Reptiles.ge redirects to this species. Leaves out the id and the Georgian `slug`.",
+      [["didi-kori", "goshawk"]],
+    ),
+  }),
+  "Species in the `slugs` view of the catalog: only what a link or redirect needs.",
+);
+
 const catalogPhotoSpecies = component(
   "CatalogPhotoSpecies",
   z.strictObject({
@@ -589,6 +604,20 @@ export const catalogQuizResponse = component(
     view: z.literal("quiz"),
   }),
   "Catalog in the `quiz` view.",
+);
+
+export const catalogSlugsResponse = component(
+  "CatalogSlugsResponse",
+  z.strictObject({
+    data: z.array(catalogSlugSpecies),
+    facets: catalogFacets,
+    locale: resolvedLocale,
+    nextCursor,
+    stats: catalogStats,
+    total: catalogTotal,
+    view: z.literal("slugs"),
+  }),
+  "Catalog in the `slugs` view.",
 );
 
 export const catalogFullResponse = component(

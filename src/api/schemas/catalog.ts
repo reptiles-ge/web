@@ -21,7 +21,7 @@ export const catalogQuery = z
     sort: z
       .enum(["catalog", "featured", "az", "range", "updated"])
       .default("catalog"),
-    view: z.enum(["card", "full", "photos", "quiz"]).default("card"),
+    view: z.enum(["card", "full", "photos", "quiz", "slugs"]).default("card"),
   })
   .refine((query) => query.page === undefined || query.limit !== undefined, {
     message: "page needs limit",
