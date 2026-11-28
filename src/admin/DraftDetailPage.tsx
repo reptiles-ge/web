@@ -20,7 +20,6 @@ import { withDraftFallbacks } from "@/lib/speciesDraftFallback";
 import { AdminDetailGate, AdminDetailHeader } from "./AdminDetail";
 import { AdminLink } from "./AdminLink";
 import { SessionExpiredError } from "./adminResponse";
-import { formatClearTime } from "./cacheClearTime";
 import {
   type AdminDraftDetail,
   DRAFT_STATUS_COLORS,
@@ -165,15 +164,9 @@ function DraftReview({
     try {
       if (action === "merge") {
         const result = await mergeDraft(draft.id);
-        if (result.cacheClearAt) {
-          void messages.success(
-            `Merged as version ${result.version}. The site shows it by ${formatClearTime(result.cacheClearAt)}.`,
-          );
-        } else {
-          void messages.warning(
-            `Merged as version ${result.version}, but the site cache clear could not be scheduled. Use Clear cache on the species.`,
-          );
-        }
+        void messages.success(
+          `Merged as version ${result.version}. The site shows it after Clear cache on the species.`,
+        );
       } else {
         await rejectDraft(draft.id);
         void messages.success("Draft rejected.");

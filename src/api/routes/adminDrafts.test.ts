@@ -43,11 +43,7 @@ async function decide(
 ) {
   return requestJson<
     ErrorBody & {
-      data: {
-        cacheClearAt: null | string;
-        speciesId: string;
-        version: number;
-      };
+      data: { speciesId: string; version: number };
     }
   >(`/v1/admin/drafts/${draftId}/${action}`, env, {
     headers: headers ?? (await signedIn()),
@@ -264,14 +260,13 @@ describe("GET /v1/admin/drafts/:draftId", () => {
 });
 
 describe("POST /v1/admin/drafts/:draftId/merge", () => {
-  it("saves the draft as a new version and schedules one cache clear", async () => {
+  it("saves the draft as a new version and leaves every cache alone", async () => {
     const draftId = await propose((record) => {
       record.base.overview = "AI overview";
     });
     const { body, response } = await decide(draftId, "merge");
     expect(response.status).toBe(200);
     expect(body.data).toEqual({
-      cacheClearAt: expect.any(String) as string,
       speciesId: ID,
       status: "approved",
       version: 2,
@@ -288,7 +283,10 @@ describe("POST /v1/admin/drafts/:draftId/merge", () => {
     expect(siteFetch).not.toHaveBeenCalled();
     expect(
       sqlite.prepare("SELECT COUNT(*) AS n FROM pending_cache_clear").get(),
-    ).toEqual({ n: 1 });
+    ).toEqual({ n: 0 });
+    expect(
+      sqlite.prepare("SELECT generation FROM api_cache_generation").get(),
+    ).toEqual({ generation: 0 });
   });
 
   it("merges a draft saved before classification fields with the live values", async () => {
@@ -316,18 +314,6 @@ describe("POST /v1/admin/drafts/:draftId/merge", () => {
       featured: before.featured,
       order: before.order,
     });
-  });
-
-  it("reports a merge whose cache clear could not be scheduled without undoing it", async () => {
-    sqlite.exec("DROP TABLE pending_cache_clear");
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const draftId = await propose((record) => {
-      record.base.overview = "AI overview";
-    });
-    const { body, response } = await decide(draftId, "merge");
-    expect(response.status).toBe(200);
-    expect(body.data.cacheClearAt).toBeNull();
-    expect((await live()).version).toBe(2);
   });
 
   it("keeps the live field records and range map when merging a draft saved without them", async () => {
@@ -479,7 +465,6 @@ describe("POST /v1/admin/drafts/merge", () => {
     return requestJson<
       ErrorBody & {
         data: {
-          cacheClearAt: null | string;
           results: Array<Record<string, unknown>>;
         };
       }
@@ -493,7 +478,7 @@ describe("POST /v1/admin/drafts/merge", () => {
     });
   }
 
-  it("merges each draft, reports the ones it could not, and schedules one cache clear", async () => {
+  it("merges each draft, reports the ones it could not, and clears no cache", async () => {
     const first = await propose((record) => {
       record.base.overview = "AI overview";
     });
@@ -504,7 +489,6 @@ describe("POST /v1/admin/drafts/merge", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toContain("no-store");
     expect(body.data).toEqual({
-      cacheClearAt: expect.any(String) as string,
       results: [
         { draftId: first, speciesId: ID, status: "approved", version: 2 },
         {
@@ -532,24 +516,6 @@ describe("POST /v1/admin/drafts/merge", () => {
       { decided_by: null, status: "pending" },
     ]);
     expect(siteFetch).not.toHaveBeenCalled();
-  });
-
-  it("schedules no cache clear when nothing was merged", async () => {
-    const { body } = await mergeMany([9999]);
-    expect(body.data.cacheClearAt).toBeNull();
-    expect(body.data.results[0]!.status).toBe("failed");
-    expect(siteFetch).not.toHaveBeenCalled();
-  });
-
-  it("reports a cache clear it could not schedule without undoing the merges", async () => {
-    sqlite.exec("DROP TABLE pending_cache_clear");
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    const draftId = await propose((record) => {
-      record.base.overview = "AI overview";
-    });
-    const { body } = await mergeMany([draftId]);
-    expect(body.data.cacheClearAt).toBeNull();
-    expect((await live()).version).toBe(2);
   });
 
   it.each([

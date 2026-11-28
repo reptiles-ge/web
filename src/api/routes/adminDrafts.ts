@@ -7,7 +7,6 @@ import { listDrafts, readDraft } from "../db/speciesDrafts";
 import { readSpeciesRecord } from "../db/speciesWrite";
 import { NO_STORE } from "../lib/cache";
 import { ApiError, type ApiErrorCode } from "../lib/errors";
-import { scheduleCacheClear } from "../lib/scheduledCacheClear";
 import {
   approveSpeciesDraft,
   pendingSpeciesDraft,
@@ -56,17 +55,8 @@ export const adminDrafts = new Hono<ApiEnv>()
       for (const draftId of c.req.valid("json").draftIds) {
         results.push(await mergeOne(c.env.DB, draftId, actor));
       }
-      const species = [
-        ...new Set(
-          results.flatMap((result) =>
-            result.status === "approved" ? [result.speciesId] : [],
-          ),
-        ),
-      ];
-      const cacheClearAt =
-        species.length === 0 ? null : await scheduleCacheClear(c.env);
       c.header("Cache-Control", NO_STORE);
-      return c.json({ data: { cacheClearAt, results } }, 200);
+      return c.json({ data: { results } }, 200);
     },
   )
   .post(
@@ -84,8 +74,7 @@ export const adminDrafts = new Hono<ApiEnv>()
         c.env.DB,
         draft,
         c.var.user!.name,
-      ).then(async (version) => ({
-        cacheClearAt: await scheduleCacheClear(c.env),
+      ).then((version) => ({
         speciesId: draft.speciesId,
         status: "approved" as const,
         version,

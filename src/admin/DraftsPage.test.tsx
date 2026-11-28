@@ -95,11 +95,9 @@ describe("DraftsPage", () => {
   });
 
   it("merges the selected ready drafts and reports the ones it could not", async () => {
-    vi.mocked(mergeDrafts).mockResolvedValue({
-      cacheClearAt: null,
-      results: [{ draftId: 2, speciesId: "x", status: "approved", version: 4 }],
-      scheduled: false,
-    });
+    vi.mocked(mergeDrafts).mockResolvedValue([
+      { draftId: 2, speciesId: "x", status: "approved", version: 4 },
+    ]);
     render(<DraftsPage onSessionExpired={vi.fn()} />);
     const ready = (await screen.findByText("#2")).closest("tr")!;
     const stale = screen.getByText("#1").closest("tr")!;
@@ -116,9 +114,7 @@ describe("DraftsPage", () => {
       await screen.findByText("Merged 1 of 1 drafts."),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(
-        "The site cache clear could not be scheduled. Use Clear species cache.",
-      ),
+      screen.getByText("The site shows the changes after Clear species cache."),
     ).toBeInTheDocument();
     expect(mergeDrafts).toHaveBeenCalledExactlyOnceWith([2]);
     await vi.waitFor(() => expect(fetchDrafts).toHaveBeenCalledTimes(2));
@@ -128,18 +124,14 @@ describe("DraftsPage", () => {
   });
 
   it("lists drafts a bulk merge skipped", async () => {
-    vi.mocked(mergeDrafts).mockResolvedValue({
-      cacheClearAt: null,
-      results: [
-        {
-          code: "version_conflict",
-          draftId: 2,
-          message: "Species changed",
-          status: "failed",
-        },
-      ],
-      scheduled: true,
-    });
+    vi.mocked(mergeDrafts).mockResolvedValue([
+      {
+        code: "version_conflict",
+        draftId: 2,
+        message: "Species changed",
+        status: "failed",
+      },
+    ]);
     render(<DraftsPage onSessionExpired={vi.fn()} />);
     const ready = (await screen.findByText("#2")).closest("tr")!;
     await userEvent.click(within(ready).getByRole("checkbox"));

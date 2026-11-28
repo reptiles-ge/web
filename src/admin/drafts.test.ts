@@ -78,7 +78,6 @@ describe("drafts client", () => {
         posted.push(`${String(params.id)}/${String(params.action)}`);
         return HttpResponse.json({
           data: {
-            cacheClearAt: "2026-11-29T10:15:00.000Z",
             speciesId: "x",
             status: "approved",
             version: 3,
@@ -99,7 +98,6 @@ describe("drafts client", () => {
         sent.push(draftIds);
         return HttpResponse.json({
           data: {
-            cacheClearAt: sent.length === 1 ? "2026-11-29T10:15:00.000Z" : null,
             results: draftIds.map((draftId) => ({
               draftId,
               speciesId: "x",
@@ -111,11 +109,9 @@ describe("drafts client", () => {
       }),
     );
     const ids = Array.from({ length: 30 }, (_, i) => i + 1);
-    const { cacheClearAt, results, scheduled } = await mergeDrafts(ids);
+    const results = await mergeDrafts(ids);
     expect(sent.map((batch) => batch.length)).toEqual([25, 5]);
     expect(results.map((result) => result.draftId)).toEqual(ids);
-    expect(scheduled).toBe(false);
-    expect(cacheClearAt).toBe("2026-11-29T10:15:00.000Z");
   });
 
   it("stops a bulk merge on a refused batch", async () => {
