@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { toPage } from "@/lib/pagination";
 
-import { clearSiteCache } from "./site";
+import { clearSpeciesListsCache } from "./site";
 import {
   type AdminSpecies,
   clearSpeciesCache,
@@ -21,7 +21,7 @@ vi.mock("./species", async (importOriginal) => ({
   setSpeciesStatuses: vi.fn(),
 }));
 
-vi.mock("./site", () => ({ clearSiteCache: vi.fn() }));
+vi.mock("./site", () => ({ clearSpeciesListsCache: vi.fn() }));
 
 async function confirmIn(popupTitle: string) {
   const popup = (await screen.findByText(popupTitle)).closest(
@@ -71,7 +71,7 @@ const PAGE = toPage(LIST, LIST.length, FIRST);
 beforeEach(() => {
   vi.mocked(fetchAdminSpecies).mockReset();
   vi.mocked(clearSpeciesCache).mockReset();
-  vi.mocked(clearSiteCache).mockReset();
+  vi.mocked(clearSpeciesListsCache).mockReset();
   vi.mocked(setSpeciesStatuses).mockReset();
 });
 
@@ -201,15 +201,18 @@ describe("SpeciesPage", () => {
 
   it("sets the status of the selected species in one request", async () => {
     vi.mocked(fetchAdminSpecies).mockResolvedValue(PAGE);
-    vi.mocked(setSpeciesStatuses).mockResolvedValue([
-      { id: "bubo-bubo", status: "changed", version: 2 },
-      {
-        code: "invalid_request",
-        id: "macrovipera-lebetina",
-        message: "The species is already published",
-        status: "failed",
-      },
-    ]);
+    vi.mocked(setSpeciesStatuses).mockResolvedValue({
+      cacheCleared: true,
+      results: [
+        { id: "bubo-bubo", status: "changed", version: 2 },
+        {
+          code: "invalid_request",
+          id: "macrovipera-lebetina",
+          message: "The species is already published",
+          status: "failed",
+        },
+      ],
+    });
     render(<SpeciesPage onSessionExpired={vi.fn()} />);
     const apply = await screen.findByRole("button", {
       name: "Set status (0)",
@@ -240,6 +243,28 @@ describe("SpeciesPage", () => {
     ).toBeInTheDocument();
     await vi.waitFor(() => expect(fetchAdminSpecies).toHaveBeenCalledTimes(2));
     expect(screen.getByText("Set status (0)")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/The cache could not be cleared/),
+    ).not.toBeInTheDocument();
+  });
+
+  it("warns when the statuses are saved but the cache is not cleared", async () => {
+    vi.mocked(fetchAdminSpecies).mockResolvedValue(PAGE);
+    vi.mocked(setSpeciesStatuses).mockResolvedValue({
+      cacheCleared: false,
+      results: [{ id: "bubo-bubo", status: "changed", version: 2 }],
+    });
+    render(<SpeciesPage onSessionExpired={vi.fn()} />);
+    await selectRow("bubo-bubo");
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Set status (1)" }),
+    );
+    await confirmStatus(1, "published");
+    expect(
+      await screen.findByText(
+        "The cache could not be cleared. Press Clear species lists and each species' Clear cache in a minute.",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("sends the chosen status and reports a refused request", async () => {
@@ -301,20 +326,18 @@ describe("SpeciesPage", () => {
     ).toBeInTheDocument();
   });
 
-  it("clears every species page from the header", async () => {
+  it("clears the species lists from the header", async () => {
     vi.mocked(fetchAdminSpecies).mockResolvedValue(PAGE);
-    vi.mocked(clearSiteCache).mockResolvedValue(["bubo-bubo"]);
+    vi.mocked(clearSpeciesListsCache).mockResolvedValue();
     render(<SpeciesPage onSessionExpired={vi.fn()} />);
     await screen.findByText("bubo-bubo");
     await userEvent.click(
-      screen.getByRole("button", { name: "Clear species cache" }),
+      screen.getByRole("button", { name: "Clear species lists" }),
     );
-    await confirmIn("Clear the whole species cache?");
-    expect(clearSiteCache).toHaveBeenCalledOnce();
+    await confirmIn("Clear the species lists?");
+    expect(clearSpeciesListsCache).toHaveBeenCalledOnce();
     expect(
-      await screen.findByText(
-        "Species cache cleared. 1 recently edited species refetched.",
-      ),
+      await screen.findByText("Species lists cleared."),
     ).toBeInTheDocument();
   });
 });

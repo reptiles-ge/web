@@ -86,7 +86,9 @@ beforeEach(() => {
   vi.mocked(saveSpeciesPhotoCredit).mockReset().mockResolvedValue(8);
   vi.mocked(reorderSpeciesPhotos).mockReset().mockResolvedValue(8);
   vi.mocked(setSpeciesCover).mockReset().mockResolvedValue(8);
-  vi.mocked(setSpeciesStatus).mockReset().mockResolvedValue(8);
+  vi.mocked(setSpeciesStatus)
+    .mockReset()
+    .mockResolvedValue({ cacheCleared: true, version: 8 });
 });
 
 async function chooseStatus(status: string) {
@@ -570,10 +572,30 @@ describe("SpeciesDetailPage", () => {
     );
     expect(
       await screen.findByText(
-        "Status set to unpublished. Clear the cache to update reptiles.ge.",
+        "Status set to unpublished. The species' pages and the lists are cleared.",
       ),
     ).toBeInTheDocument();
     expect(fetchAdminSpeciesRecord).toHaveBeenCalledTimes(2);
+  });
+
+  it("warns when the status is saved but the cache is not cleared", async () => {
+    vi.mocked(setSpeciesStatus).mockResolvedValueOnce({
+      cacheCleared: false,
+      version: 8,
+    });
+    show();
+    await chooseStatus("unpublished");
+    const dialog = await statusDialog(
+      "Change status from published to unpublished?",
+    );
+    await userEvent.click(
+      within(dialog).getByRole("button", { name: "Set unpublished" }),
+    );
+    expect(
+      await screen.findByText(
+        "Status set to unpublished, but the cache could not be cleared. Press Clear species lists and this species' Clear cache in a minute.",
+      ),
+    ).toBeInTheDocument();
   });
 
   it("keeps the status when the change is cancelled or refused", async () => {

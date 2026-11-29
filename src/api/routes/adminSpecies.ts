@@ -30,7 +30,12 @@ import {
   photoCredits,
   storePhoto,
 } from "../lib/photoUpload";
-import { clearCaches, ensureSiteRevalidated } from "../lib/revalidateSite";
+import {
+  clearCaches,
+  ensureSiteRevalidated,
+  speciesPagesScope,
+  speciesStatusScope,
+} from "../lib/revalidateSite";
 import { checkMp3, setSpeciesAudio } from "../lib/speciesAudio";
 import {
   approveSpeciesDraft,
@@ -132,8 +137,14 @@ export const adminSpecies = new Hono<ApiEnv>()
           setStatus(c, id, expectedVersion, status),
         ),
       );
+      const changed = results
+        .filter((result) => result.status === "changed")
+        .map((result) => result.id);
+      const cacheCleared =
+        changed.length === 0 ||
+        (await clearCaches(c.env, speciesStatusScope(changed)));
       c.header("Cache-Control", NO_STORE);
-      return c.json({ data: { results } }, 200);
+      return c.json({ data: { cacheCleared, results } }, 200);
     },
   )
   .post(
@@ -147,7 +158,7 @@ export const adminSpecies = new Hono<ApiEnv>()
       if ((await readSpeciesVersion(c.env.DB, id)) === null) {
         throw new ApiError(404, "not_found", "Species not found");
       }
-      await ensureSiteRevalidated(clearCaches(c.env));
+      await ensureSiteRevalidated(clearCaches(c.env, speciesPagesScope([id])));
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { id } }, 200);
     },
@@ -409,8 +420,17 @@ export const adminSpecies = new Hono<ApiEnv>()
     async (c) => {
       const { id } = c.req.valid("param");
       const { expectedVersion, status } = c.req.valid("json");
-      const version = await changeStatus(c, id, expectedVersion, status);
-      return c.json({ data: { status, version } }, 200);
+      const { cacheCleared, version } = await changeStatus(
+        c,
+        id,
+        expectedVersion,
+        status,
+      ).then(async (saved) => ({
+        cacheCleared: await clearCaches(c.env, speciesStatusScope([id])),
+        version: saved,
+      }));
+      c.header("Cache-Control", NO_STORE);
+      return c.json({ data: { cacheCleared, status, version } }, 200);
     },
   )
   .use(requireToken)

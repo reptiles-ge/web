@@ -375,7 +375,7 @@ describe("POST /v1/admin/news/:slug/revalidate", () => {
     env.ALLOWED_ORIGINS = `https://reptiles.ge,${ADMIN_ORIGIN}`;
   });
 
-  it("revalidates only that article's pages on the site", async () => {
+  it("clears the news, author and list pages, but not the species profiles", async () => {
     const { body, response } = await revalidate(article.id);
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
@@ -384,7 +384,9 @@ describe("POST /v1/admin/news/:slug/revalidate", () => {
     const [request] = siteFetch.mock.calls[0]!;
     expect(request.url).toBe("https://reptiles.ge/api/revalidate");
     expect(request.headers.get("Authorization")).toBe("Bearer site-secret");
-    expect(request.body).toBeNull();
+    expect(JSON.parse(await request.clone().text())).toEqual({
+      tags: ["species", "authors", "news"],
+    });
   });
 
   it("answers 404 for an unknown article and 502 when the site fails", async () => {
@@ -448,14 +450,16 @@ describe("POST /v1/admin/news/revalidate", () => {
     env.ALLOWED_ORIGINS = `https://reptiles.ge,${ADMIN_ORIGIN}`;
   });
 
-  it("revalidates every news page with the news tag", async () => {
+  it("clears the same pages as the scheduled clear", async () => {
     const { body, response } = await clearSection();
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(body.data).toEqual({ tags: ["news"] });
     const [request] = siteFetch.mock.calls[0]!;
     expect(request.url).toBe("https://reptiles.ge/api/revalidate");
-    expect(request.body).toBeNull();
+    expect(JSON.parse(await request.clone().text())).toEqual({
+      tags: ["species", "authors", "news"],
+    });
   });
 
   it("answers 502 when the site fails", async () => {

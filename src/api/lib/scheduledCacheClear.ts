@@ -5,7 +5,7 @@ import {
   readPendingCacheClear,
   recordPendingCacheClear,
 } from "../db/pendingCacheClear";
-import { clearCaches } from "./revalidateSite";
+import { clearCaches, CONTENT_SCOPE } from "./revalidateSite";
 
 export const CACHE_CLEAR_QUIET_MS = 15 * 60_000;
 
@@ -27,7 +27,7 @@ export async function runDueCacheClear(
   const pending = await readPendingCacheClear(env.DB);
   if (!pending) return "idle";
   if (now < cacheClearDueAt(pending)) return "waiting";
-  return (await clearCaches(env, now)) ? "cleared" : "failed";
+  return (await clearCaches(env, CONTENT_SCOPE, now)) ? "cleared" : "failed";
 }
 
 export async function scheduleCacheClear(

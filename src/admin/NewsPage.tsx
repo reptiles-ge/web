@@ -6,7 +6,10 @@ import { newsSeriesIds } from "@/data/newsSeries";
 
 import { AdminLink } from "./AdminLink";
 import { AdminListView } from "./AdminListView";
-import { ClearCacheButton } from "./ClearCacheButton";
+import {
+  ClearCacheButton,
+  CONTENT_CLEAR_DESCRIPTION,
+} from "./ClearCacheButton";
 import {
   imageColumn,
   photoCountColumn,
@@ -103,7 +106,7 @@ export function NewsPage({
       key: "actions",
       render: (_, item) => (
         <ClearCacheButton
-          description="This article's pages on reptiles.ge render fresh on their next visit, in every language. News lists are not cleared."
+          description={CONTENT_CLEAR_DESCRIPTION}
           failure="The article cache could not be cleared. Try again in a minute."
           label="Clear cache"
           onSessionExpired={onSessionExpired}
@@ -123,7 +126,7 @@ export function NewsPage({
     <AdminListView<AdminNews>
       actions={
         <ClearCacheButton
-          description="Every news page on reptiles.ge renders fresh on its next visit: the news index, the archive pages and all articles, in every language. The home page and other pages that list news change only on deploy."
+          description={CONTENT_CLEAR_DESCRIPTION}
           failure="The news cache could not be cleared. Try again in a minute."
           label="Clear news cache"
           onSessionExpired={onSessionExpired}

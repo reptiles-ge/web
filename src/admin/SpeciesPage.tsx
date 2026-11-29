@@ -24,7 +24,7 @@ import {
   revisionColumns,
   serverFilter,
 } from "./listColumns";
-import { clearSiteCache } from "./site";
+import { clearSpeciesListsCache } from "./site";
 import {
   type AdminSpecies,
   type AdminSpeciesFilters,
@@ -64,7 +64,7 @@ export function SpeciesPage({
   async function applyStatus() {
     setSaving(true);
     try {
-      const results = await setSpeciesStatuses(
+      const { cacheCleared, results } = await setSpeciesStatuses(
         Object.entries(selected).map(([id, expectedVersion]) => ({
           expectedVersion,
           id,
@@ -78,8 +78,13 @@ export function SpeciesPage({
           result.status === "failed",
       );
       void messages.success(
-        `Set ${results.length - failed.length} of ${results.length} species to ${target}. Clear the species cache when you are done.`,
+        `Set ${results.length - failed.length} of ${results.length} species to ${target}. Their pages and the lists are cleared.`,
       );
+      if (!cacheCleared) {
+        void messages.warning(
+          "The cache could not be cleared. Press Clear species lists and each species' Clear cache in a minute.",
+        );
+      }
       if (failed.length > 0) {
         void messages.warning(
           `Not changed: ${failed.map((result) => `${result.id} (${result.message})`).join(", ")}`,
@@ -158,7 +163,7 @@ export function SpeciesPage({
       key: "actions",
       render: (_, item) => (
         <ClearCacheButton
-          description="This species' profile pages, and the hubs, lists and cards that show it, render fresh on reptiles.ge on their next visit, in every language."
+          description="This species' profile pages render fresh on reptiles.ge on their next visit, in every language. Hubs, lists and other species' pages keep their cache."
           failure="The species cache could not be cleared. Try again in a minute."
           label="Clear cache"
           onSessionExpired={onSessionExpired}
@@ -191,7 +196,7 @@ export function SpeciesPage({
               value={target}
             />
             <Popconfirm
-              description="Each species is saved as a new version. The cache is not cleared: press Clear species cache when you are done."
+              description="Each species is saved as a new version. Their pages, the hubs and the lists are cleared. Other species' pages keep their cache."
               okText="Set status"
               onConfirm={() => void applyStatus()}
               title={`Set ${selectedIds.length} species to ${target}?`}
@@ -205,17 +210,15 @@ export function SpeciesPage({
               </Button>
             </Popconfirm>
             <ClearCacheButton
-              description="Every species page on reptiles.ge renders fresh on its next visit: profiles, hubs, lists and cards. Species edited in the last 24 hours are refetched from the API. This is most of the site."
-              failure="The species cache could not be cleared. Try again in a minute."
-              label="Clear species cache"
+              description="Every page except the species profiles renders fresh on its next visit: hubs, species lists, the atlas, regions, guides, news and the sitemap. Species profile pages keep their cache; clear one with its own Clear cache."
+              failure="The species lists could not be cleared. Try again in a minute."
+              label="Clear species lists"
               onSessionExpired={onSessionExpired}
               run={async () => {
-                const species = await clearSiteCache();
-                return species.length === 0
-                  ? "Species cache cleared."
-                  : `Species cache cleared. ${species.length} recently edited species refetched.`;
+                await clearSpeciesListsCache();
+                return "Species lists cleared.";
               }}
-              title="Clear the whole species cache?"
+              title="Clear the species lists?"
             />
           </>
         }

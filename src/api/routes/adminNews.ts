@@ -21,7 +21,11 @@ import { NO_STORE } from "../lib/cache";
 import { REGION_IDS } from "../lib/catalogFilter";
 import { ApiError } from "../lib/errors";
 import { newsCopyIssues } from "../lib/newsCopy";
-import { clearCaches, ensureSiteRevalidated } from "../lib/revalidateSite";
+import {
+  clearCaches,
+  CONTENT_SCOPE,
+  ensureSiteRevalidated,
+} from "../lib/revalidateSite";
 import { scheduleCacheClear } from "../lib/scheduledCacheClear";
 import { stableJson } from "../lib/stableJson";
 import { validate } from "../lib/validate";
@@ -56,7 +60,7 @@ export const adminNews = new Hono<ApiEnv>()
     rateLimitAdmin,
     requireAdminSession,
     async (c) => {
-      await ensureSiteRevalidated(clearCaches(c.env));
+      await ensureSiteRevalidated(clearCaches(c.env, CONTENT_SCOPE));
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { tags: ["news"] } }, 200);
     },
@@ -72,7 +76,7 @@ export const adminNews = new Hono<ApiEnv>()
       if (!(await readNewsState(c.env.DB, slug))) {
         throw new ApiError(404, "not_found", "Article not found");
       }
-      await ensureSiteRevalidated(clearCaches(c.env));
+      await ensureSiteRevalidated(clearCaches(c.env, CONTENT_SCOPE));
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { id: slug } }, 200);
     },
