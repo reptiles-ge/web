@@ -7,6 +7,7 @@ describe("speciesProfileSectionIds", () => {
     expect(
       speciesProfileSectionIds({
         biology: true,
+        caution: true,
         faq: false,
         gallery: true,
         habitat: true,
@@ -19,6 +20,7 @@ describe("speciesProfileSectionIds", () => {
       SPECIES_SECTION_IDS.identification,
       SPECIES_SECTION_IDS.gallery,
       SPECIES_SECTION_IDS.habitat,
+      SPECIES_SECTION_IDS.caution,
       SPECIES_SECTION_IDS.biology,
       SPECIES_SECTION_IDS.sources,
     ]);

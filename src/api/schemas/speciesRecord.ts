@@ -5,6 +5,11 @@ import {
   isHerpetofaunaGroup,
 } from "@/data/herpetofauna-checklist";
 import { groupHasVenomConcept } from "@/data/speciesAtlasMeta";
+import {
+  type Species,
+  SPECIES_CAUTION_KINDS,
+  type SpeciesCautionKind,
+} from "@/data/speciesTypes";
 import { ADMIN_BATCH_SIZE } from "@/lib/adminBatch";
 import { ANIMAL_GROUPS } from "@/lib/animalGroups";
 import { SPECIES_COLORS } from "@/lib/speciesColors";
@@ -57,6 +62,18 @@ const identification = z.strictObject({
   traits: z.array(z.string()),
 });
 
+const cautionEntry = z.strictObject({ body: required, title: required });
+
+const caution = z
+  .strictObject(
+    Object.fromEntries(
+      SPECIES_CAUTION_KINDS.map((kind) => [kind, cautionEntry.optional()]),
+    ) as Record<SpeciesCautionKind, z.ZodOptional<typeof cautionEntry>>,
+  )
+  .refine((value) => Object.values(value).some(Boolean), {
+    message: "Caution needs at least one entry",
+  });
+
 const textFields = {
   behavior: text,
   commonName: required,
@@ -86,6 +103,7 @@ const base = z.strictObject({
       url: z.string().optional(),
     })
     .optional(),
+  caution: caution.optional(),
   danger: z.enum(["Harmless", "High", "Moderate"]).optional(),
   family: required,
   gallery: z.array(galleryImage),
@@ -105,6 +123,7 @@ const base = z.strictObject({
 
 const translation = z.strictObject({
   ...textFields,
+  caution: caution.optional(),
   gallery: z.array(galleryImage).optional(),
   imageCredit: photoCredit.optional(),
   mobileImageCredit: photoCredit.optional(),
@@ -178,6 +197,14 @@ export const speciesRecordSchema = z
     if (ka.danger && !groupHasVenomConcept(record.group)) {
       issue(["base", "danger"], `Group ${record.group} has no danger level`);
     }
+    if (ka.caution && ka.danger !== "High" && ka.danger !== "Moderate") {
+      issue(
+        ["base", "caution"],
+        "Only a species with a Moderate or High danger level has a caution block",
+      );
+    }
+    const cautionKinds = (value: Species["caution"]) =>
+      SPECIES_CAUTION_KINDS.filter((kind) => value?.[kind]).join(",");
     if (
       isHerpetofaunaGroup(record.group) !==
       (record.checklistStatus !== null)
@@ -223,6 +250,12 @@ export const speciesRecordSchema = z
         if (left !== right) {
           issue(path(key), `${key} has ${right} items, Georgian has ${left}`);
         }
+      }
+      if (cautionKinds(ka.caution) !== cautionKinds(other.caution)) {
+        issue(
+          path("caution"),
+          "caution must have the same entries as Georgian",
+        );
       }
       if (
         JSON.stringify(ka.identification?.colors ?? []) !==

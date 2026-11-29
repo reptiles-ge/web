@@ -22,6 +22,7 @@ export type PhotoCredit = {
 export type Species = {
   audio?: SpeciesAudio;
   behavior: string;
+  caution?: SpeciesCaution;
   commonName: string;
   conservation: string;
   danger?: DangerLevel;
@@ -50,6 +51,13 @@ export type Species = {
   updatedAt: string;
 };
 
+export const SPECIES_CAUTION_KINDS = [
+  "where",
+  "when",
+  "why",
+  "encounter",
+] as const;
+
 export type SpeciesAudio = {
   date?: string;
   location?: string;
@@ -57,6 +65,12 @@ export type SpeciesAudio = {
   src: string;
   url?: string;
 };
+
+export type SpeciesCaution = Partial<
+  Record<SpeciesCautionKind, SpeciesCautionEntry>
+>;
+
+export type SpeciesCautionKind = (typeof SPECIES_CAUTION_KINDS)[number];
 
 export type SpeciesFaq = {
   answer: string;
@@ -112,6 +126,7 @@ export type SpeciesStat = {
 
 export type SpeciesTranslation = {
   behavior: string;
+  caution?: SpeciesCaution;
   commonName: string;
   conservation: string;
   description: string;
@@ -132,6 +147,8 @@ export type SpeciesTranslation = {
 };
 
 type PhotoConfidence = "georgia-field" | "placeholder" | "range-typical";
+
+type SpeciesCautionEntry = { body: string; title: string };
 
 export const SPECIES_CARD_KEYS = [
   "commonName",

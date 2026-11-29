@@ -426,6 +426,14 @@
     }
   },
   "profile": {
+    "cautionBiteLead": "If bitten:",
+    "cautionBiteLink": "Snake bite",
+    "cautionEncounter": "If you meet it",
+    "cautionEyebrow": "Safety",
+    "cautionTitle": "Where to take care",
+    "cautionWhen": "When",
+    "cautionWhere": "Where",
+    "cautionWhy": "{group, select, insect {Why it stings} scorpion {Why it stings} other {Why it bites}}",
     "back": "All species",
     "overview": "Overview",
     "overviewTitle": "{name} in Georgia",
