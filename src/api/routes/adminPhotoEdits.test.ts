@@ -6,6 +6,8 @@ import type { SpeciesRecord } from "../db/speciesRows";
 import type { ApiBindings } from "../env";
 
 import { adminSessionHeaders } from "../testing/adminSession";
+import { fakeImages } from "../testing/fakeImages";
+import { memoryBucket } from "../testing/memoryBucket";
 import { type ErrorBody, requestJson } from "../testing/request";
 import { createSpeciesTestDatabase } from "../testing/sqliteDatabase";
 
@@ -411,6 +413,34 @@ describe("POST /v1/admin/species/:id/photos/set-cover", () => {
     expect(after.image).toBe(other.src);
     expect(after.mobileImage).toBe(other.src);
     expect(siteFetch).not.toHaveBeenCalled();
+  });
+
+  it("renders the OG image of a new desktop cover, not of a mobile one", async () => {
+    const start = await record();
+    const photos = start.record.base.gallery.filter(
+      (item) =>
+        item.src !== start.record.base.image &&
+        item.src !== start.record.base.mobileImage,
+    );
+    const key = (src: string) => src.replace("https://cdn.reptiles.ge/", "");
+    const bucket = memoryBucket(photos.map((item) => key(item.src)));
+    env = { ...env, CDN_BUCKET: bucket, IMAGES: fakeImages() };
+    const mobile = await post<{ version: number }>("set-cover", {
+      expectedVersion: start.version,
+      src: photos[0]!.src,
+      target: "mobile",
+    });
+    expect(mobile.response.status).toBe(200);
+    await post("set-cover", {
+      expectedVersion: mobile.body.data.version,
+      src: photos[1]!.src,
+      target: "desktop",
+    });
+    await vi.waitFor(() =>
+      expect(bucket.puts()).toEqual([
+        { contentType: "image/jpeg", key: `og/${key(photos[1]!.src)}` },
+      ]),
+    );
   });
 
   it("answers 404 for a photo outside the gallery, 409 on a stale version and needs a session", async () => {

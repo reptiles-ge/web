@@ -88,6 +88,9 @@
       "migrations_dir": "migrations/api",
     },
   ],
+  "images": {
+    "binding": "IMAGES",
+  },
   "r2_buckets": [
     {
       "binding": "CDN_BUCKET",
