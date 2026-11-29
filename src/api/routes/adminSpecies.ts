@@ -420,8 +420,15 @@ export const adminSpecies = new Hono<ApiEnv>()
     async (c) => {
       const { id } = c.req.valid("param");
       const { expectedVersion, status } = c.req.valid("json");
-      const version = await changeStatus(c, id, expectedVersion, status);
-      const cacheCleared = await clearCaches(c.env, speciesStatusScope([id]));
+      const { cacheCleared, version } = await changeStatus(
+        c,
+        id,
+        expectedVersion,
+        status,
+      ).then(async (saved) => ({
+        cacheCleared: await clearCaches(c.env, speciesStatusScope([id])),
+        version: saved,
+      }));
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { cacheCleared, status, version } }, 200);
     },

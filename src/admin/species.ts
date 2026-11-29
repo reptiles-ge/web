@@ -195,6 +195,16 @@ export function setSpeciesStatuses(
   return postStatusBatches(adminBatches(species), status);
 }
 
+function mergeStatusBatches(
+  first: SpeciesStatusBatch,
+  next: SpeciesStatusBatch,
+): SpeciesStatusBatch {
+  return {
+    cacheCleared: first.cacheCleared && next.cacheCleared,
+    results: [...first.results, ...next.results],
+  };
+}
+
 async function postStatusBatch(
   species: SpeciesVersion[],
   status: AdminSpecies["status"],
@@ -212,9 +222,5 @@ async function postStatusBatches(
 ): Promise<SpeciesStatusBatch> {
   if (!batch) return { cacheCleared: true, results: [] };
   const first = await postStatusBatch(batch, status);
-  const next = await postStatusBatches(rest, status);
-  return {
-    cacheCleared: first.cacheCleared && next.cacheCleared,
-    results: [...first.results, ...next.results],
-  };
+  return mergeStatusBatches(first, await postStatusBatches(rest, status));
 }

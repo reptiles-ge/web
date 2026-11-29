@@ -10,13 +10,11 @@ export function speciesPageCacheTag(id: string) {
   return `species:${id}`;
 }
 
-export const siteCacheTag = z.union([
+const siteCacheTag = z.union([
   z.enum([SPECIES_LIST_CACHE_TAG, ...CONTENT_CACHE_TAGS]),
   z.string().max(120).regex(SPECIES_PAGE_TAG),
 ]);
 
-export const siteRevalidateBody = z
-  .object({ tags: z.array(siteCacheTag).min(1).max(50) })
-  .strict();
-
-export type SiteRevalidateBody = z.infer<typeof siteRevalidateBody>;
+export const siteRevalidateBody = z.strictObject({
+  tags: z.array(siteCacheTag).min(1).max(50),
+});
