@@ -43,6 +43,7 @@ import { getContributorDirectory } from "@/lib/authorsApi";
 import { type HubClusterCard } from "@/lib/clusterGuides";
 import { cn } from "@/lib/cn";
 import { formatPhotoDate } from "@/lib/formatDate";
+import { getSpeciesActivityMonths } from "@/lib/speciesActivityMonths";
 import {
   getSpeciesIdentificationPhoto,
   isPlaceholderBody,
@@ -165,6 +166,7 @@ export async function SpeciesProfileBody({
       <SpeciesProfileSummary
         dangerValue={dangerValue}
         displayStats={displayStats}
+        fieldRecords={fieldRecords}
         gallery={mobileGallery}
         guideLinks={guideLinks}
         heroCredit={heroCredit}
@@ -755,6 +757,7 @@ async function SpeciesProfileNavigation({
 async function SpeciesProfileSummary({
   dangerValue,
   displayStats,
+  fieldRecords,
   gallery,
   guideLinks,
   heroCredit,
@@ -766,6 +769,7 @@ async function SpeciesProfileSummary({
   SpeciesProfileBodyProps,
   | "dangerValue"
   | "displayStats"
+  | "fieldRecords"
   | "gallery"
   | "guideLinks"
   | "heroCredit"
@@ -807,6 +811,7 @@ async function SpeciesProfileSummary({
           <SpeciesMobileLede description={species.description} />
         ) : null}
         <SpeciesProfileFacts
+          activity={getSpeciesActivityMonths(fieldRecords)}
           danger={species.danger}
           dangerValue={dangerValue}
           displayStats={displayStats}
