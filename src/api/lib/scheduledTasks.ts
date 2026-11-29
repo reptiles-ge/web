@@ -1,5 +1,6 @@
 import type { ApiBindings } from "../env";
 
+import { renderMissingCoverOgImages } from "./coverOgImages";
 import { runDailyCleanup } from "./dailyCleanup";
 import { runDueCacheClear } from "./scheduledCacheClear";
 
@@ -16,5 +17,12 @@ export async function runScheduledTask(
   }
   if ((await runDueCacheClear(env, scheduledTime)) === "failed") {
     console.error("The scheduled cache clear failed");
+  }
+  try {
+    await renderMissingCoverOgImages(env);
+  } catch (error) {
+    console.error("The cover OG image run failed", {
+      error: error instanceof Error ? error.message : error,
+    });
   }
 }

@@ -56,7 +56,7 @@ function getSiteUrl() {
 export const CDN_BASE = "https://cdn.reptiles.ge";
 
 export const OG_IMAGE_WIDTH = 1200;
-const OG_IMAGE_HEIGHT = 630;
+export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_TYPE = "image/jpeg";
 export const SITE_OG_IMAGE_URL = `${CDN_BASE}/og/hero-img.jpg`;
 export const FALLBACK_OG_IMAGE_URL = `${CDN_BASE}/og/vipera-dinnik.jpg`;
@@ -117,6 +117,16 @@ export function openGraphJpeg(url: string, alt: string) {
     url,
     width: OG_IMAGE_WIDTH,
   };
+}
+
+export function speciesOgImageKeys(
+  speciesId: string,
+  coverSrc: string,
+): null | { og: string; source: string } {
+  const source = storageKeyFromSrc(coverSrc);
+  const url = speciesOgImageUrl(speciesId, coverSrc);
+  if (!source || url !== ogImageUrlFromSrc(coverSrc)) return null;
+  return { og: url.slice(CDN_BASE.length + 1), source };
 }
 
 const FOUNDER_NAME: Record<AppLocale, string> = {
