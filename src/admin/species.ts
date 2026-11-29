@@ -57,6 +57,11 @@ export type PhotoCreditInput = InferRequestType<
   (typeof api.v1.admin.species)[":id"]["photos"]["credit"]["$post"]
 >["json"]["credit"];
 
+type SpeciesStatusBatch = {
+  cacheCleared: boolean;
+  results: SpeciesStatusResult[];
+};
+
 export async function clearSpeciesCache(id: string) {
   checkAdminResponse(
     await api.v1.admin.species[":id"].revalidate.$post({ param: { id } }),
@@ -173,39 +178,49 @@ export async function setSpeciesStatus(
   id: string,
   status: AdminSpecies["status"],
   expectedVersion: number,
-): Promise<number> {
+): Promise<{ cacheCleared: boolean; version: number }> {
   const response = await api.v1.admin.species[":id"].status.$post({
     json: { expectedVersion, status },
     param: { id },
   });
   await checkAdminSave(response, "Status change failed");
-  return ((await response.json()) as { data: { version: number } }).data
-    .version;
+  const { cacheCleared, version } = (await response.json()).data;
+  return { cacheCleared, version };
 }
 
 export function setSpeciesStatuses(
   species: SpeciesVersion[],
   status: AdminSpecies["status"],
-): Promise<SpeciesStatusResult[]> {
+): Promise<SpeciesStatusBatch> {
   return postStatusBatches(adminBatches(species), status);
+}
+
+function mergeStatusBatches(
+  first: SpeciesStatusBatch,
+  next: SpeciesStatusBatch,
+): SpeciesStatusBatch {
+  return {
+    cacheCleared: first.cacheCleared && next.cacheCleared,
+    results: [...first.results, ...next.results],
+  };
 }
 
 async function postStatusBatch(
   species: SpeciesVersion[],
   status: AdminSpecies["status"],
-) {
+): Promise<SpeciesStatusBatch> {
   const response = await api.v1.admin.species.status.$post({
     json: { species, status },
   });
   await checkAdminSave(response, "Status change failed");
-  return (await response.json()).data.results;
+  return (await response.json()).data;
 }
 
 async function postStatusBatches(
   [batch, ...rest]: SpeciesVersion[][],
   status: AdminSpecies["status"],
-): Promise<SpeciesStatusResult[]> {
-  if (!batch) return [];
-  const results = await postStatusBatch(batch, status);
-  return [...results, ...(await postStatusBatches(rest, status))];
+): Promise<SpeciesStatusBatch> {
+  if (!batch) return { cacheCleared: true, results: [] };
+  const first = await postStatusBatch(batch, status);
+  return mergeStatusBatches(first, await postStatusBatches(rest, status));
 }

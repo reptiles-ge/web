@@ -97,6 +97,10 @@ describe("runDueCacheClear", () => {
       await runDueCacheClear(env, T0 + MINUTE + CACHE_CLEAR_QUIET_MS),
     ).toBe("cleared");
     expect(siteFetch).toHaveBeenCalledOnce();
+    const [request] = siteFetch.mock.calls[0]!;
+    expect(JSON.parse(await request.clone().text())).toEqual({
+      tags: ["species", "authors", "news"],
+    });
     expect(await readCacheGeneration(env.DB)).toBe(1);
     expect(await readPendingCacheClear(env.DB)).toBeNull();
     expect(await readCacheClearDueAt(env)).toBeNull();

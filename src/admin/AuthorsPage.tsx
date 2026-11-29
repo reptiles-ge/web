@@ -12,7 +12,10 @@ import {
   clearAuthorsCache,
   fetchAdminAuthors,
 } from "./authors";
-import { ClearCacheButton } from "./ClearCacheButton";
+import {
+  ClearCacheButton,
+  CONTENT_CLEAR_DESCRIPTION,
+} from "./ClearCacheButton";
 import { imageColumn, nameColumn, serverFilter } from "./listColumns";
 import { serverPaging, usePagedList } from "./usePagedList";
 
@@ -85,7 +88,7 @@ export function AuthorsPage({
       render: (_, item) =>
         item.isContributor ? (
           <ClearCacheButton
-            description="This contributor's page on reptiles.ge renders fresh on its next visit, in every language. Photo credits on other pages are not cleared."
+            description={CONTENT_CLEAR_DESCRIPTION}
             failure="The contributor cache could not be cleared. Try again in a minute."
             label="Clear cache"
             onSessionExpired={onSessionExpired}
@@ -105,7 +108,7 @@ export function AuthorsPage({
     <AdminListView<AdminAuthor>
       actions={
         <ClearCacheButton
-          description="Every page that shows authors renders fresh on its next visit: the contributor pages, every species profile (photo credits), news articles, the home page, about, contact and photo-use. This is most of the site."
+          description={CONTENT_CLEAR_DESCRIPTION}
           failure="The authors cache could not be cleared. Try again in a minute."
           label="Clear authors cache"
           onSessionExpired={onSessionExpired}

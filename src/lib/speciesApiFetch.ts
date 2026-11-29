@@ -1,7 +1,14 @@
-const SPECIES_REVALIDATE_SECONDS = 3600;
+import { currentCacheScope } from "@/lib/cacheScopeStore";
+
+export const CACHE_SCOPE_HEADER = "X-Site-Cache-Scope";
 
 export function speciesFetchOptions(tags: string[]) {
+  const scope = currentCacheScope();
+  if (!scope) {
+    return { init: { next: { revalidate: false as const, tags } } };
+  }
   return {
-    init: { next: { revalidate: SPECIES_REVALIDATE_SECONDS, tags } },
+    headers: { [CACHE_SCOPE_HEADER]: scope },
+    init: { next: { revalidate: false as const, tags: [scope] } },
   };
 }

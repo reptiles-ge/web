@@ -71,6 +71,7 @@ describe("POST /v1/admin/species/:id/status", () => {
     });
     expect(response.status).toBe(200);
     expect(body.data).toStrictEqual({
+      cacheCleared: true,
       status: "unpublished",
       version: before.version + 1,
     });
@@ -96,7 +97,26 @@ describe("POST /v1/admin/species/:id/status", () => {
     });
     expect(back.body.data.version).toBe(after.version + 1);
     expect((await record()).record.status).toBe("published");
-    expect(siteFetch).not.toHaveBeenCalled();
+    expect(siteFetch).toHaveBeenCalledTimes(2);
+    for (const [request] of siteFetch.mock.calls) {
+      expect(JSON.parse(await request.clone().text())).toEqual({
+        tags: ["species", `species:${ID}`],
+      });
+    }
+  });
+
+  it("saves the status but reports a cache that could not be cleared", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    siteFetch.mockResolvedValue(new Response(null, { status: 503 }));
+    const before = await record();
+    const { body, response } = await post<{ cacheCleared: boolean }>({
+      expectedVersion: before.version,
+      status: "unpublished",
+    });
+    expect(response.status).toBe(200);
+    expect(body.data.cacheCleared).toBe(false);
+    expect((await record()).record.status).toBe("unpublished");
+    log.mockRestore();
   });
 
   it("refuses an unchanged or unknown status", async () => {
@@ -202,6 +222,26 @@ describe("POST /v1/admin/species/status", () => {
     expect(
       sqlite.prepare("SELECT status FROM species WHERE id = ?").get(hidden),
     ).toEqual({ status: "unpublished" });
+    expect(body.data).toMatchObject({ cacheCleared: true });
+    expect(siteFetch).toHaveBeenCalledOnce();
+    const [request] = siteFetch.mock.calls[0]!;
+    expect(JSON.parse(await request.clone().text())).toEqual({
+      tags: ["species", `species:${hidden}`],
+    });
+  });
+
+  it("clears nothing when no species changed", async () => {
+    const { body, response } = await bulk<{ cacheCleared: boolean }>({
+      species: [
+        {
+          expectedVersion: version("dolichophis-caspius"),
+          id: "dolichophis-caspius",
+        },
+      ],
+      status: "unpublished",
+    });
+    expect(response.status).toBe(200);
+    expect(body.data.cacheCleared).toBe(true);
     expect(siteFetch).not.toHaveBeenCalled();
   });
 

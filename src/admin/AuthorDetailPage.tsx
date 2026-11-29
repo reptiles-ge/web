@@ -20,7 +20,10 @@ import {
   fetchAdminAuthorRecord,
 } from "./authors";
 import { AuthorTextsEditor } from "./AuthorTextsEditor";
-import { ClearCacheButton } from "./ClearCacheButton";
+import {
+  ClearCacheButton,
+  CONTENT_CLEAR_DESCRIPTION,
+} from "./ClearCacheButton";
 import { PhotoThumbnail } from "./PhotoThumbnail";
 import { SPECIES_STATUS_COLORS } from "./species";
 import { useAdminData } from "./useAdminList";
@@ -143,7 +146,7 @@ export function AuthorDetailPage({
                 <Button onClick={reload}>Reload</Button>
                 {author.isContributor ? (
                   <ClearCacheButton
-                    description="This contributor's page on reptiles.ge renders fresh on its next visit, in every language. Photo credits on other pages are not cleared."
+                    description={CONTENT_CLEAR_DESCRIPTION}
                     failure="The contributor cache could not be cleared. Try again in a minute."
                     label="Clear cache"
                     onSessionExpired={onSessionExpired}

@@ -1,5 +1,9 @@
 import { serverEnv } from "@/lib/env";
-import { purgeSiteCache } from "@/lib/responseStoreDataCache";
+import {
+  purgeSiteCache,
+  purgeSiteCacheTags,
+} from "@/lib/responseStoreDataCache";
+import { siteRevalidateBody } from "@/lib/siteCacheTags";
 
 const noindex = { "X-Robots-Tag": "noindex, nofollow" };
 
@@ -14,7 +18,15 @@ export async function POST(request: Request) {
       { headers: noindex, status: 401 },
     );
   }
-  const purged = await purgeSiteCache().catch((error: unknown) => {
+  const scope = await readScope(request);
+  if (scope === "invalid") {
+    return Response.json(
+      { error: "Invalid cache tags" },
+      { headers: noindex, status: 400 },
+    );
+  }
+  const purge = scope ? purgeSiteCacheTags(scope) : purgeSiteCache();
+  const purged = await purge.catch((error: unknown) => {
     console.error("Site cache purge failed", error);
     return false;
   });
@@ -24,7 +36,23 @@ export async function POST(request: Request) {
       { headers: noindex, status: 503 },
     );
   }
-  return Response.json({ revalidated: true }, { headers: noindex });
+  return Response.json(
+    { revalidated: true, ...(scope ? { tags: scope } : {}) },
+    { headers: noindex },
+  );
+}
+
+async function readScope(
+  request: Request,
+): Promise<"invalid" | null | string[]> {
+  const text = await request.text();
+  if (!text) return null;
+  try {
+    const parsed = siteRevalidateBody.safeParse(JSON.parse(text));
+    return parsed.success ? parsed.data.tags : "invalid";
+  } catch {
+    return "invalid";
+  }
 }
 
 async function sameSecret(header: null | string, token: string) {

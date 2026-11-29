@@ -15,7 +15,11 @@ import {
 } from "../db/authors";
 import { NO_STORE } from "../lib/cache";
 import { ApiError } from "../lib/errors";
-import { clearCaches, ensureSiteRevalidated } from "../lib/revalidateSite";
+import {
+  clearCaches,
+  CONTENT_SCOPE,
+  ensureSiteRevalidated,
+} from "../lib/revalidateSite";
 import { scheduleCacheClear } from "../lib/scheduledCacheClear";
 import { validate } from "../lib/validate";
 import { rateLimitAdmin } from "../middleware/rateLimitAdmin";
@@ -52,7 +56,7 @@ export const adminAuthors = new Hono<ApiEnv>()
     rateLimitAdmin,
     requireAdminSession,
     async (c) => {
-      await ensureSiteRevalidated(clearCaches(c.env));
+      await ensureSiteRevalidated(clearCaches(c.env, CONTENT_SCOPE));
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { tags: ["authors"] } }, 200);
     },
@@ -68,7 +72,7 @@ export const adminAuthors = new Hono<ApiEnv>()
       if ((await readAuthorContributor(c.env.DB, id)) === null) {
         throw new ApiError(404, "not_found", "Author not found");
       }
-      await ensureSiteRevalidated(clearCaches(c.env));
+      await ensureSiteRevalidated(clearCaches(c.env, CONTENT_SCOPE));
       c.header("Cache-Control", NO_STORE);
       return c.json({ data: { id } }, 200);
     },

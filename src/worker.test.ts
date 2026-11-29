@@ -7,6 +7,7 @@ import {
 } from "@/lib/maintenance";
 import { MARKDOWN_CONTENT_TYPE } from "@/lib/markdownNegotiation";
 import { SITEMAP_CACHE_CONTROL } from "@/lib/responseCacheControl";
+import { currentCacheScope } from "@/lib/siteCacheScope";
 import worker from "@/worker";
 
 import { defined } from "../tests/support/defined";
@@ -192,6 +193,32 @@ describe("Worker fetch", () => {
     expect(response.headers.get("Content-Type")).toBe(MARKDOWN_CONTENT_TYPE);
     expect(response.headers.get("Cache-Control")).toBe(VINEXT_DEFAULT);
     expect(await response.text()).toBe("# გველები\n");
+  });
+
+  it("renders a species page in that species' cache scope, other pages in none", async () => {
+    const scopes: Array<string | undefined> = [];
+    baseFetch.mockImplementation(async () => {
+      await Promise.resolve();
+      scopes.push(currentCacheScope());
+      return appResponse("text/html; charset=utf-8");
+    });
+    for (const path of [
+      "/gvelebi/giurza",
+      "/en/snakes/macrovipera-lebetina?_rsc=abc",
+      "/gvelebi/giurza.md",
+      "/gvelebi",
+      "/news",
+    ]) {
+      await worker.fetch(new Request(`https://reptiles.ge${path}`), {}, {});
+    }
+    expect(scopes).toEqual([
+      "species:macrovipera-lebetina",
+      "species:macrovipera-lebetina",
+      "species:macrovipera-lebetina",
+      undefined,
+      undefined,
+    ]);
+    expect(currentCacheScope()).toBeUndefined();
   });
 
   it("answers a .md URL with its page as Markdown", async () => {

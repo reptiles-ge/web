@@ -12,11 +12,11 @@ type Status = AdminSpecies["status"];
 
 const STATUS_NOTES: Record<Status, string> = {
   draft:
-    "A species that was never public. It is hidden from reptiles.ge once the cache is cleared.",
+    "A species that was never public. Its pages, the hubs and the lists are cleared, so it is hidden from reptiles.ge.",
   published:
-    "The species shows on reptiles.ge once the cache is cleared. It needs a Georgian slug. Its URL table updates on the next deploy.",
+    "The species shows on reptiles.ge right away: its pages, the hubs and the lists are cleared. Other species' pages keep their cache. It needs a Georgian slug. Its URL table updates on the next deploy.",
   unpublished:
-    "A species taken off the site. It is hidden from reptiles.ge once the cache is cleared.",
+    "A species taken off the site. Its pages, the hubs and the lists are cleared, so it is hidden from reptiles.ge.",
 };
 
 const STATUSES = Object.keys(SPECIES_STATUS_COLORS) as Status[];
@@ -44,8 +44,10 @@ export function SpeciesStatusControl({
     try {
       const saved = await setSpeciesStatus(id, next, version);
       onChanged(
-        saved,
-        `Status set to ${next}. Clear the cache to update reptiles.ge.`,
+        saved.version,
+        saved.cacheCleared
+          ? `Status set to ${next}. The species' pages and the lists are cleared.`
+          : `Status set to ${next}, but the cache could not be cleared. Press Clear species lists and this species' Clear cache in a minute.`,
       );
     } catch (caught) {
       if (caught instanceof SessionExpiredError) {

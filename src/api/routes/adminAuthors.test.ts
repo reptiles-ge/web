@@ -292,7 +292,7 @@ function listAuthorsWith(query: string) {
 
 async function sentBody() {
   const [request] = siteFetch.mock.calls[0]!;
-  return Promise.resolve(request.body);
+  return JSON.parse(await request.clone().text()) as unknown;
 }
 
 describe("GET /v1/admin/authors", () => {
@@ -441,14 +441,18 @@ describe("POST /v1/admin/authors/:id/revalidate and /revalidate", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(body.data).toEqual({ id: "sandro-khakhva" });
-    expect(await sentBody()).toBeNull();
+    expect(await sentBody()).toEqual({
+      tags: ["species", "authors", "news"],
+    });
   });
 
   it("revalidates every page that shows authors", async () => {
     const { body, response } = await adminAction("/revalidate");
     expect(response.status).toBe(200);
     expect(body.data).toEqual({ tags: ["authors"] });
-    expect(await sentBody()).toBeNull();
+    expect(await sentBody()).toEqual({
+      tags: ["species", "authors", "news"],
+    });
   });
 
   it("answers 404 for an unknown author and 502 when the site fails", async () => {

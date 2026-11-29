@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 import createResponseStoreDataCache, {
   NonReplayingResponseStoreCache,
   purgeSiteCache,
+  purgeSiteCacheTags,
 } from "./responseStoreDataCache";
 
 type Put = [Request, Response, Record<string, unknown>];
@@ -101,6 +102,46 @@ describe("NonReplayingResponseStoreCache", () => {
     expect(await cache.purgeEverything()).toBe(false);
   });
 
+  it("purges by the same tags a stored fetch carries, once each", async () => {
+    const { puts, store } = memoryStore();
+    const cache = new NonReplayingResponseStoreCache(store as never);
+    await cache.set("key", value as never, {
+      revalidate: false,
+      tags: ["species:bubo-bubo"],
+    });
+    const stored = puts[0]![1].headers.get("Cache-Tag")!.split(",");
+    expect(
+      await cache.purgeTags(["species:bubo-bubo", "species:bubo-bubo"]),
+    ).toBe(true);
+    const [options] = store.purge.mock.calls[0]!;
+    expect(options).toEqual({ tags: [expect.any(String) as string] });
+    expect(stored).toContain(options.tags![0]);
+    expect(options.tags![0]).not.toBe("species:bubo-bubo");
+  });
+
+  it("reports a tag purge the edge refused", async () => {
+    const { store } = memoryStore();
+    const cache = new NonReplayingResponseStoreCache(store as never);
+    store.purge.mockResolvedValueOnce({
+      backingStoreUpdated: true,
+      edgePurgeAccepted: false,
+    });
+    expect(await cache.purgeTags(["species"])).toBe(false);
+  });
+
+  it("stores a fetch cached until a clear for years, not an hour", async () => {
+    const { puts, store } = memoryStore();
+    const cache = new NonReplayingResponseStoreCache(store as never);
+    await cache.set("key", { ...value, revalidate: false } as never, {
+      revalidate: false,
+      tags: ["species"],
+    });
+    const maxAge = Number(
+      /max-age=(\d+)/.exec(puts[0]![1].headers.get("Cache-Control")!)![1],
+    );
+    expect(maxAge).toBeGreaterThan(365 * 24 * 3600);
+  });
+
   it("starts a new purge for tags revalidated after the last one was sent", async () => {
     const { store } = memoryStore();
     const cache = new NonReplayingResponseStoreCache(store as never);
@@ -111,6 +152,9 @@ describe("NonReplayingResponseStoreCache", () => {
 
   it("is what the adapter factory and the site purge build", async () => {
     await expect(purgeSiteCache()).rejects.toThrow(
+      "Workers Response Store adapter must run through its generated Cloudflare worker entry",
+    );
+    await expect(purgeSiteCacheTags(["species"])).rejects.toThrow(
       "Workers Response Store adapter must run through its generated Cloudflare worker entry",
     );
     expect(() => createResponseStoreDataCache()).toThrow(

@@ -1,16 +1,24 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { purgeSiteCache } from "@/lib/responseStoreDataCache";
+import {
+  purgeSiteCache,
+  purgeSiteCacheTags,
+} from "@/lib/responseStoreDataCache";
 
 import { POST } from "./route";
 
 vi.mock("@/lib/responseStoreDataCache", () => ({
   purgeSiteCache: vi.fn(async () => true),
+  purgeSiteCacheTags: vi.fn(async () => true),
 }));
 
-function request(token?: string) {
+function request(token?: string, body?: string) {
   return new Request("https://reptiles.ge/api/revalidate", {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    ...(body === undefined ? {} : { body }),
+    headers: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+    },
     method: "POST",
   });
 }
@@ -51,5 +59,48 @@ describe("POST /api/revalidate", () => {
       expect.any(Error),
     );
     log.mockRestore();
+  });
+
+  it("purges only the tags it is given", async () => {
+    vi.stubEnv("REVALIDATE_TOKEN", "secret");
+    const tags = ["species", "species:bubo-bubo", "authors", "news"];
+    const response = await POST(request("secret", JSON.stringify({ tags })));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ revalidated: true, tags });
+    expect(purgeSiteCacheTags).toHaveBeenCalledExactlyOnceWith(tags);
+    expect(purgeSiteCache).not.toHaveBeenCalled();
+  });
+
+  it("refuses tags it does not know and a body that is not JSON", async () => {
+    vi.stubEnv("REVALIDATE_TOKEN", "secret");
+    for (const body of [
+      "not json",
+      JSON.stringify({}),
+      JSON.stringify({ tags: [] }),
+      JSON.stringify({ tags: ["layout"] }),
+      JSON.stringify({ tags: ["species:Bubo_bubo"] }),
+      JSON.stringify({ extra: true, tags: ["species"] }),
+      JSON.stringify({ tags: Array.from({ length: 51 }, () => "news") }),
+    ]) {
+      const response = await POST(request("secret", body));
+      expect(response.status, body).toBe(400);
+    }
+    expect(purgeSiteCacheTags).not.toHaveBeenCalled();
+    expect(purgeSiteCache).not.toHaveBeenCalled();
+  });
+
+  it("checks the token before it reads the tags", async () => {
+    vi.stubEnv("REVALIDATE_TOKEN", "secret");
+    const response = await POST(request("nope", "not json"));
+    expect(response.status).toBe(401);
+  });
+
+  it("answers 503 when Cloudflare refuses a tag purge", async () => {
+    vi.stubEnv("REVALIDATE_TOKEN", "secret");
+    vi.mocked(purgeSiteCacheTags).mockResolvedValueOnce(false);
+    const response = await POST(
+      request("secret", JSON.stringify({ tags: ["species"] })),
+    );
+    expect(response.status).toBe(503);
   });
 });
