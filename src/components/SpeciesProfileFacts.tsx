@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 
 import type { DangerLevel, SpeciesStat } from "@/data/species";
 import type { AppLocale } from "@/i18n/routing";
+import type { SpeciesActivityMonths } from "@/lib/speciesActivityMonths";
 
+import { SpeciesActivityStrip } from "@/components/SpeciesActivityStrip";
 import { SpeciesPageStats } from "@/components/SpeciesPageStats";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -15,13 +17,21 @@ import {
 } from "@/lib/speciesFactVisuals";
 import { SPECIES_SECTION_IDS } from "@/lib/toc";
 
-type FactTile = {
-  stat: SpeciesStat;
-  visual: null | SpeciesFactVisual;
-  wide: boolean;
-};
+type FactTile =
+  | {
+      activity: SpeciesActivityMonths;
+      kind: "activity";
+      wide: true;
+    }
+  | {
+      kind: "stat";
+      stat: SpeciesStat;
+      visual: null | SpeciesFactVisual;
+      wide: boolean;
+    };
 
 type SpeciesProfileFactsProps = {
+  activity?: null | SpeciesActivityMonths;
   danger?: DangerLevel;
   dangerValue: null | string;
   displayStats: SpeciesStat[];
@@ -44,6 +54,7 @@ const DESKTOP_SPAN = [
 ];
 
 export async function SpeciesProfileFacts({
+  activity = null,
   danger,
   dangerValue,
   displayStats,
@@ -56,7 +67,7 @@ export async function SpeciesProfileFacts({
   views,
 }: SpeciesProfileFactsProps) {
   const t = await getTranslations({ locale, namespace: "profile" });
-  const tiles = factTiles(displayStats, locale);
+  const tiles = factTiles(displayStats, locale, activity);
 
   if (tiles.length === 0) return null;
 
@@ -87,26 +98,33 @@ export async function SpeciesProfileFacts({
                   "min-w-0 rounded-[22px] bg-card px-4 pt-[15px] pb-4 shadow-[0_1px_2px_rgba(14,20,17,0.04)] lg:rounded-[26px] lg:px-[22px] lg:py-5 lg:shadow-[0_16px_40px_rgba(14,20,17,0.06)]",
                   tileSpan(tiles, index),
                 )}
-                key={tile.stat.label}
+                key={tile.kind === "stat" ? tile.stat.label : tile.kind}
               >
-                <dt className="text-[11px] leading-relaxed font-medium tracking-[0.14em] wrap-break-word text-muted-foreground">
-                  {tile.stat.label}
-                </dt>
-                <dd className="mt-[7px] font-display text-[16px] leading-[1.3] font-semibold wrap-break-word text-foreground lg:mt-2 lg:text-[19px]">
-                  <span>
-                    <SpeciesProfileStatValue
-                      danger={danger}
-                      dangerValue={dangerValue}
-                      linkDangerStats={linkDangerStats}
-                      value={
-                        tile.visual?.kind === "iucn" && tile.visual.statusCode
-                          ? t(`iucnStatus.${tile.visual.statusCode}`)
-                          : tile.stat.value
-                      }
-                    />
-                  </span>
-                  {tile.visual ? <FactVisual visual={tile.visual} /> : null}
-                </dd>
+                {tile.kind === "activity" ? (
+                  <ActivityTile activity={tile.activity} locale={locale} />
+                ) : (
+                  <>
+                    <dt className="text-[11px] leading-relaxed font-medium tracking-[0.14em] wrap-break-word text-muted-foreground">
+                      {tile.stat.label}
+                    </dt>
+                    <dd className="mt-[7px] font-display text-[16px] leading-[1.3] font-semibold wrap-break-word text-foreground lg:mt-2 lg:text-[19px]">
+                      <span>
+                        <SpeciesProfileStatValue
+                          danger={danger}
+                          dangerValue={dangerValue}
+                          linkDangerStats={linkDangerStats}
+                          value={
+                            tile.visual?.kind === "iucn" &&
+                            tile.visual.statusCode
+                              ? t(`iucnStatus.${tile.visual.statusCode}`)
+                              : tile.stat.value
+                          }
+                        />
+                      </span>
+                      {tile.visual ? <FactVisual visual={tile.visual} /> : null}
+                    </dd>
+                  </>
+                )}
               </div>
             ))}
           </dl>
@@ -116,10 +134,57 @@ export async function SpeciesProfileFacts({
   );
 }
 
-function factTiles(stats: SpeciesStat[], locale: AppLocale): FactTile[] {
-  const tiles = stats.map((stat) => {
+async function ActivityTile({
+  activity,
+  locale,
+}: {
+  activity: SpeciesActivityMonths;
+  locale: AppLocale;
+}) {
+  const t = await getTranslations({ locale, namespace: "profile" });
+  const shortMonth = new Intl.DateTimeFormat(locale, {
+    month: "short",
+    timeZone: "UTC",
+  });
+  const longMonth = new Intl.DateTimeFormat(locale, {
+    month: "long",
+    timeZone: "UTC",
+  });
+  const monthDate = (month: number) => new Date(Date.UTC(2026, month, 1));
+  const range = activity.yearRound
+    ? t("activityYearRound")
+    : t("activityRange", {
+        first: longMonth.format(monthDate(activity.firstMonth)),
+        last: longMonth.format(monthDate(activity.lastMonth)),
+      });
+
+  return (
+    <SpeciesActivityStrip
+      ariaLabel={t("activityAria", { range })}
+      label={t("activityLabel")}
+      levels={activity.levels}
+      monthLabels={activity.levels.map((_, month) =>
+        shortMonth.format(monthDate(month)).replace(/\.$/, ""),
+      )}
+      nowLabels={{
+        edge: t("activityNowEdge"),
+        off: t("activityNowOff"),
+        on: t("activityNowOn"),
+      }}
+      range={range}
+    />
+  );
+}
+
+function factTiles(
+  stats: SpeciesStat[],
+  locale: AppLocale,
+  activity: null | SpeciesActivityMonths,
+): FactTile[] {
+  const tiles = stats.map((stat): FactTile => {
     const visual = getSpeciesFactVisual(stat, locale);
     return {
+      kind: "stat",
       stat,
       visual,
       wide: visual?.kind === "range" && isSizeStatLabel(stat.label),
@@ -127,6 +192,7 @@ function factTiles(stats: SpeciesStat[], locale: AppLocale): FactTile[] {
   });
   return [
     ...tiles.filter((tile) => tile.wide),
+    ...(activity ? [{ activity, kind: "activity", wide: true } as const] : []),
     ...tiles.filter((tile) => !tile.wide),
   ];
 }
