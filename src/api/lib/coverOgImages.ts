@@ -9,8 +9,8 @@ import type { ApiBindings, CdnBucket, ImagesBinding } from "../env";
 
 import { listDesktopCovers } from "../db/speciesCovers";
 
-export const OG_RENDERS_PER_RUN = 10;
-export const OG_MAX_SOURCE_BYTES = 20 * 1024 * 1024;
+const OG_RENDERS_PER_RUN = 10;
+const OG_MAX_SOURCE_BYTES = 20 * 1024 * 1024;
 export const OG_MAX_BYTES = 300_000;
 const OG_QUALITIES = [82, 76, 70, 64] as const;
 const OG_PREFIX = "og/";

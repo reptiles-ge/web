@@ -23,6 +23,7 @@
           "src/admin/PhotoUploadButton.tsx",
           "src/admin/drafts.ts",
           "src/admin/photoEncoding.ts",
+          "src/api/lib/coverOgImages.ts",
           "src/api/routes/adminDrafts.ts"
         ],
         "rules": ["react-doctor/async-await-in-loop"]

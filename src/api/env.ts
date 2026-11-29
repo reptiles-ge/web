@@ -101,16 +101,20 @@ export type CdnBucket = {
   ) => Promise<unknown>;
 };
 
-export type CdnObject = {
-  arrayBuffer: () => Promise<ArrayBuffer>;
-  size: number;
-};
-
 export type ImagesBinding = {
   input: (stream: ReadableStream<Uint8Array>) => ImagesTransformer;
 };
 
-export type ImagesTransformer = {
+export type RateLimiter = {
+  limit: (options: { key: string }) => Promise<{ success: boolean }>;
+};
+
+type CdnObject = {
+  arrayBuffer: () => Promise<ArrayBuffer>;
+  size: number;
+};
+
+type ImagesTransformer = {
   output: (options: {
     format: "image/jpeg";
     quality: number;
@@ -122,8 +126,4 @@ export type ImagesTransformer = {
     height: number;
     width: number;
   }) => ImagesTransformer;
-};
-
-export type RateLimiter = {
-  limit: (options: { key: string }) => Promise<{ success: boolean }>;
 };
