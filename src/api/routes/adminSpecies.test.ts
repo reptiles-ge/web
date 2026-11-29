@@ -293,6 +293,24 @@ describe("PUT /v1/admin/species/:id", () => {
     const cases: Array<[string, (value: SpeciesRecord) => void]> = [
       ["faq count", (value) => value.translations.en.faq?.pop()],
       [
+        "caution entries",
+        (value) => {
+          delete value.translations.ru.caution?.why;
+        },
+      ],
+      [
+        "empty caution",
+        (value) => {
+          value.base.caution = {};
+        },
+      ],
+      [
+        "caution on a harmless species",
+        (value) => {
+          value.base.danger = "Harmless";
+        },
+      ],
+      [
         "colors",
         (value) => {
           value.translations.ru.identification = {

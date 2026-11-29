@@ -18,6 +18,7 @@ import { BiologyDisclosure } from "@/components/BiologyDisclosure";
 import { BiologyExpandable } from "@/components/BiologyExpandable";
 import { SpeciesRangeMap } from "@/components/map/SpeciesRangeMap";
 import { SectionNav } from "@/components/SectionNav";
+import { SpeciesCautionSection } from "@/components/SpeciesCautionSection";
 import { SpeciesFaqSection } from "@/components/SpeciesFaqSection";
 import { SpeciesGallery } from "@/components/SpeciesGallery";
 import { SpeciesGuideFeature } from "@/components/SpeciesGuideFeature";
@@ -43,6 +44,7 @@ import { getContributorDirectory } from "@/lib/authorsApi";
 import { type HubClusterCard } from "@/lib/clusterGuides";
 import { cn } from "@/lib/cn";
 import { formatPhotoDate } from "@/lib/formatDate";
+import { getSpeciesActivityMonths } from "@/lib/speciesActivityMonths";
 import {
   getSpeciesIdentificationPhoto,
   isPlaceholderBody,
@@ -165,6 +167,7 @@ export async function SpeciesProfileBody({
       <SpeciesProfileSummary
         dangerValue={dangerValue}
         displayStats={displayStats}
+        fieldRecords={fieldRecords}
         gallery={mobileGallery}
         guideLinks={guideLinks}
         heroCredit={heroCredit}
@@ -186,6 +189,7 @@ export async function SpeciesProfileBody({
         riskLevel={riskLevel}
         sections={{
           biology: naturalHistoryBlocks.length > 0,
+          caution: Boolean(species.caution),
           faq: Boolean(species.faq?.length),
           gallery: gallery.length > 0,
           habitat: false,
@@ -255,6 +259,14 @@ export async function SpeciesProfileBody({
         speciesName={species.commonName}
         updatedAt={species.updatedAt}
       />
+
+      {species.caution ? (
+        <SpeciesCautionSection
+          caution={species.caution}
+          group={speciesGroup(species)}
+          locale={locale}
+        />
+      ) : null}
 
       <SpeciesProfileBiology
         blocks={naturalHistoryBlocks}
@@ -717,6 +729,7 @@ async function SpeciesProfileNavigation({
     SPECIES_SECTION_IDS.overview,
     SPECIES_SECTION_IDS.identification,
     SPECIES_SECTION_IDS.range,
+    SPECIES_SECTION_IDS.caution,
     SPECIES_SECTION_IDS.biology,
     SPECIES_SECTION_IDS.gallery,
     SPECIES_SECTION_IDS.faq,
@@ -725,6 +738,7 @@ async function SpeciesProfileNavigation({
   const ids = sectionOrder.filter((id) => availableIds.includes(id));
   const labels = {
     [SPECIES_SECTION_IDS.biology]: t("biology"),
+    [SPECIES_SECTION_IDS.caution]: t("cautionEyebrow"),
     [SPECIES_SECTION_IDS.faq]: t("faq"),
     [SPECIES_SECTION_IDS.gallery]: t("gallery"),
     [SPECIES_SECTION_IDS.habitat]: t("habitat"),
@@ -755,6 +769,7 @@ async function SpeciesProfileNavigation({
 async function SpeciesProfileSummary({
   dangerValue,
   displayStats,
+  fieldRecords,
   gallery,
   guideLinks,
   heroCredit,
@@ -766,6 +781,7 @@ async function SpeciesProfileSummary({
   SpeciesProfileBodyProps,
   | "dangerValue"
   | "displayStats"
+  | "fieldRecords"
   | "gallery"
   | "guideLinks"
   | "heroCredit"
@@ -807,6 +823,7 @@ async function SpeciesProfileSummary({
           <SpeciesMobileLede description={species.description} />
         ) : null}
         <SpeciesProfileFacts
+          activity={getSpeciesActivityMonths(fieldRecords)}
           danger={species.danger}
           dangerValue={dangerValue}
           displayStats={displayStats}

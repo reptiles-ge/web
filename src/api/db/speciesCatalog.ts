@@ -5,6 +5,8 @@ import type {
   GalleryImage,
   PhotoCredit,
   Species,
+  SpeciesCaution,
+  SpeciesCautionKind,
   SpeciesIdentification,
   SpeciesTranslation,
 } from "@/data/speciesTypes";
@@ -116,6 +118,13 @@ export type SpeciesCatalogScope = {
 export type SpeciesMatch = { sql: string; value: string };
 
 type CatalogRows = {
+  caution: Array<{
+    body: string;
+    kind_id: SpeciesCautionKind;
+    locale: string;
+    species_id: string;
+    title: string;
+  }>;
   colors: Array<{ color: string; species_id: string }>;
   faq: Array<{
     answer: string;
@@ -269,6 +278,11 @@ export function speciesCatalogQuery(
       : {}),
     ...(parts.faq
       ? {
+          caution: statement(
+            "SELECT species_id, locale, kind_id, title, body FROM species_caution",
+            [...speciesClauses("species_id"), ...localeClause(textLocales)],
+            " ORDER BY species_id, locale, kind_id",
+          ),
           faq: statement(
             "SELECT species_id, locale, question, answer FROM species_faq",
             [...speciesClauses("species_id"), ...localeClause(textLocales)],
@@ -340,6 +354,7 @@ export function speciesCatalogQuery(
       ) as Partial<CatalogRows>;
       return buildSpeciesCatalog(
         {
+          caution: rows.caution ?? [],
           colors: rows.colors ?? [],
           faq: rows.faq ?? [],
           habitats: rows.habitats ?? [],
@@ -362,6 +377,7 @@ export function speciesCatalogQuery(
 
 function buildSpeciesCatalog(
   {
+    caution,
     colors,
     faq,
     habitats,
@@ -383,6 +399,7 @@ function buildSpeciesCatalog(
     (row) => `${row.species_id}:${row.locale}:${row.kind}`,
   );
   const faqBy = group(faq, (row) => `${row.species_id}:${row.locale}`);
+  const cautionBy = group(caution, (row) => `${row.species_id}:${row.locale}`);
   const statsBy = group(stats, (row) => `${row.species_id}:${row.locale}`);
   const colorsBy = group(colors, (row) => row.species_id);
   const sourcesBy = group(sources, (row) => row.species_id);
@@ -429,6 +446,7 @@ function buildSpeciesCatalog(
         textsBy,
         itemsBy,
         faqBy,
+        cautionBy,
         statsBy,
         colorList,
       );
@@ -555,6 +573,7 @@ function localizedText(
   textsBy: Localized<TextRow>,
   itemsBy: Localized<{ text: string }>,
   faqBy: Localized<{ answer: string; question: string }>,
+  cautionBy: Localized<CatalogRows["caution"][number]>,
   statsBy: Localized<{ label: string; value: string }>,
   colors: string[],
 ) {
@@ -565,6 +584,10 @@ function localizedText(
   const faq = (faqBy.get(`${id}:${locale}`) ?? []).map(
     ({ answer, question }) => ({ answer, question }),
   );
+  const caution: SpeciesCaution = {};
+  for (const entry of cautionBy.get(`${id}:${locale}`) ?? []) {
+    caution[entry.kind_id] = { body: entry.body, title: entry.title };
+  }
   const identification: SpeciesIdentification | undefined =
     row.identification_summary === null
       ? undefined
@@ -577,6 +600,7 @@ function localizedText(
   return {
     fields: compact({
       behavior: row.behavior,
+      caution: Object.keys(caution).length > 0 ? caution : undefined,
       commonName: row.common_name,
       conservation: row.conservation,
       description: row.description,

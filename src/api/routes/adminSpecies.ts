@@ -18,8 +18,10 @@ import { reservePhotoUploadKey } from "../db/photoUploadKeys";
 import { listAdminSpecies } from "../db/species";
 import { insertDraft, listPendingDrafts } from "../db/speciesDrafts";
 import { readSpeciesRecord, readSpeciesVersion } from "../db/speciesWrite";
+import { inBackground } from "../lib/background";
 import { NO_STORE } from "../lib/cache";
 import { cdnStorage } from "../lib/cdnStorage";
+import { renderMissingCoverOgImages } from "../lib/coverOgImages";
 import { ApiError, type ApiErrorCode } from "../lib/errors";
 import {
   addGalleryPhoto,
@@ -391,6 +393,9 @@ export const adminSpecies = new Hono<ApiEnv>()
         [],
         current,
       );
+      if (target !== "mobile") {
+        inBackground(c, renderMissingCoverOgImages(c.env, { speciesId: id }));
+      }
       return c.json({ data: { ...covers(record), version } }, 200);
     },
   )

@@ -17,6 +17,7 @@ export type ApiBindings = {
   CDN_REPLICA_BUCKET?: BackupBucket;
   D1_EXPORT_TOKEN?: string;
   DB: ApiDatabase;
+  IMAGES?: ImagesBinding;
   LOGIN_LIMITER?: RateLimiter;
   MCP_LIMITER?: RateLimiter;
   RATING_GLOBAL_LIMITER?: RateLimiter;
@@ -83,6 +84,7 @@ export type BackupUpload = {
 export type BackupUploadedPart = { etag: string; partNumber: number };
 
 export type CdnBucket = {
+  get: (key: string) => Promise<CdnObject | null>;
   list: (options: {
     cursor?: string;
     delimiter?: string;
@@ -99,6 +101,29 @@ export type CdnBucket = {
   ) => Promise<unknown>;
 };
 
+export type ImagesBinding = {
+  input: (stream: ReadableStream<Uint8Array>) => ImagesTransformer;
+};
+
 export type RateLimiter = {
   limit: (options: { key: string }) => Promise<{ success: boolean }>;
+};
+
+type CdnObject = {
+  arrayBuffer: () => Promise<ArrayBuffer>;
+  size: number;
+};
+
+type ImagesTransformer = {
+  output: (options: {
+    format: "image/jpeg";
+    quality: number;
+  }) => Promise<{ response: () => Response }>;
+  transform: (options: {
+    background?: string;
+    fit: "cover";
+    gravity: "auto";
+    height: number;
+    width: number;
+  }) => ImagesTransformer;
 };

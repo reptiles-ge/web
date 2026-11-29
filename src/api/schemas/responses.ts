@@ -163,6 +163,26 @@ const faq = component(
   "Question and answer shown on the profile.",
 );
 
+const cautionEntry = component(
+  "SpeciesCautionEntry",
+  z.strictObject({
+    body: doc(z.string(), `What to know. ${TEXT}`),
+    title: doc(z.string(), "Short answer."),
+  }),
+  "One card of the caution block.",
+);
+
+const caution = component(
+  "SpeciesCaution",
+  z.strictObject({
+    encounter: cautionEntry.optional(),
+    when: cautionEntry.optional(),
+    where: cautionEntry.optional(),
+    why: cautionEntry.optional(),
+  }),
+  "Where, when and why the species can bite or sting, and what to do on meeting it. Only species with a Moderate or High risk have it.",
+);
+
 const stat = component(
   "SpeciesStat",
   z.strictObject({
@@ -269,6 +289,7 @@ const catalogExtras = {
 const fullText = {
   audio: audio.optional(),
   behavior: text("Activity, seasons and reproduction."),
+  caution: caution.optional(),
   conservation: text("Conservation status and threats."),
   diet: text("What it eats."),
   facts: doc(z.array(z.string()), `Short facts. ${TEXT}`),

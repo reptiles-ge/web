@@ -15,6 +15,7 @@ import {
   organizationRef,
   SITE_OG_IMAGE_URL,
   siteEntityId,
+  speciesOgImageKeys,
   speciesOgImageUrl,
   websiteJsonLd,
 } from "@/lib/site";
@@ -109,6 +110,23 @@ describe("ogImageUrlFromSrc", () => {
     `${CDN_BASE}/`,
   ])("returns null for %j", (src) => {
     expect(ogImageUrlFromSrc(src)).toBeNull();
+  });
+});
+
+describe("speciesOgImageKeys", () => {
+  it("pairs a CDN cover with its og/ key", () => {
+    expect(speciesOgImageKeys("x", `${CDN_BASE}/birds/a%20b.png`)).toEqual({
+      og: "og/birds/a b.jpg",
+      source: "birds/a b.png",
+    });
+  });
+
+  it("answers null when the page does not use the og/ derivative", () => {
+    expect(
+      speciesOgImageKeys("neophron-percnopterus", `${CDN_BASE}/neophron.jpg`),
+    ).toBeNull();
+    expect(speciesOgImageKeys("x", "https://example.com/a.jpg")).toBeNull();
+    expect(speciesOgImageKeys("x", `${CDN_BASE}/og/a.jpg`)).toBeNull();
   });
 });
 
