@@ -426,6 +426,14 @@
     }
   },
   "profile": {
+    "cautionBiteLead": "При укусе:",
+    "cautionBiteLink": "Укус змеи",
+    "cautionEncounter": "Если встретили",
+    "cautionEyebrow": "Безопасность",
+    "cautionTitle": "Где быть осторожнее",
+    "cautionWhen": "Когда",
+    "cautionWhere": "Где",
+    "cautionWhy": "{group, select, insect {Почему жалит} scorpion {Почему жалит} other {Почему кусает}}",
     "back": "Все виды",
     "overview": "Обзор",
     "overviewTitle": "{name} в Грузии",

@@ -4,10 +4,13 @@ import type {
   GalleryImage,
   PhotoCredit,
   Species,
+  SpeciesCaution,
   SpeciesFieldRecord,
   SpeciesRangeMap,
   SpeciesTranslation,
 } from "@/data/speciesTypes";
+
+import { SPECIES_CAUTION_KINDS } from "@/data/speciesTypes";
 
 import {
   RANGE_MAP_TEXT_KEYS,
@@ -45,6 +48,7 @@ type Cell = SqlExpression | SqlValue;
 
 type TextSource = {
   behavior: string;
+  caution?: SpeciesCaution;
   commonName: string;
   conservation: string;
   description: string;
@@ -228,6 +232,11 @@ function addTexts(
   (text.faq ?? []).forEach((entry, index) =>
     add("species_faq", [id, locale, index, entry.question, entry.answer]),
   );
+  for (const kind of SPECIES_CAUTION_KINDS) {
+    const entry = text.caution?.[kind];
+    if (entry)
+      add("species_caution", [id, locale, kind, entry.title, entry.body]);
+  }
   text.stats.forEach((stat, index) =>
     add("species_stats", [id, locale, index, stat.label, stat.value]),
   );

@@ -426,6 +426,14 @@
     }
   },
   "profile": {
+    "cautionBiteLead": "ნაკბენის შემთხვევაში:",
+    "cautionBiteLink": "გველის ნაკბენი",
+    "cautionEncounter": "თუ შეგხვდათ",
+    "cautionEyebrow": "უსაფრთხოება",
+    "cautionTitle": "სად იყავით ფრთხილად",
+    "cautionWhen": "როდის",
+    "cautionWhere": "სად",
+    "cautionWhy": "{group, select, insect {რატომ ნესტრავს} scorpion {რატომ ნესტრავს} other {რატომ კბენს}}",
     "back": "ყველა სახეობა",
     "overview": "მიმოხილვა",
     "overviewTitle": "{name} საქართველოში",

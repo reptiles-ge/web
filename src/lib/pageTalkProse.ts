@@ -36,6 +36,7 @@ const PAGE_TALK_PATTERNS: Record<AppLocale, RegExp[]> = {
 
 const TEXT_FIELDS = [
   "behavior",
+  "caution",
   "commonName",
   "conservation",
   "description",

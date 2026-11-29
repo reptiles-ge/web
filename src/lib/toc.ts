@@ -1,6 +1,7 @@
 export const SPECIES_SECTION_IDS = {
   atAGlance: "at-a-glance",
   biology: "biology",
+  caution: "caution",
   faq: "faq",
   gallery: "gallery",
   habitat: "habitat",
@@ -16,6 +17,7 @@ export const SPECIES_SECTION_IDS = {
 
 export type SpeciesProfileSectionAvailability = {
   biology: boolean;
+  caution: boolean;
   faq: boolean;
   gallery: boolean;
   habitat: boolean;
@@ -26,6 +28,7 @@ export type SpeciesProfileSectionAvailability = {
 
 export function speciesProfileSectionIds({
   biology,
+  caution,
   faq,
   gallery,
   habitat,
@@ -42,6 +45,7 @@ export function speciesProfileSectionIds({
       : range
         ? [SPECIES_SECTION_IDS.range]
         : []),
+    ...(caution ? [SPECIES_SECTION_IDS.caution] : []),
     ...(biology ? [SPECIES_SECTION_IDS.biology] : []),
     ...(faq ? [SPECIES_SECTION_IDS.faq] : []),
     ...(sources ? [SPECIES_SECTION_IDS.sources] : []),

@@ -426,6 +426,14 @@
     }
   },
   "profile": {
+    "cautionBiteLead": "Isırılırsanız:",
+    "cautionBiteLink": "Yılan ısırığı",
+    "cautionEncounter": "Karşılaşırsanız",
+    "cautionEyebrow": "Güvenlik",
+    "cautionTitle": "Nerede dikkatli olmalı",
+    "cautionWhen": "Ne zaman",
+    "cautionWhere": "Nerede",
+    "cautionWhy": "{group, select, insect {Neden sokar} scorpion {Neden sokar} other {Neden ısırır}}",
     "back": "Tüm türler",
     "overview": "Genel bakış",
     "overviewTitle": "{name} Gürcistan'da",

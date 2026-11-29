@@ -74,6 +74,10 @@ export const SPECIES_TABLES = [
     name: "species_faq",
   },
   {
+    columns: ["species_id", "locale", "kind_id", "title", "body"],
+    name: "species_caution",
+  },
+  {
     columns: ["species_id", "locale", "position", "label", "value"],
     name: "species_stats",
   },
