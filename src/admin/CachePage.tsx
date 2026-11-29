@@ -78,7 +78,7 @@ export function CachePage({
           description={
             group.id === WHOLE_SITE
               ? "Every page on reptiles.ge renders fresh on its next visit, in every language. The first visits after this are slow until the cache fills again."
-              : `${group.description} These pages render fresh on their next visit, in every language.`
+              : `${group.description} Every button on this page clears the whole site cache, species profile pages included, in every language.`
           }
           failure="The cache could not be cleared. Try again in a minute."
           label="Clear cache"

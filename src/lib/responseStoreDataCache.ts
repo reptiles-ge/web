@@ -1,5 +1,6 @@
 import type { WorkersResponseStore } from "@cloudflare/workers-response-store";
 
+import { encodeCloudflareCacheTag } from "@vinext/cloudflare/cache/cdn-adapter.runtime";
 import {
   runWithResponseStoreInvocation,
   WorkersResponseStoreCacheHandler,
@@ -13,8 +14,14 @@ export class NonReplayingResponseStoreCache extends WorkersResponseStoreCacheHan
   private readonly pendingTags = new Set<string>();
 
   async purgeEverything() {
-    const store = Reflect.get(this, "store") as WorkersResponseStore;
-    const result = await store.purge({ purgeEverything: true });
+    const result = await this.responseStore().purge({ purgeEverything: true });
+    return result.edgePurgeAccepted;
+  }
+
+  async purgeTags(tags: readonly string[]) {
+    const result = await this.responseStore().purge({
+      tags: [...new Set(tags)].map(encodeCloudflareCacheTag),
+    });
     return result.edgePurgeAccepted;
   }
 
@@ -34,6 +41,10 @@ export class NonReplayingResponseStoreCache extends WorkersResponseStoreCacheHan
   override set(...args: Parameters<WorkersResponseStoreCacheHandler["set"]>) {
     return runWithResponseStoreInvocation("", false, () => super.set(...args));
   }
+
+  private responseStore() {
+    return Reflect.get(this, "store") as WorkersResponseStore;
+  }
 }
 
 export default function createResponseStoreDataCache() {
@@ -42,4 +53,8 @@ export default function createResponseStoreDataCache() {
 
 export async function purgeSiteCache() {
   return new NonReplayingResponseStoreCache().purgeEverything();
+}
+
+export async function purgeSiteCacheTags(tags: readonly string[]) {
+  return new NonReplayingResponseStoreCache().purgeTags(tags);
 }

@@ -17,7 +17,10 @@ import { MAX_PAGE_SIZE } from "@/lib/pagination";
 import { AdminDetailGate, AdminDetailHeader } from "./AdminDetail";
 import { AdminLink } from "./AdminLink";
 import { type AdminAuthor, fetchAdminAuthors } from "./authors";
-import { ClearCacheButton } from "./ClearCacheButton";
+import {
+  ClearCacheButton,
+  CONTENT_CLEAR_DESCRIPTION,
+} from "./ClearCacheButton";
 import {
   type AdminNewsRecord,
   clearNewsCache,
@@ -289,7 +292,7 @@ function NewsArticleEditor({
               Reload
             </Button>
             <ClearCacheButton
-              description="This article's pages on reptiles.ge render fresh on their next visit, in every language. News lists are not cleared."
+              description={CONTENT_CLEAR_DESCRIPTION}
               failure="The article cache could not be cleared. Try again in a minute."
               label="Clear cache"
               onSessionExpired={onSessionExpired}

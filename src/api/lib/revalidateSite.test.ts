@@ -4,7 +4,14 @@ import type { ApiBindings } from "../env";
 
 import { readCacheGeneration } from "../db/cacheGeneration";
 import { createSpeciesTestDatabase } from "../testing/sqliteDatabase";
-import { clearCaches, ensureSiteRevalidated } from "./revalidateSite";
+import {
+  clearCaches,
+  CONTENT_SCOPE,
+  ensureSiteRevalidated,
+  SPECIES_LIST_SCOPE,
+  speciesPagesScope,
+  speciesStatusScope,
+} from "./revalidateSite";
 
 let env: ApiBindings;
 let siteFetch: ReturnType<
@@ -34,6 +41,36 @@ describe("clearCaches", () => {
     expect(request.url).toBe("https://reptiles.ge/api/revalidate");
     expect(request.method).toBe("POST");
     expect(request.headers.get("Authorization")).toBe("Bearer site-secret");
+    expect(await request.text()).toBe("");
+  });
+
+  it("sends the tags of a scoped clear once each, as JSON", async () => {
+    expect(
+      await clearCaches(env, [
+        ...speciesStatusScope(["bubo-bubo", "bubo-bubo"]),
+        "species",
+      ]),
+    ).toBe(true);
+    expect(await readCacheGeneration(env.DB)).toBe(1);
+    const [request] = siteFetch.mock.calls[0]!;
+    expect(request.headers.get("Content-Type")).toBe("application/json");
+    expect(JSON.parse(await request.text())).toEqual({
+      tags: ["species", "species:bubo-bubo"],
+    });
+  });
+
+  it("names the scopes the routes clear", () => {
+    expect(SPECIES_LIST_SCOPE).toEqual(["species"]);
+    expect(CONTENT_SCOPE).toEqual(["species", "authors", "news"]);
+    expect(speciesPagesScope(["a", "b-c"])).toEqual([
+      "species:a",
+      "species:b-c",
+    ]);
+  });
+
+  it("clears nothing on the site for an empty scope", async () => {
+    expect(await clearCaches(env, [])).toBe(true);
+    expect(siteFetch).not.toHaveBeenCalled();
   });
 
   it("waits CACHE_GENERATION_TTL_MS before clearing the site", async () => {

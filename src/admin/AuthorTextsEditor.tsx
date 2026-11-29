@@ -14,7 +14,10 @@ import {
   authorTextIssues,
   authorTextsInput,
 } from "./authorTexts";
-import { ClearCacheButton } from "./ClearCacheButton";
+import {
+  ClearCacheButton,
+  CONTENT_CLEAR_DESCRIPTION,
+} from "./ClearCacheButton";
 import { PhotoThumbnail } from "./PhotoThumbnail";
 import { LocaleSwitch, SaveBar, TextField } from "./TextEditKit";
 import {
@@ -114,7 +117,7 @@ export function AuthorTextsEditor({
                   </Typography.Text>
                   {author.isContributor ? (
                     <ClearCacheButton
-                      description="This contributor's page renders fresh on its next visit, in every language."
+                      description={CONTENT_CLEAR_DESCRIPTION}
                       failure="The contributor cache could not be cleared. Try again in a minute."
                       label="Clear cache again"
                       onSessionExpired={onSessionExpired}

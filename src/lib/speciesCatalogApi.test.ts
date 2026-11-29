@@ -1,5 +1,5 @@
 import { http, HttpResponse } from "msw";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   catalogSpeciesFixture,
@@ -7,7 +7,12 @@ import {
 } from "../../tests/fixtures/speciesCatalog";
 import { reptilesApi } from "../../tests/msw/reptilesApi";
 import { recordRequests, server } from "../../tests/msw/server";
+import { runWithCacheScope } from "./siteCacheScope";
 import { getSpeciesCatalog } from "./speciesCatalogApi";
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 describe("getSpeciesCatalog", () => {
   it("loads the card view by default and the full view on request", async () => {
@@ -47,5 +52,34 @@ describe("getSpeciesCatalog", () => {
     await expect(getSpeciesCatalog("ka")).rejects.toThrow(
       "Species catalog API answered 500",
     );
+  });
+
+  it("sends a species page's scope with the API key and locale, and only there", async () => {
+    vi.stubEnv("SITE_API_KEY", "site-key");
+    const seen: Array<Record<string, null | string>> = [];
+    server.use(
+      http.get("https://api.reptiles.ge/v1/catalog", ({ request }) => {
+        seen.push({
+          key: request.headers.get("X-Api-Key"),
+          locale: request.headers.get("x-locale"),
+          scope: request.headers.get("X-Site-Cache-Scope"),
+        });
+        return HttpResponse.json({
+          data: [],
+          facets: { group: {} },
+          stats: {},
+          total: 0,
+        });
+      }),
+    );
+    await runWithCacheScope(
+      new Request("https://reptiles.ge/en/snakes/macrovipera-lebetina"),
+      () => getSpeciesCatalog("en"),
+    );
+    await getSpeciesCatalog("ka");
+    expect(seen).toEqual([
+      { key: "site-key", locale: "en", scope: "species:macrovipera-lebetina" },
+      { key: "site-key", locale: "ka", scope: null },
+    ]);
   });
 });

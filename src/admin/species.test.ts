@@ -140,11 +140,14 @@ describe("species detail client", () => {
       http.post(`${URL}/bubo-bubo/status`, async ({ request }) => {
         sent = { body: await request.json(), credentials: request.credentials };
         return HttpResponse.json({
-          data: { status: "unpublished", version: 4 },
+          data: { cacheCleared: true, status: "unpublished", version: 4 },
         });
       }),
     );
-    expect(await setSpeciesStatus("bubo-bubo", "unpublished", 3)).toBe(4);
+    expect(await setSpeciesStatus("bubo-bubo", "unpublished", 3)).toEqual({
+      cacheCleared: true,
+      version: 4,
+    });
     expect(sent).toEqual({
       body: { expectedVersion: 3, status: "unpublished" },
       credentials: "include",

@@ -3,6 +3,9 @@ import { useState } from "react";
 
 import { SessionExpiredError } from "./adminResponse";
 
+export const CONTENT_CLEAR_DESCRIPTION =
+  "Every page except the species profiles renders fresh on its next visit, in every language: news, contributors, the home page, hubs and lists. Species profile pages keep their cache; clear one with its own Clear cache on the Species page.";
+
 export function ClearCacheButton({
   danger,
   description,

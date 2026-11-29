@@ -15,10 +15,11 @@ export async function clearPageGroupCache(id: string) {
   );
 }
 
-export async function clearSiteCache(): Promise<string[]> {
-  const response = await api.v1.admin.site.revalidate.$post();
-  checkAdminResponse(response, "Site cache clear failed");
-  return (await response.json()).data.species;
+export async function clearSpeciesListsCache() {
+  checkAdminResponse(
+    await api.v1.admin.site.revalidate.$post(),
+    "Species lists cache clear failed",
+  );
 }
 
 export async function fetchPageGroups(): Promise<PageGroup[]> {

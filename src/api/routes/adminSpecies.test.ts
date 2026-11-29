@@ -6,6 +6,10 @@ import type { SpeciesRecord } from "../db/speciesRows";
 import type { ApiBindings } from "../env";
 
 import { app } from "../app";
+import {
+  readPendingCacheClear,
+  recordPendingCacheClear,
+} from "../db/pendingCacheClear";
 import { readSpeciesCatalog } from "../db/speciesCatalog";
 import { readSpeciesRecord } from "../db/speciesWrite";
 import { speciesRecordSchema } from "../schemas/speciesRecord";
@@ -607,15 +611,25 @@ describe("POST /v1/admin/species/:id/revalidate", () => {
     env.ALLOWED_ORIGINS = `https://reptiles.ge,${ADMIN_ORIGIN}`;
   });
 
-  it("revalidates that species' pages and the pages built from the catalog", async () => {
+  it("clears only that species' pages on the site", async () => {
     const { body, response } = await revalidate(ID);
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(body.data).toEqual({ id: ID });
+    expect(siteFetch).toHaveBeenCalledOnce();
     const [request] = siteFetch.mock.calls[0]!;
     expect(request.url).toBe("https://reptiles.ge/api/revalidate");
     expect(request.headers.get("Authorization")).toBe("Bearer site-secret");
-    expect(request.body).toBeNull();
+    expect(request.headers.get("Content-Type")).toBe("application/json");
+    expect(JSON.parse(await request.clone().text())).toEqual({
+      tags: [`species:${ID}`],
+    });
+  });
+
+  it("keeps a scheduled clear, which this species clear does not cover", async () => {
+    await recordPendingCacheClear(env.DB, Date.now() - 60_000);
+    expect((await revalidate(ID)).response.status).toBe(200);
+    expect(await readPendingCacheClear(env.DB)).not.toBeNull();
   });
 
   it("moves the API cache to a new generation before revalidating the site", async () => {

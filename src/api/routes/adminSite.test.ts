@@ -40,72 +40,55 @@ beforeEach(() => {
   };
 });
 
-function publishedIds(count: number) {
-  return (
-    sqlite
-      .prepare(
-        "SELECT id FROM species WHERE status = 'published' ORDER BY id LIMIT ?",
-      )
-      .all(count) as Array<{ id: string }>
-  ).map(({ id }) => id);
-}
-
 async function revalidate(headers: Record<string, string>) {
-  return requestJson<ErrorBody & { data: { species: string[] } }>(
+  return requestJson<ErrorBody & { data: { tags: string[] } }>(
     "/v1/admin/site/revalidate",
     env,
     { headers, method: "POST" },
   );
 }
 
-function revise(id: string, hoursAgo: number) {
-  sqlite
-    .prepare(
-      "INSERT INTO species_revisions (species_id, version, actor, source, summary, created_at) VALUES (?, (SELECT COALESCE(MAX(version), 0) + 1 FROM species_revisions WHERE species_id = ?), 'nika', 'admin', 'Edit', ?)",
-    )
-    .run(id, id, new Date(Date.now() - hoursAgo * 3600_000).toISOString());
-}
-
 async function signedIn() {
   return { ...(await adminSessionHeaders(sqlite)), Origin: ADMIN_ORIGIN };
 }
 
+async function siteBody(call = 0) {
+  const [request] = siteFetch.mock.calls[call]!;
+  return request.clone().text();
+}
+
 describe("POST /v1/admin/site/revalidate", () => {
-  it("revalidates the species pages and every species edited in the last day", async () => {
-    revise("vipera-kaznakovi", 2);
-    revise("macrovipera-lebetina", 1);
-    revise("macrovipera-lebetina", 0);
-    revise("testudo-graeca", 30);
+  it("clears the species lists and leaves the species profile pages", async () => {
     const { body, response } = await revalidate(await signedIn());
     expect(response.status).toBe(200);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
-    expect(body.data.species).toEqual([
-      "macrovipera-lebetina",
-      "vipera-kaznakovi",
-    ]);
+    expect(body.data.tags).toEqual(["species"]);
+    expect(siteFetch).toHaveBeenCalledTimes(1);
     const [request] = siteFetch.mock.calls[0]!;
     expect(request.url).toBe("https://reptiles.ge/api/revalidate");
     expect(request.headers.get("Authorization")).toBe("Bearer site-secret");
-    expect(siteFetch).toHaveBeenCalledTimes(1);
+    expect(request.headers.get("Content-Type")).toBe("application/json");
+    expect(JSON.parse(await siteBody())).toEqual({ tags: ["species"] });
   });
 
-  it("clears everything even when nothing was edited", async () => {
-    const { body } = await revalidate(await signedIn());
-    expect(body.data.species).toEqual([]);
-    expect(siteFetch).toHaveBeenCalledTimes(1);
-  });
-
-  it("sends one request however many species were edited", async () => {
-    const ids = publishedIds(45);
-    for (const id of ids) revise(id, 1);
-    const { response } = await revalidate(await signedIn());
-    expect(response.status).toBe(200);
-    expect(siteFetch).toHaveBeenCalledTimes(1);
+  it("moves the API cache to a new generation before it clears the lists", async () => {
+    const generation = () =>
+      (
+        sqlite
+          .prepare("SELECT generation FROM api_cache_generation WHERE id = 1")
+          .get() as { generation: number }
+      ).generation;
+    const before = generation();
+    siteFetch.mockImplementation(async () => {
+      expect(generation()).toBe(before + 1);
+      return new Response(null, { status: 204 });
+    });
+    expect((await revalidate(await signedIn())).response.status).toBe(200);
+    expect(siteFetch).toHaveBeenCalledOnce();
   });
 
   it("answers 502 and stops when the site cannot be revalidated", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    for (const id of publishedIds(30)) revise(id, 1);
     siteFetch.mockResolvedValue(new Response(null, { status: 500 }));
     const failed = await revalidate(await signedIn());
     expect(failed.response.status).toBe(502);
@@ -155,20 +138,6 @@ describe("POST /v1/admin/site/revalidate", () => {
     expect(siteFetch).not.toHaveBeenCalled();
   });
 
-  it("finds recent revisions through an index", async () => {
-    const prepare = vi.spyOn(env.DB, "prepare");
-    await revalidate(await signedIn());
-    const query = prepare.mock.calls
-      .map(([sql]) => sql)
-      .find((sql) => sql.includes("species_revisions"))!;
-    const plan = sqlite
-      .prepare(`EXPLAIN QUERY PLAN ${query}`)
-      .all("2026-01-01T00:00:00.000Z") as Array<{ detail: string }>;
-    expect(plan.map(({ detail }) => detail).join("\n")).toContain(
-      "USING INDEX species_revisions_created",
-    );
-  });
-
   it("stays out of the public API document", async () => {
     const response = await app.request("/v1/docs/openapi.json", {}, env);
     const document = (await response.json()) as { paths: object };
@@ -208,9 +177,20 @@ describe("GET /v1/admin/site/cache-clear", () => {
 describe("Clear cache and a scheduled clear", () => {
   it("drops the scheduled clear once the whole cache is cleared", async () => {
     await recordPendingCacheClear(env.DB, Date.now() - 60_000);
-    const { response } = await revalidate(await signedIn());
+    const { response } = await requestJson(
+      `/v1/admin/site/pages/${SITE_PAGE_GROUPS[0]!.id}/revalidate`,
+      env,
+      { headers: await signedIn(), method: "POST" },
+    );
     expect(response.status).toBe(200);
     expect(await readPendingCacheClear(env.DB)).toBeNull();
+  });
+
+  it("keeps the scheduled clear when only the species lists are cleared", async () => {
+    await recordPendingCacheClear(env.DB, Date.now() - 60_000);
+    const { response } = await revalidate(await signedIn());
+    expect(response.status).toBe(200);
+    expect(await readPendingCacheClear(env.DB)).not.toBeNull();
   });
 });
 
@@ -261,6 +241,7 @@ describe("POST /v1/admin/site/pages/:id/revalidate", () => {
     const [request] = siteFetch.mock.calls[0]!;
     expect(request.url).toBe("https://reptiles.ge/api/revalidate");
     expect(request.headers.get("Authorization")).toBe("Bearer site-secret");
+    expect(await siteBody()).toBe("");
     expect(siteFetch).toHaveBeenCalledTimes(1);
   });
 

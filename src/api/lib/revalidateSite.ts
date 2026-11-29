@@ -1,3 +1,9 @@
+import {
+  CONTENT_CACHE_TAGS,
+  SPECIES_LIST_CACHE_TAG,
+  speciesPageCacheTag,
+} from "@/lib/siteCacheTags";
+
 import type { ApiBindings } from "../env";
 
 import { settlePendingCacheClear } from "../db/pendingCacheClear";
@@ -6,12 +12,27 @@ import { purgeApiCache } from "./cachePurge";
 import { ApiError } from "./errors";
 import { SITE_ORIGIN } from "./origins";
 
-export async function clearCaches(env: ApiBindings, startedAt = Date.now()) {
+export type SiteCacheScope = "everything" | readonly string[];
+
+export const SPECIES_LIST_SCOPE: readonly string[] = [SPECIES_LIST_CACHE_TAG];
+
+export const CONTENT_SCOPE: readonly string[] = [
+  SPECIES_LIST_CACHE_TAG,
+  ...CONTENT_CACHE_TAGS,
+];
+
+export async function clearCaches(
+  env: ApiBindings,
+  scope: SiteCacheScope = "everything",
+  startedAt = Date.now(),
+) {
   const purged = await purgeApiCache(env);
   if (purged === "purged") await settle(generationTtlMs(env));
-  const cleared = await clearSiteCache(env);
+  const cleared = await clearSiteCache(env, scope);
   const done = cleared && purged === "purged";
-  if (done) await forgetPendingClear(env, startedAt);
+  if (done && coversPendingClear(scope)) {
+    await forgetPendingClear(env, startedAt);
+  }
   return done;
 }
 
@@ -25,16 +46,33 @@ export async function ensureSiteRevalidated(pending: Promise<boolean>) {
   }
 }
 
-async function clearSiteCache(env: ApiBindings) {
+export function speciesPagesScope(ids: readonly string[]): readonly string[] {
+  return ids.map(speciesPageCacheTag);
+}
+
+export function speciesStatusScope(ids: readonly string[]): readonly string[] {
+  return [SPECIES_LIST_CACHE_TAG, ...speciesPagesScope(ids)];
+}
+
+async function clearSiteCache(env: ApiBindings, scope: SiteCacheScope) {
   if (!env.SITE || !env.REVALIDATE_TOKEN) {
     console.error("Site revalidation is not configured");
     return false;
   }
+  if (scope !== "everything" && scope.length === 0) return true;
   try {
     const response = await env.SITE.fetch(
       new Request(`${SITE_ORIGIN}/api/revalidate`, {
-        headers: { Authorization: `Bearer ${env.REVALIDATE_TOKEN}` },
+        headers: {
+          Authorization: `Bearer ${env.REVALIDATE_TOKEN}`,
+          ...(scope === "everything"
+            ? {}
+            : { "Content-Type": "application/json" }),
+        },
         method: "POST",
+        ...(scope === "everything"
+          ? {}
+          : { body: JSON.stringify({ tags: [...new Set(scope)] }) }),
       }),
     );
     if (!response.ok) {
@@ -45,6 +83,12 @@ async function clearSiteCache(env: ApiBindings) {
     console.error("Site revalidation failed", error);
     return false;
   }
+}
+
+function coversPendingClear(scope: SiteCacheScope) {
+  return (
+    scope === "everything" || CONTENT_SCOPE.every((tag) => scope.includes(tag))
+  );
 }
 
 async function forgetPendingClear(env: ApiBindings, clearedAt: number) {
