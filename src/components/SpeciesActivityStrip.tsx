@@ -99,14 +99,15 @@ export function SpeciesActivityStrip({
   );
 }
 
+const TBILISI_MONTH = new Intl.DateTimeFormat("en", {
+  month: "numeric",
+  timeZone: SITE_TIME_ZONE,
+});
+
 function noopSubscribe() {
   return () => {};
 }
 
 function tbilisiMonth() {
-  const month = new Intl.DateTimeFormat("en", {
-    month: "numeric",
-    timeZone: SITE_TIME_ZONE,
-  }).format(new Date());
-  return Number(month) - 1;
+  return Number(TBILISI_MONTH.format(new Date())) - 1;
 }

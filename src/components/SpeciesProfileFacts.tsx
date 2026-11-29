@@ -44,6 +44,31 @@ type SpeciesProfileFactsProps = {
   views: number;
 };
 
+const LONG_MONTH = { month: "long", timeZone: "UTC" } as const;
+const SHORT_MONTH = { month: "short", timeZone: "UTC" } as const;
+
+const MONTH_FORMATS: Record<
+  AppLocale,
+  { long: Intl.DateTimeFormat; short: Intl.DateTimeFormat }
+> = {
+  en: {
+    long: new Intl.DateTimeFormat("en", LONG_MONTH),
+    short: new Intl.DateTimeFormat("en", SHORT_MONTH),
+  },
+  ka: {
+    long: new Intl.DateTimeFormat("ka", LONG_MONTH),
+    short: new Intl.DateTimeFormat("ka", SHORT_MONTH),
+  },
+  ru: {
+    long: new Intl.DateTimeFormat("ru", LONG_MONTH),
+    short: new Intl.DateTimeFormat("ru", SHORT_MONTH),
+  },
+  tr: {
+    long: new Intl.DateTimeFormat("tr", LONG_MONTH),
+    short: new Intl.DateTimeFormat("tr", SHORT_MONTH),
+  },
+};
+
 const DESKTOP_COLUMNS = 4;
 const DESKTOP_SPAN = [
   "",
@@ -142,14 +167,7 @@ async function ActivityTile({
   locale: AppLocale;
 }) {
   const t = await getTranslations({ locale, namespace: "profile" });
-  const shortMonth = new Intl.DateTimeFormat(locale, {
-    month: "short",
-    timeZone: "UTC",
-  });
-  const longMonth = new Intl.DateTimeFormat(locale, {
-    month: "long",
-    timeZone: "UTC",
-  });
+  const { long: longMonth, short: shortMonth } = MONTH_FORMATS[locale];
   const monthDate = (month: number) => new Date(Date.UTC(2026, month, 1));
   const range = activity.yearRound
     ? t("activityYearRound")

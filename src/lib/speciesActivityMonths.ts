@@ -11,7 +11,7 @@ export type SpeciesActivityMonths = {
 };
 
 export const ACTIVITY_MIN_RECORDS = 20;
-export const ACTIVITY_CORE_SHARE = 0.05;
+const ACTIVITY_CORE_SHARE = 0.05;
 
 const MONTH_PATTERN = /^\d{4}-(\d{2})/;
 
