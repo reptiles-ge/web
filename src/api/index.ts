@@ -22,6 +22,7 @@ const worker = {
     controller: { cron: string; scheduledTime: number },
     env: ApiBindings,
   ) {
+    console.log("scheduled", { cron: controller.cron });
     await runScheduledTask(env, controller.cron, controller.scheduledTime);
   },
 };
