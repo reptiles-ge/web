@@ -61,7 +61,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
           items: [
             "Hand rods of any system: float, bottom or spinning.",
             "At sea, no more than 12 hooks per angler with lures or 6 with bait; in rivers and lakes, no more than 6 and 3. A double hook counts as two, a treble as three.",
-            "One amateur net per angler: a scoop or hand net up to 1.2 m, or a cast net up to 4.5 m across, with mesh of at least 20 mm.",
+            "One amateur net per angler: a scoop or hand net (up to 1.2 m in diameter if round, otherwise up to 1.2 m in both length and width) or a cast net up to 4.5 m in diameter. All nets must have a mesh size of at least 20 mm.",
             "Spearfishing without scuba or other breathing apparatus.",
           ],
         },
@@ -233,7 +233,10 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       {
         heading: "რა ბადით შეიძლება თევზაობა და რა ხერხებია აკრძალული?",
         paragraphs: [
-          "ერთ მეთევზეს მხოლოდ ერთი სამოყვარულო ბადის გამოყენება შეუძლია. ხოლიხისა და ჩოგანბადის ზომა 1,2 მ-ს არ უნდა აღემატებოდეს, სასროლი ბადის დიამეტრი კი 4,5 მ-ს. ბადის თვლის ზომა სულ მცირე 20 მმ უნდა იყოს.",
+          "ერთ მეთევზეს მხოლოდ ერთი სამოყვარულო ბადის გამოყენება შეუძლია.",
+          "თუ ხოლიხი ან ჩოგანბადე სფერული ფორმისაა, მისი დიამეტრი 1,2 მ-ს არ უნდა აღემატებოდეს. სხვა ფორმის შემთხვევაში არც სიგრძე და არც სიგანე არ უნდა აღემატებოდეს 1,2 მ-ს.",
+          "სასროლი ბადის დიამეტრი 4,5 მ-ს არ უნდა აღემატებოდეს.",
+          "სამივე სახის ბადის თვლის ზომა სულ მცირე 20 მმ უნდა იყოს.",
           "შიდა წყლებში მოყვარულ მეთევზეებს სახლართი ბადის გამოყენება ეკრძალებათ.",
           "ყველას ეკრძალება თევზაობა ელექტროდენით, თევზჭერის ელექტროიარაღით, ასაფეთქებელი ან მომწამლავი ნივთიერებებითა და ცეცხლსასროლი იარაღით. თევზის დასაჭერად წყალსატევის გადაღობვა ან დაშრობაც აკრძალულია.",
         ],
@@ -323,7 +326,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         heading: "რა ჯარიმაა თევზაობის წესების დარღვევისთვის?",
         paragraphs: [
           "სამოყვარულო ან სპორტული სათევზაო იარაღით თევზაობის წესების დარღვევისთვის ჯარიმა 120 ლარია. ჯარიმებს საქართველოს ადმინისტრაციულ სამართალდარღვევათა კოდექსის 86-ე მუხლი განსაზღვრავს. ძველი ოდენობები, მათ შორის 50–200 ლარი, აღარ მოქმედებს.",
-          "ელექტროდენით, თევზჭერის ელექტროიარაღით, ასაფეთქებელი ან მომწამლავი ნივთიერებით უკანონო თევზჭერა სისხლის სამართლის დანაშაულია. საქართველოს სისხლის სამართლის კოდექსის 300-ე მუხლი ასეთი თევზჭერისთვის ითვალისწინებს 320–400 საათის განმავლობაში საზოგადოებისთვის სასარგებლო შრომას ან 2–4 წლით თავისუფლების აღკვეთას.",
+          "ელექტროდენით, თევზჭერის ელექტროიარაღით, ასაფეთქებელი ან მომწამლავი ნივთიერებით უკანონო თევზჭერა სისხლის სამართლის დანაშაულია. საქართველოს სისხლის სამართლის კოდექსის 300-ე მუხლის მიხედვით, ასეთი თევზჭერა ისჯება 320–400 საათი საზოგადოებისთვის სასარგებლო შრომით ან 2–4 წლით თავისუფლების აღკვეთით.",
         ],
         table: {
           headers: ["დარღვევა", "ჯარიმა", "რას ჩამოგართმევენ"],
@@ -411,7 +414,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
           items: [
             "Ручными удочками любой системы: поплавочной, донной или спиннингом.",
             "В море на одного рыболова не больше 12 крючков с искусственной приманкой или 6 с наживкой; в реках и озёрах не больше 6 и 3. Двойник считается за два крючка, тройник — за три.",
-            "Одна любительская сеть на рыболова: подъёмник или сачок до 1,2 м либо накидная сеть до 4,5 м в диаметре, с ячеёй не меньше 20 мм.",
+            "Одна любительская сеть на рыболова: подъёмник или сачок (у круглых диаметр до 1,2 м, у остальных длина и ширина не более 1,2 м каждая) либо накидная сеть диаметром до 4,5 м. Для всех сетей размер ячеи не менее 20 мм.",
             "Подводная охота без акваланга и другого автономного дыхательного аппарата.",
           ],
         },
@@ -570,7 +573,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
           items: [
             "Her sistemden el oltası: şamandıralı, dip oltası veya spin.",
             "Denizde balıkçı başına suni yemle 12'den, doğal yemle 6'dan fazla iğne kullanılamaz; nehir ve göllerde 6 ve 3. Çift iğne iki, üçlü iğne üç sayılır.",
-            "Balıkçı başına bir amatör ağ: 1,2 m'ye kadar kepçe veya el ağı ya da 4,5 m çapa kadar serpme ağ, göz açıklığı en az 20 mm.",
+            "Balıkçı başına bir amatör ağ: kepçe veya el ağı (yuvarlaksa çapı, diğer şekillerde hem uzunluğu hem genişliği en fazla 1,2 m) ya da çapı en fazla 4,5 m olan serpme ağ. Tüm ağlarda göz açıklığı en az 20 mm olmalıdır.",
             "Tüp veya başka bir solunum cihazı olmadan zıpkınla avcılık.",
           ],
         },
