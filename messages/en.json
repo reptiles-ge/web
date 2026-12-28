@@ -321,7 +321,8 @@
         "hedgehogInWinter": "Hedgehog found in winter",
         "spiderInHouse": "Spider in the house",
         "venomousFish": "Venomous Black Sea fish: what to do if stung",
-        "fishingRules": "Fishing rules in Georgia: licence, sizes, fines"
+        "fishingRules": "Fishing rules in Georgia: licence, sizes, fines",
+        "fishingCalendar": "Black Sea fishing calendar: what to catch in each season"
       }
     }
   },
@@ -417,7 +418,8 @@
     "status": "Service status",
     "spiderInHouse": "Spider in the house",
     "venomousFish": "Venomous fish in the Black Sea",
-    "fishingRules": "Fishing rules in Georgia"
+    "fishingRules": "Fishing rules in Georgia",
+    "fishingCalendar": "Black Sea fishing calendar"
   },
   "legal": {
     "privacy": {
@@ -2013,6 +2015,12 @@
         "eyebrow": "Practical guide",
         "title": "Fishing rules in Georgia",
         "body": "No licence for amateur angling. Allowed gear, minimum sizes, protected species and fines.",
+        "cta": "Read the guide"
+      },
+      "fishingCalendar": {
+        "eyebrow": "Practical guide",
+        "title": "Black Sea fishing calendar",
+        "body": "Anchovy, garfish, bluefish, bonito, mullet and turbot: when they come near the Georgian coast.",
         "cta": "Read the guide"
       }
     },

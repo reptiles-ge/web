@@ -416,7 +416,9 @@ function GuideArticleSectionView({
         ) : null}
         {section.table ? (
           <div className="overflow-x-auto rounded-card border border-border">
-            <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+            <table
+              className={`w-full border-collapse text-left text-sm ${section.table.headers.length === 3 ? "min-w-[620px]" : ""}`}
+            >
               <thead className="bg-card text-foreground">
                 <tr>
                   {section.table.headers.map((header) => (

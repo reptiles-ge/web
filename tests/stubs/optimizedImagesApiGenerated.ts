@@ -4924,6 +4924,27 @@ export const uploadedOptimizedImages: Record<string, OptimizedImageEntry> = {
     widths: [320, 400, 640, 800, 1200, 1280],
     formats: ["avif", "webp"],
   },
+  "https://cdn.reptiles.ge/images/guides/fishing-calendar-garfish.jpg": {
+    path: "images/guides/fishing-calendar-garfish",
+    width: 1672,
+    height: 941,
+    widths: [320, 400, 640, 800, 1200, 1672],
+    formats: ["avif", "webp"],
+  },
+  "https://cdn.reptiles.ge/images/guides/fishing-calendar-hero.jpg": {
+    path: "images/guides/fishing-calendar-hero",
+    width: 1672,
+    height: 941,
+    widths: [320, 400, 640, 800, 1200, 1672],
+    formats: ["avif", "webp"],
+  },
+  "https://cdn.reptiles.ge/images/guides/fishing-calendar-mullet.jpg": {
+    path: "images/guides/fishing-calendar-mullet",
+    width: 1536,
+    height: 1024,
+    widths: [320, 400, 640, 800, 1200, 1536],
+    formats: ["avif", "webp"],
+  },
   "https://cdn.reptiles.ge/images/guides/fishing-rules-hero.jpg": {
     path: "images/guides/fishing-rules-hero",
     width: 1536,
