@@ -137,9 +137,26 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         ],
       },
       {
-        heading: "Which rules apply to the seasonal catch?",
+        heading: "What size fish can you keep?",
+        paragraphs: ["Every fish you keep must reach its minimum length."],
+        table: {
+          headers: ["Fish", "Minimum length"],
+          rows: [
+            ["Anchovy", "7 cm"],
+            ["Mackerel", "15 cm"],
+            ["Grey mullets", "20 cm"],
+            ["Bluefish", "22 cm"],
+            ["Bonito", "25 cm"],
+            ["Garfish", "32 cm"],
+            ["Turbot", "35 cm"],
+          ],
+        },
+      },
+      {
+        heading: "What restrictions apply and what should you watch out for?",
         paragraphs: [
-          "Every fish you keep must reach its minimum length: anchovy 7 cm, mackerel 15 cm, grey mullets 20 cm, bluefish 22 cm, bonito 25 cm, garfish 32 cm and turbot 35 cm. Sturgeons may not be kept at any time of year. The full rules are in [fishing rules in Georgia](/fish/tevzaobis-tsesebi).",
+          "Sturgeons may not be kept at any time of year.",
+          "The full rules are in [fishing rules in Georgia](/fish/tevzaobis-tsesebi).",
           "Bottom rigs and nets near the shore also bring up fish with venomous spines, such as the weever and the scorpionfish. How to handle them is described in [venomous fish in the Black Sea](/fish/shxamiani-tevzebi).",
         ],
       },
@@ -151,7 +168,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
   },
   ka: {
     description:
-      "როდის იჭირება საქართველოს სანაპიროზე ქაფშია, სარღანი და ლუფარი, რა ზომის თევზის დატოვება შეიძლება და როდის იკრძალება კალკანის ჭერა.",
+      "როდის იჭირება საქართველოს სანაპიროზე ქაფშია, სარღანი, ლუფარი, პელამიდა, კეფალი და ხონთქარა, რა ზომის თევზის დატოვება შეიძლება და როდის იკრძალება კალკანის ჭერა.",
     faq: [
       {
         answer:
@@ -231,7 +248,11 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
               "აპრილიდან ივნისამდე",
               "ნაპირს უახლოვდება. ჭერა აკრძალულია 1 მაისიდან 1 ივლისამდე",
             ],
-            ["ხონთქარა", "მთელი წელი", "ბათუმის მიდამოებს თითქმის არ სცილდება"],
+            [
+              "ხონთქარა",
+              "მთელი წელი",
+              "ბათუმთან ცხოვრობს და მხოლოდ ახლომახლო გადაადგილდება",
+            ],
           ],
         },
       },
@@ -281,11 +302,15 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         ],
       },
       {
-        heading:
-          "რამდენად ხშირად გვხვდება ხონთქარა და სკუმბრია საქართველოს სანაპიროზე?",
+        heading: "რომელი თევზი რჩება ბათუმთან მთელი წელი?",
         paragraphs: [
           "[ხონთქარა](mullus-barbatus) შავი ზღვის სამხრეთ-აღმოსავლეთ ნაწილში მთელი წელი თითქმის ერთსა და იმავე მიდამოებში ცხოვრობს. უმეტესად ბათუმთან გვხვდება და იქაურობას შორს არ სცილდება. მაისიდან აგვისტომდე ქვირითობს.",
           "ხონთქარა საქართველოს ზღვის წყლების ხუთ მთავარ სარეწაო თევზს შორისაა. დანარჩენი ოთხია ქაფშია, ქარსალა, მერლანგი და კატრანი.",
+        ],
+      },
+      {
+        heading: "რატომ იჭირება სკუმბრია საქართველოს სანაპიროზე იშვიათად?",
+        paragraphs: [
           "შავი ზღვის [სკუმბრია](scomber-scombrus) მარმარილოს ზღვაში ქვირითობს. მას ძირითადად ბოსფორთან და ბულგარეთის სანაპიროზე იჭერენ.",
           "გაეროს სურსათისა და სოფლის მეურნეობის ორგანიზაციის (FAO) მონაცემებით, ანატოლიისა და კავკასიის სანაპიროებთან სკუმბრიას მცირე რაოდენობით და არარეგულარულად იჭერდნენ.",
         ],
@@ -312,7 +337,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         heading: "რა აკრძალვები მოქმედებს და რას უნდა უფრთხილდეთ?",
         paragraphs: [
           "ზუთხისებრთა დატოვება მთელი წლის განმავლობაში აკრძალულია. 1 მაისიდან 1 ივლისამდე კალკანის ჭერა აკრძალულია, თევზის ზომის მიუხედავად.",
-          "ყველა შეზღუდვასა და გამონაკლისს გაეცნობით გიდში [თევზაობის წესები საქართველოში](/fish/tevzaobis-tsesebi).",
+          "ყველა შეზღუდვასა და გამონაკლისს გაეცნობით გიდში „[თევზაობის წესები საქართველოში](/fish/tevzaobis-tsesebi)“.",
           "ნაპირთან ფსკერული ანკესით ან ბადით შეიძლება ისეთი თევზიც დაიჭიროთ, რომელსაც შხამიანი ეკლები აქვს, მაგალითად, ზღვის დრაკონი ან ზღვის ჩიქვი. როგორ მოიქცეთ ასეთ დროს, წაიკითხეთ გიდში „[შხამიანი თევზები შავ ზღვაში](/fish/shxamiani-tevzebi)“.",
         ],
       },
@@ -450,9 +475,28 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         ],
       },
       {
-        heading: "Какие правила действуют для сезонного улова?",
+        heading: "Рыбу какого размера можно оставить?",
         paragraphs: [
-          "Каждая оставленная рыба должна достигать минимальной длины: хамса 7 см, скумбрия 15 см, кефалевые 20 см, луфарь 22 см, пеламида 25 см, сарган 32 см, калкан 35 см. Осетровых нельзя оставлять ни в какое время года. Полные правила: [правила рыбалки в Грузии](/fish/tevzaobis-tsesebi).",
+          "Каждая оставленная рыба должна достигать минимальной длины.",
+        ],
+        table: {
+          headers: ["Рыба", "Минимальная длина"],
+          rows: [
+            ["Хамса", "7 см"],
+            ["Скумбрия", "15 см"],
+            ["Кефалевые", "20 см"],
+            ["Луфарь", "22 см"],
+            ["Пеламида", "25 см"],
+            ["Сарган", "32 см"],
+            ["Калкан", "35 см"],
+          ],
+        },
+      },
+      {
+        heading: "Какие запреты действуют и чего стоит остерегаться?",
+        paragraphs: [
+          "Осетровых нельзя оставлять ни в какое время года.",
+          "Полные правила: [правила рыбалки в Грузии](/fish/tevzaobis-tsesebi).",
           "Донные снасти и сети у берега поднимают и рыб с ядовитыми шипами, например морского дракона и морского ерша. Как с ними обращаться: [ядовитые рыбы Чёрного моря](/fish/shxamiani-tevzebi).",
         ],
       },
@@ -590,9 +634,26 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         ],
       },
       {
-        heading: "Mevsimlik ava hangi kurallar uygulanır?",
+        heading: "Hangi boydaki balıkları alıkoyabilirsiniz?",
+        paragraphs: ["Alıkonan her balık asgari boyuna ulaşmalıdır."],
+        table: {
+          headers: ["Balık", "Asgari boy"],
+          rows: [
+            ["Hamsi", "7 cm"],
+            ["Uskumru", "15 cm"],
+            ["Kefalgiller", "20 cm"],
+            ["Lüfer", "22 cm"],
+            ["Palamut", "25 cm"],
+            ["Zargana", "32 cm"],
+            ["Kalkan", "35 cm"],
+          ],
+        },
+      },
+      {
+        heading: "Hangi yasaklar geçerli ve nelere dikkat etmelisiniz?",
         paragraphs: [
-          "Alıkonan her balık asgari boyuna ulaşmalıdır: hamsi 7 cm, uskumru 15 cm, kefalgiller 20 cm, lüfer 22 cm, palamut 25 cm, zargana 32 cm, kalkan 35 cm. Mersin balıkları yılın hiçbir döneminde alıkonamaz. Kuralların tamamı: [Gürcistan'da balıkçılık kuralları](/fish/tevzaobis-tsesebi).",
+          "Mersin balıkları yılın hiçbir döneminde alıkonamaz.",
+          "Kuralların tamamı: [Gürcistan'da balıkçılık kuralları](/fish/tevzaobis-tsesebi).",
           "Kıyıdaki dip takımları ve ağlar trakonya ve iskorpit gibi zehirli dikenli balıkları da çıkarır. Onlara nasıl davranılacağı: [Karadeniz'in zehirli balıkları](/fish/shxamiani-tevzebi).",
         ],
       },
