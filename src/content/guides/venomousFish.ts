@@ -820,6 +820,7 @@ export const VENOMOUS_FISH = defineGuideArticle({
     src: "https://cdn.reptiles.ge/images/guides/venomous-fish-hero.jpg",
     width: 1536,
   },
+  heroPosition: "50% 70%",
   id: "venomous-fish",
   images: {
     handling: {
