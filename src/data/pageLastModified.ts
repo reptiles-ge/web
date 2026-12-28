@@ -6,7 +6,7 @@ const SITEMAP_PATH_LAST_MODIFIED: Partial<Record<string, string>> = {
   "/fish": "2026-11-11T12:00:00+04:00",
   "/fish/saxeoebebi": "2026-11-12T10:55:00+04:00",
   "/fish/shxamiani-tevzebi": "2026-12-28T23:31:23+04:00",
-  "/fish/tevzaobis-tsesebi": "2026-12-28T12:00:00+04:00",
+  "/fish/tevzaobis-tsesebi": "2026-12-29T00:08:50+04:00",
   "/insects": "2026-10-10T02:56:00+04:00",
   "/insects/baghlinjo-sakhlshi": "2026-10-25T11:36:00+04:00",
   "/insects/chiamaiebi-sakhlshi": "2026-11-02T19:30:00+04:00",
