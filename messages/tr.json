@@ -321,7 +321,8 @@
         "hedgehogInWinter": "Kışın bulunan kirpi",
         "spiderInHouse": "Evde örümcek",
         "venomousFish": "Karadeniz'in zehirli balıkları: batarsa ne yapmalı?",
-        "fishingRules": "Gürcistan'da balıkçılık kuralları: lisans, boylar, cezalar"
+        "fishingRules": "Gürcistan'da balıkçılık kuralları: lisans, boylar, cezalar",
+        "fishingCalendar": "Karadeniz balık takvimi: her mevsim ne tutulur"
       }
     }
   },
@@ -417,7 +418,8 @@
     "status": "Hizmet durumu",
     "spiderInHouse": "Evde örümcek",
     "venomousFish": "Karadeniz'in zehirli balıkları",
-    "fishingRules": "Gürcistan'da balıkçılık kuralları"
+    "fishingRules": "Gürcistan'da balıkçılık kuralları",
+    "fishingCalendar": "Karadeniz balık takvimi"
   },
   "legal": {
     "privacy": {
@@ -2013,6 +2015,12 @@
         "eyebrow": "Pratik rehber",
         "title": "Gürcistan'da balıkçılık kuralları",
         "body": "Amatör balıkçılığa lisans gerekmez. İzin verilen takımlar, asgari boylar, korunan türler ve cezalar.",
+        "cta": "Rehberi oku"
+      },
+      "fishingCalendar": {
+        "eyebrow": "Pratik rehber",
+        "title": "Karadeniz balık takvimi",
+        "body": "Hamsi, zargana, lüfer, palamut, kefal ve kalkan: Gürcistan kıyısına ne zaman yaklaşırlar.",
         "cta": "Rehberi oku"
       }
     },

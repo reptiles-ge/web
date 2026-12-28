@@ -136,6 +136,8 @@ export const RESERVED_HUB_SLUGS: Record<GroupHubId, readonly string[]> = {
     "shxamiani-tevzebi",
     "venomous-fish",
     "tevzaobis-tsesebi",
+    "tevzaobis-kalendari",
+    "fishing-calendar",
     "fishing-rules",
   ],
   insects: [
