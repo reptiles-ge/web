@@ -23,6 +23,7 @@ import { PageViewBeacon } from "@/components/PageViewBeacon";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SiteRating } from "@/components/SiteRating";
 import { SkipLink } from "@/components/SkipLink";
+import { TopGeCounter } from "@/components/TopGeCounter";
 import { getAtlasStats } from "@/data/speciesAtlas";
 import {
   LOCALE_LAYOUT_CLIENT_MESSAGE_NAMESPACES,
@@ -83,6 +84,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <ScrollToTop />
           <LogoPreload />
           <AnalyticsPageContext />
+          <TopGeCounter />
           <PageViewBeacon apiOrigin={apiOrigin()} />
           <Navbar {...navbarData} />
           <main id="main" tabIndex={-1}>
