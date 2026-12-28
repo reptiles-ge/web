@@ -319,7 +319,8 @@
         "mosquitoesAtHome": "Mosquitoes at home and in the yard",
         "mouseInHouse": "Mouse in the house",
         "hedgehogInWinter": "Hedgehog found in winter",
-        "spiderInHouse": "Spider in the house"
+        "spiderInHouse": "Spider in the house",
+        "venomousFish": "Venomous Black Sea fish: what to do if stung"
       }
     }
   },
@@ -413,7 +414,8 @@
     "photoUse": "Photo use",
     "developers": "For developers",
     "status": "Service status",
-    "spiderInHouse": "Spider in the house"
+    "spiderInHouse": "Spider in the house",
+    "venomousFish": "Venomous fish in the Black Sea"
   },
   "legal": {
     "privacy": {
@@ -1997,6 +1999,12 @@
         "eyebrow": "Practical guide",
         "title": "Spider in the house",
         "body": "Which spiders live indoors, when to keep away from a karakurt, and how to remove a spider without touching it.",
+        "cta": "Read the guide"
+      },
+      "venomousFish": {
+        "eyebrow": "Practical guide",
+        "title": "Venomous fish in the Black Sea",
+        "body": "Weever, scorpionfish and others: how to avoid a sting and what to do if one happens.",
         "cta": "Read the guide"
       }
     },

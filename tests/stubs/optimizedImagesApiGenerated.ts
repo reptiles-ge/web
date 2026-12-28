@@ -5106,6 +5106,27 @@ export const uploadedOptimizedImages: Record<string, OptimizedImageEntry> = {
     widths: [320, 400, 640, 800, 1024],
     formats: ["avif", "webp"],
   },
+  "https://cdn.reptiles.ge/images/guides/venomous-fish-handling.jpg": {
+    path: "images/guides/venomous-fish-handling",
+    width: 1536,
+    height: 1024,
+    widths: [320, 400, 640, 800, 1200, 1536],
+    formats: ["avif", "webp"],
+  },
+  "https://cdn.reptiles.ge/images/guides/venomous-fish-hero.jpg": {
+    path: "images/guides/venomous-fish-hero",
+    width: 1536,
+    height: 1024,
+    widths: [320, 400, 640, 800, 1200, 1536],
+    formats: ["avif", "webp"],
+  },
+  "https://cdn.reptiles.ge/images/guides/venomous-fish-hot-water.jpg": {
+    path: "images/guides/venomous-fish-hot-water",
+    width: 1536,
+    height: 1024,
+    widths: [320, 400, 640, 800, 1200, 1536],
+    formats: ["avif", "webp"],
+  },
   "https://cdn.reptiles.ge/images/news/algeti-red-deer-tbilisi-zoo-2026/algeti-national-park-view.jpg":
     {
       path: "images/news/algeti-red-deer-tbilisi-zoo-2026/algeti-national-park-view",

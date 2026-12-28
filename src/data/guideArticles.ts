@@ -21,6 +21,7 @@ import { SNAKES_IN_YARD } from "@/content/guides/snakesInYard";
 import { SPIDER_IN_HOUSE } from "@/content/guides/spiderInHouse";
 import { STINK_BUG_IN_HOUSE } from "@/content/guides/stinkBugInHouse";
 import { TICK_BITE } from "@/content/guides/tickBite";
+import { VENOMOUS_FISH } from "@/content/guides/venomousFish";
 import { WASP_NEST } from "@/content/guides/waspNest";
 import { sitemapPathDatePublished } from "@/data/pageLastModified";
 import { slugify, transliterateKa } from "@/lib/slugify";
@@ -51,6 +52,7 @@ const GUIDE_ARTICLES: readonly GuideArticle[] = [
   SNAKES_IN_YARD,
   GYURZA_BITE,
   TICK_BITE,
+  VENOMOUS_FISH,
 ];
 
 const byPath = new Map<GuideArticlePath, GuideArticle>();

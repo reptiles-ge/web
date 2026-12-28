@@ -66,6 +66,7 @@ export type GuideArticleMessageKey =
   | "spiderInHouse"
   | "stinkBugInHouse"
   | "tickBite"
+  | "venomousFish"
   | "waspNest"
   | "yard";
 
