@@ -88,6 +88,18 @@ export const images = {
   cockroachesInHouseTrap: "/images/guides/cockroaches-at-home-trap.jpg",
   cta: "https://cdn.reptiles.ge/landing-cta-cover.jpeg",
   detail: "https://cdn.reptiles.ge/vipera-dinnik-3.webp",
+  fishingCalendarGarfish:
+    "https://cdn.reptiles.ge/images/guides/fishing-calendar-garfish.jpg",
+  fishingCalendarHero:
+    "https://cdn.reptiles.ge/images/guides/fishing-calendar-hero.jpg",
+  fishingCalendarMullet:
+    "https://cdn.reptiles.ge/images/guides/fishing-calendar-mullet.jpg",
+  fishingRulesHero:
+    "https://cdn.reptiles.ge/images/guides/fishing-rules-hero.jpg",
+  fishingRulesMeasure:
+    "https://cdn.reptiles.ge/images/guides/fishing-rules-measure.jpg",
+  fishingRulesRelease:
+    "https://cdn.reptiles.ge/images/guides/fishing-rules-release.jpg",
   fleaAdultMacro: "/images/guides/flea-adult-macro-fedaro.jpg",
   fleasInHouseHero: "/images/guides/fleas-home-pet-care-hero.jpg",
   gyurzaBiteClinicalAssessment:
@@ -173,6 +185,12 @@ export const images = {
   tickBiteHero: "https://cdn.reptiles.ge/images/guides/tick-bite-hero.jpg",
   tickBiteRemoval:
     "https://cdn.reptiles.ge/images/guides/tick-bite-removal.jpg",
+  venomousFishHandling:
+    "https://cdn.reptiles.ge/images/guides/venomous-fish-handling.jpg",
+  venomousFishHero:
+    "https://cdn.reptiles.ge/images/guides/venomous-fish-hero.jpg",
+  venomousFishHotWater:
+    "https://cdn.reptiles.ge/images/guides/venomous-fish-hot-water.jpg",
   waspNestComb: "/images/guides/wasp-nest-open-comb.jpg",
   waspNestHero: "/images/guides/wasp-nest-enclosed.jpg",
 };

@@ -319,7 +319,10 @@
         "mosquitoesAtHome": "Evde ve bahçede sivrisinekler",
         "mouseInHouse": "Evde fare",
         "hedgehogInWinter": "Kışın bulunan kirpi",
-        "spiderInHouse": "Evde örümcek"
+        "spiderInHouse": "Evde örümcek",
+        "venomousFish": "Karadeniz'in zehirli balıkları: batarsa ne yapmalı?",
+        "fishingRules": "Gürcistan'da balıkçılık kuralları: lisans, boylar, cezalar",
+        "fishingCalendar": "Karadeniz balık takvimi: her mevsim ne tutulur"
       }
     }
   },
@@ -413,7 +416,10 @@
     "photoUse": "Fotoğraf kullanımı",
     "developers": "Geliştiriciler için",
     "status": "Hizmet durumu",
-    "spiderInHouse": "Evde örümcek"
+    "spiderInHouse": "Evde örümcek",
+    "venomousFish": "Karadeniz'in zehirli balıkları",
+    "fishingRules": "Gürcistan'da balıkçılık kuralları",
+    "fishingCalendar": "Karadeniz balık takvimi"
   },
   "legal": {
     "privacy": {
@@ -1997,6 +2003,24 @@
         "eyebrow": "Pratik rehber",
         "title": "Evde örümcek",
         "body": "Evde hangi örümcekler yaşar, karakurttan ne zaman uzak durulmalı ve örümcek ona dokunmadan nasıl çıkarılır.",
+        "cta": "Rehberi oku"
+      },
+      "venomousFish": {
+        "eyebrow": "Pratik rehber",
+        "title": "Karadeniz'in zehirli balıkları",
+        "body": "Trakonya, iskorpit ve diğerleri: batmayı nasıl önlersiniz, batarsa ne yaparsınız.",
+        "cta": "Rehberi oku"
+      },
+      "fishingRules": {
+        "eyebrow": "Pratik rehber",
+        "title": "Gürcistan'da balıkçılık kuralları",
+        "body": "Amatör balıkçılığa lisans gerekmez. İzin verilen takımlar, asgari boylar, korunan türler ve cezalar.",
+        "cta": "Rehberi oku"
+      },
+      "fishingCalendar": {
+        "eyebrow": "Pratik rehber",
+        "title": "Karadeniz balık takvimi",
+        "body": "Hamsi, zargana, lüfer, palamut, kefal ve kalkan: Gürcistan kıyısına ne zaman yaklaşırlar.",
         "cta": "Rehberi oku"
       }
     },

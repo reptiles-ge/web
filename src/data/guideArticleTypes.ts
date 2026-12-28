@@ -55,6 +55,8 @@ export type GuideArticleMessageKey =
   | "bite"
   | "clothesMoth"
   | "cockroachesInHouse"
+  | "fishingCalendar"
+  | "fishingRules"
   | "fleasInHouse"
   | "gyurzaBite"
   | "hedgehogInWinter"
@@ -66,6 +68,7 @@ export type GuideArticleMessageKey =
   | "spiderInHouse"
   | "stinkBugInHouse"
   | "tickBite"
+  | "venomousFish"
   | "waspNest"
   | "yard";
 
@@ -74,10 +77,12 @@ export type GuideArticleSection<ImageKey extends string = string> = {
   image?: ImageKey;
   list?: { items: string[]; ordered?: boolean };
   paragraphs: string[];
-  table?: {
-    headers: [string, string, string];
-    rows: [string, string, string][];
-  };
+  table?:
+    | {
+        headers: [string, string, string];
+        rows: [string, string, string][];
+      }
+    | { headers: [string, string]; rows: [string, string][] };
 };
 
 export type GuideArticleSource = {

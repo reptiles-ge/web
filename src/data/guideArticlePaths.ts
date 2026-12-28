@@ -1,4 +1,7 @@
 export const GUIDE_ARTICLE_PATHS = [
+  "/fish/tevzaobis-kalendari",
+  "/fish/tevzaobis-tsesebi",
+  "/fish/shxamiani-tevzebi",
   "/insects/baghlinjo-sakhlshi",
   "/insects/chiamaiebi-sakhlshi",
   "/insects/chianchvelebi-sakhlshi",

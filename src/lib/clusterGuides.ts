@@ -684,7 +684,12 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
     { href: "/amphibians/tritoni-salamandra", key: "newts", kind: "page" },
   ],
   birds: [{ href: "/birds/saxeoebebi", key: "birdIndex", kind: "page" }],
-  fish: [{ href: "/fish/saxeoebebi", key: "fishIndex", kind: "page" }],
+  fish: [
+    { href: "/fish/saxeoebebi", key: "fishIndex", kind: "page" },
+    { href: "/fish/tevzaobis-kalendari", key: "fishingCalendar", kind: "page" },
+    { href: "/fish/tevzaobis-tsesebi", key: "fishingRules", kind: "page" },
+    { href: "/fish/shxamiani-tevzebi", key: "venomousFish", kind: "page" },
+  ],
   insects: [
     { href: "/insects/saxeoebebi", key: "insectIndex", kind: "page" },
     { href: "/insects/tkipis-nakbeni", key: "tickBite", kind: "page" },

@@ -8,6 +8,8 @@ import { BAT_IN_HOUSE } from "@/content/guides/batInHouse";
 import { BED_BUGS_AT_HOME } from "@/content/guides/bedBugsAtHome";
 import { CLOTHES_MOTH } from "@/content/guides/clothesMoth";
 import { COCKROACHES_IN_HOUSE } from "@/content/guides/cockroachesInHouse";
+import { FISHING_CALENDAR } from "@/content/guides/fishingCalendar";
+import { FISHING_RULES } from "@/content/guides/fishingRules";
 import { FLEAS_IN_HOUSE } from "@/content/guides/fleasInHouse";
 import { GYURZA_BITE } from "@/content/guides/gyurzaBite";
 import { HEDGEHOG_IN_WINTER } from "@/content/guides/hedgehogInWinter";
@@ -21,6 +23,7 @@ import { SNAKES_IN_YARD } from "@/content/guides/snakesInYard";
 import { SPIDER_IN_HOUSE } from "@/content/guides/spiderInHouse";
 import { STINK_BUG_IN_HOUSE } from "@/content/guides/stinkBugInHouse";
 import { TICK_BITE } from "@/content/guides/tickBite";
+import { VENOMOUS_FISH } from "@/content/guides/venomousFish";
 import { WASP_NEST } from "@/content/guides/waspNest";
 import { sitemapPathDatePublished } from "@/data/pageLastModified";
 import { slugify, transliterateKa } from "@/lib/slugify";
@@ -51,6 +54,9 @@ const GUIDE_ARTICLES: readonly GuideArticle[] = [
   SNAKES_IN_YARD,
   GYURZA_BITE,
   TICK_BITE,
+  VENOMOUS_FISH,
+  FISHING_CALENDAR,
+  FISHING_RULES,
 ];
 
 const byPath = new Map<GuideArticlePath, GuideArticle>();
