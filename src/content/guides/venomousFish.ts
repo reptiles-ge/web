@@ -803,7 +803,7 @@ export const VENOMOUS_FISH = defineGuideArticle({
     },
   },
   messageKey: "venomousFish",
-  ogImage: "/og/images/guides/venomous-fish.jpg",
+  ogImage: "https://cdn.reptiles.ge/og/images/guides/venomous-fish.jpg",
   parentHub: "fish",
   pathname: "/fish/shxamiani-tevzebi",
   search: {
