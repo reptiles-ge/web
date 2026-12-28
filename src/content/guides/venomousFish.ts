@@ -44,6 +44,51 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
     metaTitle: "Venomous Black Sea fish: what to do if stung",
     sections: [
       {
+        heading: "What should you do right after a sting?",
+        image: "hot-water",
+        list: {
+          items: [
+            "Get out of the water and sit down.",
+            "Rinse the area with seawater, not fresh water.",
+            "Remove any spines you can see with tweezers or the edge of a bank card, without touching them with bare fingers.",
+            "Soak the area in water as hot as can be tolerated, about 40–45 °C. Test it first with an unaffected hand so you do not scald yourself.",
+            "Keep soaking for at least 30 minutes, until the pain eases, or for up to 90 minutes. If you cannot soak it, use hot flannels or towels.",
+          ],
+          ordered: true,
+        },
+        paragraphs: [
+          "Fish venom breaks down with heat, which is why hot water eases the pain. It works best when started within about 4 hours of the sting.",
+        ],
+      },
+      {
+        heading: "What should you avoid?",
+        paragraphs: [
+          "Do not put ice or a cold pack on the sting, and do not touch spines with bare hands. Do not drive yourself to hospital: ask someone to take you or call 112.",
+          "Hot water is for weever, scorpionfish and similar spine stings. A stingray wound is handled differently, as described below.",
+        ],
+      },
+      {
+        heading: "When should you call 112?",
+        paragraphs: [
+          "Call 112 in Georgia if the person has difficulty breathing, chest pain, a seizure, severe swelling around the sting, severe bleeding, vomiting, light-headedness or loss of consciousness.",
+          "Swelling from a scorpionfish sting can spread to the whole arm or leg within minutes. Seek medical help without waiting if it spreads quickly.",
+        ],
+      },
+      {
+        heading: "How is a stingray wound different?",
+        paragraphs: [
+          "The stingray's venom sits in a barbed spine on its tail. The wound is usually jagged and bleeds freely, and pieces of the spine can stay inside.",
+          "Stop heavy bleeding with firm pressure and rinse the wound with seawater. Do not pull out a deeply embedded spine; that is done in hospital. Always see a doctor after a stingray wound. MSD notes that warm water has not been shown to work as early treatment for stingray injuries.",
+        ],
+      },
+      {
+        heading: "When should you see a doctor later?",
+        paragraphs: [
+          "See a doctor if severe pain continues after the hot-water soak, if swelling is significant, if you feel generally unwell, if symptoms come back, or if the wound shows signs of infection or a piece of spine is still inside.",
+          "Sea wounds can become infected with marine bacteria. A tetanus vaccination should be considered after a puncture wound from a spine.",
+        ],
+      },
+      {
         heading: "Which Black Sea fish can sting?",
         paragraphs: [
           "The [greater weever](trachinus-draco), [black scorpionfish](scorpaena-porcus) and [Atlantic stargazer](uranoscopus-scaber) live in the Black Sea, as do the common stingray and the spiny dogfish. Their spines, not their bite, cause the injury.",
@@ -83,41 +128,16 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         ],
       },
       {
-        heading: "What should you do right after a sting?",
-        image: "hot-water",
+        heading: "How can you avoid a sting at the beach?",
         list: {
           items: [
-            "Get out of the water and sit down.",
-            "Rinse the area with seawater, not fresh water.",
-            "Remove any spines you can see with tweezers or the edge of a bank card, without touching them with bare fingers.",
-            "Soak the area in water as hot as can be tolerated, about 40–45 °C. Test it first with an unaffected hand so you do not scald yourself.",
-            "Keep soaking for at least 30 minutes, until the pain eases, or for up to 90 minutes. If you cannot soak it, use hot flannels or towels.",
+            "Wear water shoes or sandals when walking in shallow water and on rocky ground.",
+            "Shuffle or stamp your feet in shallow water so that fish on the bottom notice you and swim off.",
+            "Do not touch or pick up fish you see on the bottom.",
           ],
-          ordered: true,
         },
         paragraphs: [
-          "Fish venom breaks down with heat, which is why hot water eases the pain. It works best when started within about 4 hours of the sting.",
-        ],
-      },
-      {
-        heading: "What should you avoid?",
-        paragraphs: [
-          "Do not put ice or a cold pack on the sting, and do not touch spines with bare hands. Do not drive yourself to hospital: ask someone to take you or call 112.",
-          "Hot water is for weever, scorpionfish and similar spine stings. A stingray wound is handled differently, as described below.",
-        ],
-      },
-      {
-        heading: "When should you call 112?",
-        paragraphs: [
-          "Call 112 in Georgia if the person has difficulty breathing, chest pain, a seizure, severe swelling around the sting, severe bleeding, vomiting, light-headedness or loss of consciousness.",
-          "Swelling from a scorpionfish sting can spread to the whole arm or leg within minutes. Seek medical help without waiting if it spreads quickly.",
-        ],
-      },
-      {
-        heading: "How is a stingray wound different?",
-        paragraphs: [
-          "The stingray's venom sits in a barbed spine on its tail. The wound is usually jagged and bleeds freely, and pieces of the spine can stay inside.",
-          "Stop heavy bleeding with firm pressure and rinse the wound with seawater. Do not pull out a deeply embedded spine; that is done in hospital. Always see a doctor after a stingray wound. MSD notes that warm water has not been shown to work as early treatment for stingray injuries.",
+          "The weever lives on sandy, muddy or gravelly bottoms from a few metres deep, so it can be met close to the shore.",
         ],
       },
       {
@@ -141,26 +161,6 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
           "The [bluefish](pomatomus-saltatrix) is not venomous, but it has prominent, sharp teeth and is reported to bite when handled. Hold it behind the head with a gripper and keep your fingers away from its mouth.",
         ],
       },
-      {
-        heading: "How can you avoid a sting at the beach?",
-        list: {
-          items: [
-            "Wear water shoes or sandals when walking in shallow water and on rocky ground.",
-            "Shuffle or stamp your feet in shallow water so that fish on the bottom notice you and swim off.",
-            "Do not touch or pick up fish you see on the bottom.",
-          ],
-        },
-        paragraphs: [
-          "The weever lives on sandy, muddy or gravelly bottoms from a few metres deep, so it can be met close to the shore.",
-        ],
-      },
-      {
-        heading: "When should you see a doctor later?",
-        paragraphs: [
-          "See a doctor if severe pain continues after the hot-water soak, if swelling is significant, if you feel generally unwell, if symptoms come back, or if the wound shows signs of infection or a piece of spine is still inside.",
-          "Sea wounds can become infected with marine bacteria. A tetanus vaccination should be considered after a puncture wound from a spine.",
-        ],
-      },
     ],
     summary:
       "If a fish spine stings you, get out of the water, rinse with seawater and remove visible spines with tweezers. Soak the area in water as hot as can be tolerated without scalding for at least 30 minutes; do not use ice. For a stingray wound, stop the bleeding with pressure and see a doctor. In Georgia, call 112 for difficulty breathing, chest pain, fainting or severe swelling.",
@@ -173,7 +173,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
     faq: [
       {
         answer:
-          "კი. ეკლებში შხამი თევზის სიკვდილის შემდეგაც მოქმედებს, ამიტომ შხამიანი თევზის გაფხეკამ და გასუფთავებამაც შეიძლება ჩხვლეტა გამოიწვიოს. გამოიყენეთ ხელთათმანი და ხელსაწყოები.",
+          "კი. ეკლებში შხამი თევზის სიკვდილის შემდეგაც მოქმედებს. თევზის გაფხეკისა და გასუფთავების დროსაც გამოიყენეთ ხელთათმანები და ხელსაწყოები.",
         question: "მკვდარი ზღვის დრაკონი ან ზღვის ჩიქვი საშიშია?",
       },
       {
@@ -183,51 +183,136 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
       {
         answer:
-          "არა. NHS ზღვის ცხოველის ჩხვლეტაზე ყინულსა და ცივ საფენს არ გირჩევთ. ზღვის დრაკონის ჩხვლეტისას პირველადი დახმარება სიცხეა და არა სიცივე.",
+          "არა. NHS ზღვის ცხოველის ჩხვლეტისას ყინულისა და ცივი საფენის გამოყენებას არ გირჩევთ. ზღვის დრაკონის ჩხვლეტისას ტკივილს ცხელი წყალი ამცირებს.",
         question: "შეიძლება ჩხვლეტილ ადგილზე ყინულის დადება?",
       },
       {
         answer:
-          "ჩამოიბანეთ ზღვის წყლით და არა მტკნარით. შემდეგ ადგილი ჩაყავით იმდენად ცხელ წყალში, რამდენსაც დაუწვავად გაუძლებთ.",
+          "ჩხვლეტის ადგილი ზღვის წყლით ჩამოიბანეთ. მტკნარ წყალს ნუ გამოიყენებთ.",
         question: "ჭრილობა ონკანის წყლით უნდა ჩამოვიბანო?",
       },
       {
         answer:
-          "FishBase ზღვის ძროხას შხამიან თევზად მიიჩნევს: მხრის ეკლებით მტკივნეულად ჩხვლეტს. ქვიშაში ან ლამში ჩაფლული წევს და ზემოთ მხოლოდ თვალები უჩანს.",
+          "თევზების სამეცნიერო მონაცემთა ბაზა FishBase ზღვის ძროხას შხამიან თევზად მიიჩნევს. მისი მხრის ეკლებით ჩხვლეტა მტკივნეულია. ქვიშაში ან ლამში ჩაფლულ ზღვის ძროხას მხოლოდ თვალები უჩანს.",
         question: "ზღვის ძროხა შხამიანია?",
       },
     ],
     intro:
-      "შავ ზღვაში რამდენიმე თევზს შხამიანი ეკლები აქვს: ზღვის დრაკონი ნაპირთან ქვიშაში იფლობა, ზღვის ჩიქვი ქვებს შორის იმალება, ზღვის კატას კი კუდზე ეკალი აქვს. ყველაზე ხშირად ეჩხვლიტებიან მოცურავეები, რომლებიც თევზს ფეხს ადგამენ, და მეთევზეები, რომლებიც მას ანკესიდან ან ბადიდან იღებენ.",
+      "თუ თევზის ეკალმა დაგჩხვლიტათ, გამოდით წყლიდან და დაჯექით. ზღვის დრაკონისა და ზღვის ჩიქვის ჩხვლეტისას ტკივილს ცხელი წყალი ამცირებს. თუ ზღვის კატამ დაგჭრათ და ჭრილობიდან სისხლი ძლიერად მოგდით, პირველ რიგში სისხლდენა შეაჩერეთ და აუცილებლად მიმართეთ ექიმს.",
     metaTitle: "შხამიანი თევზები შავ ზღვაში: რა ვქნათ ჩხვლეტისას?",
     sections: [
       {
-        heading: "რომელი თევზები ჩხვლეტენ შავ ზღვაში?",
+        heading: "რა ვქნათ ჩხვლეტისთანავე?",
+        image: "hot-water",
+        list: {
+          items: [
+            "გამოდით წყლიდან და დაჯექით.",
+            "ჩხვლეტის ადგილი ზღვის წყლით ჩამოიბანეთ. მტკნარ წყალს ნუ გამოიყენებთ.",
+            "ეკლები, რომლებსაც ხედავთ, პინცეტით ან საბანკო ბარათის კიდით ამოიღეთ. შიშველი თითებით ნუ შეეხებით.",
+            "ჩხვლეტის ადგილი იმდენად ცხელ წყალში ჩაყავით, რამდენსაც დაუწვავად გაუძლებთ. წყლის ტემპერატურა დაახლოებით 40–45 °C უნდა იყოს. დამწვრობა რომ აიცილოთ თავიდან, წყალი ჯერ დაუზიანებელი ხელით მოსინჯეთ.",
+            "ჩხვლეტის ადგილი წყალში მინიმუმ 30 წუთი გააჩერეთ. თუ ტკივილი არ იკლებს, შეგიძლიათ 90 წუთამდე გააჩეროთ. თუ წყალში ჩაყოფა ვერ ხერხდება, ცხელი ქსოვილი ან პირსახოცი დაიდეთ.",
+          ],
+          ordered: true,
+        },
         paragraphs: [
-          "შავ ზღვაში ცხოვრობენ [ზღვის დრაკონი](trachinus-draco), [ზღვის ჩიქვი](scorpaena-porcus), [ზღვის ძროხა](uranoscopus-scaber), ზღვის კატა და კატრანი. ჭრილობას მათი ეკლები აყენებს და არა კბილები.",
+          "ეს მითითებები ზღვის დრაკონის, ზღვის ჩიქვისა და მსგავსი შხამიანი ეკლების მქონე თევზების ჩხვლეტისას გამოგადგებათ. ზღვის კატის ჭრილობას სხვაგვარი დახმარება სჭირდება.",
+          "თევზების შხამის უმეტესობა სიცხისგან იშლება. ამიტომაც ამცირებს ცხელი წყალი ტკივილს. ყველაზე უკეთ მაშინ მოქმედებს, თუ ჩხვლეტიდან პირველი 4 საათის განმავლობაში დაიწყებთ მის გამოყენებას.",
+        ],
+      },
+      {
+        heading: "რა არ უნდა გავაკეთოთ?",
+        list: {
+          items: [
+            "ეკლებს შიშველი ხელით ნუ შეეხებით.",
+            "თუ საავადმყოფოში მიდიხართ, საჭესთან თავად ნუ დაჯდებით. სთხოვეთ ვინმეს, წაგიყვანოთ, ან დარეკეთ 112-ზე.",
+          ],
+        },
+        paragraphs: ["ჩხვლეტის ადგილზე ნუ დაიდებთ ყინულს ან ცივ საფენს."],
+      },
+      {
+        heading: "როდის დავრეკოთ 112-ზე?",
+        list: {
+          items: [
+            "უჭირს სუნთქვა.",
+            "გულმკერდი სტკივა.",
+            "კრუნჩხვა აქვს.",
+            "ჩხვლეტის ადგილი ძლიერ შეუსივდა.",
+            "ძლიერი სისხლდენა აქვს.",
+            "აღებინებს.",
+            "თავბრუ ეხვევა.",
+            "გონებას კარგავს.",
+          ],
+        },
+        paragraphs: [
+          "ზღვის ჩიქვის ჩხვლეტის შემდეგ შეშუპებამ შეიძლება სულ რამდენიმე წუთში მთელი ხელი ან ფეხი მოიცვას. თუ შეშუპება სწრაფად ვრცელდება, სამედიცინო დახმარებას ნუ დააყოვნებთ.",
+          "საქართველოში დარეკეთ 112-ზე, თუ დაზარალებულს ქვემოთ ჩამოთვლილი ნიშნებიდან რომელიმე აქვს.",
+        ],
+      },
+      {
+        heading: "რით განსხვავდება ზღვის კატის ჭრილობა?",
+        list: {
+          items: [
+            "თუ სისხლდენა ძლიერია, მის შესაჩერებლად ჭრილობას მჭიდროდ დააწექით.",
+            "ჭრილობა ზღვის წყლით ჩამოიბანეთ.",
+            "ღრმად შესულ ეკალს ნუ ამოაძრობთ. მას საავადმყოფოში ამოიღებენ.",
+            "ზღვის კატის ჭრილობის შემდეგ ყოველთვის მიმართეთ ექიმს.",
+          ],
+          ordered: true,
+        },
+        paragraphs: [
+          "ზღვის კატას (Dasyatis pastinaca) კუდზე ხერხივით დაკბილული ეკალი აქვს, რომელშიც შხამია. ამ ეკლით მიყენებულ ჭრილობას, როგორც წესი, დაკბილული კიდეები აქვს და სისხლიც უხვად სდის. ჭრილობაში შეიძლება ეკლის ნატეხები დარჩეს.",
+          "MSD-ის სამედიცინო სახელმძღვანელოს მიხედვით, ზღვის კატის ჩხვლეტისას პირველადი დახმარების ეტაპზე ჭრილობის თბილ წყალში ჩაყოფის ეფექტიანობა დადასტურებული არ არის.",
+        ],
+      },
+      {
+        heading: "როდის მივმართოთ ექიმს მოგვიანებით?",
+        list: {
+          items: [
+            "ცხელი წყლის შემდეგაც ძლიერი ტკივილი გაქვთ.",
+            "ჩხვლეტის ადგილი საგრძნობლად შეგისივდათ.",
+            "თავს ცუდად გრძნობთ.",
+            "ჩივილებმა გაგიარათ, მაგრამ ისევ დაგეწყოთ.",
+            "ჭრილობას ინფექციის ნიშნები აქვს.",
+            "ჭრილობაში ეკლის ნატეხი დარჩა.",
+          ],
+        },
+        paragraphs: [
+          "ზღვაში მიღებული ჭრილობა შეიძლება ზღვის წყალში მცხოვრებმა ბაქტერიებმა დააინფიციროს. თუ თევზის ეკალმა დაგჩხვლიტათ, ტეტანუსის საწინააღმდეგო აცრაზეც ღირს დაფიქრება.",
+          "ექიმს მიმართეთ, თუ ქვემოთ ჩამოთვლილთაგან რომელიმე ნიშანი გაქვთ.",
+        ],
+      },
+      {
+        heading: "რომელ თევზებს აქვთ შხამიანი ეკლები შავ ზღვაში?",
+        paragraphs: [
+          "ნაპირთან, არაღრმა წყალში, ზღვის დრაკონს შეიძლება ისე დაადგათ ფეხი, რომ ვერც შეამჩნიოთ. ის ხშირად ქვიშაში ისე იფლობა, რომ ზედაპირზე მხოლოდ თვალები და ზურგის შავი ფარფლის წვერი უჩანს.",
+          "ქვიშაში ზღვის კატაც იმალება, ზღვის ჩიქვს კი ნაპირთან, ქვებსა და წყალმცენარეებს შორის შეიძლება წააწყდეთ.",
         ],
         table: {
-          headers: ["თევზი", "სად ცხოვრობს", "რა არის საშიში"],
+          headers: ["თევზი", "სად შეიძლება შეგხვდეთ", "რომელი ეკლებია საშიში"],
           rows: [
             [
-              "ზღვის დრაკონი",
-              "ქვიშიანი, ლამიანი და ხრეშიანი ფსკერი, ხშირად არაღრმა წყალში ჩაფლული",
+              "[ზღვის დრაკონი](trachinus-draco) (Trachinus draco)",
+              "ქვიშიან, ლამიან და ხრეშიან ფსკერზე. ხშირად არაღრმა წყალში, ქვიშაში ჩაფლული წევს",
               "ზურგის პირველი, შავი ფარფლისა და ლაყუჩის ხუფის ეკლები",
             ],
             [
-              "ზღვის ჩიქვი",
-              "ქვიანი ფსკერი და წყალმცენარეები ნაპირთან",
+              "[ზღვის ჩიქვი](scorpaena-porcus)",
+              "ნაპირთან, ქვიან ფსკერზე, წყალმცენარეებს შორის",
               "ფარფლების ეკლები",
             ],
-            ["ზღვის ძროხა", "ქვიშაში ან ლამში ჩაფლული", "მხრის ეკლები"],
             [
-              "ზღვის კატა",
-              "ქვიშიანი ფსკერი, ქვიშაში ჩაფლული",
-              "კუდის ხერხიანი ეკალი",
+              "[ზღვის ძროხა](uranoscopus-scaber) (Uranoscopus scaber)",
+              "ქვიშაში ან ლამში ჩაფლული",
+              "მხრის ეკლები",
             ],
             [
-              "კატრანი",
-              "ღია ზღვა, ხვდება ანკესზე და ბადეში",
+              "ზღვის კატა",
+              "ქვიშიან ფსკერზე, ქვიშაში ჩაფლული",
+              "კუდის ხერხივით დაკბილული ეკალი",
+            ],
+            [
+              "კატრანი (Squalus acanthias)",
+              "ღია ზღვაში. ანკესზე ეგება ან ბადეში ხვდება",
               "ზურგის ფარფლების ორი ეკალი",
             ],
           ],
@@ -236,46 +321,21 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       {
         heading: "როგორ ხდება ჩხვლეტა ყველაზე ხშირად?",
         paragraphs: [
-          "ზღვის დრაკონი ფსკერზე წევს, ხშირად ქვიშაში ჩაფლული, ზემოთ მხოლოდ თვალები და ზურგის შავი ფარფლის წვერი უჩანს. მოცურავე, რომელიც არაღრმა წყალში მას ფეხს დაადგამს, ფეხში ეჩხვლიტება.",
-          "მეთევზეები ეჩხვლიტებიან, როცა თევზს ანკესის ამოსაღებად ხელით იჭერენ, ბადიდან იღებენ ან ასუფთავებენ. ზღვის კატა ჭრილობას აყენებს, როცა ქვიშაში ჩაფლულს ფეხს ადგამენ.",
+          "მოცურავეებს ეკალი ყველაზე ხშირად ფეხში ერჭობათ, როცა არაღრმა წყალში ფსკერზე მწოლ ზღვის დრაკონს ფეხს ადგამენ. ასე შეიძლება ზღვის კატამაც დაგჭრათ.",
+          "მეთევზეებს ეკალი ხშირად მაშინ ერჭობათ, როცა თევზს ხელით იჭერენ ნემსკავის ამოსაღებად, ბადიდან ხსნიან ან ასუფთავებენ.",
         ],
       },
       {
-        heading: "რა ვქნათ ჩხვლეტისთანავე?",
-        image: "hot-water",
+        heading: "როგორ ავიცილოთ ჩხვლეტა პლაჟზე?",
         list: {
           items: [
-            "გამოდით წყლიდან და დაჯექით.",
-            "ჩხვლეტილი ადგილი ჩამოიბანეთ ზღვის წყლით და არა მტკნარით.",
-            "ხილული ეკლები ამოიღეთ პინცეტით ან საბანკო ბარათის კიდით, შიშველი თითებით ნუ შეეხებით.",
-            "ადგილი ჩაყავით იმდენად ცხელ წყალში, რამდენსაც გაუძლებთ, დაახლოებით 40–45 °C. დაწვის თავიდან ასაცილებლად წყალი ჯერ მეორე, უვნებელი ხელით შეამოწმეთ.",
-            "გააჩერეთ წყალში მინიმუმ 30 წუთი, სანამ ტკივილი არ იკლებს, ან 90 წუთამდე. თუ ჩაყოფა შეუძლებელია, დაადეთ ცხელი ქსოვილი ან პირსახოცი.",
+            "არაღრმა წყალსა და ქვიან ადგილებში წყლის ფეხსაცმლით ან სანდლებით იარეთ.",
+            "არაღრმა წყალში სიარულისას ფეხი ფსკერზე გაასრიალეთ ან დააბაკუნეთ, რომ თევზმა თქვენი მოახლოება იგრძნოს და გაცუროს.",
+            "თუ ფსკერზე თევზი დაინახეთ, ნუ შეეხებით და ხელში ნუ აიყვანთ.",
           ],
-          ordered: true,
         },
         paragraphs: [
-          "თევზის შხამი სიცხისგან იშლება, ამიტომ ცხელი წყალი ტკივილს ამცირებს. ყველაზე კარგად მაშინ მოქმედებს, თუ ჩხვლეტიდან დაახლოებით 4 საათში დაიწყებთ.",
-        ],
-      },
-      {
-        heading: "რა არ უნდა გავაკეთოთ?",
-        paragraphs: [
-          "ჩხვლეტილ ადგილზე ნუ დადებთ ყინულს ან ცივ საფენს და ეკლებს შიშველი ხელით ნუ შეეხებით. საავადმყოფოში თავად ნუ წახვალთ მანქანით: სთხოვეთ ვინმეს წაგიყვანოთ ან დარეკეთ 112-ზე.",
-          "ცხელი წყალი ზღვის დრაკონის, ზღვის ჩიქვის და მსგავსი ეკლების ჩხვლეტისთვისაა. ზღვის კატის ჭრილობას სხვაგვარად ექცევიან, როგორც ქვემოთაა აღწერილი.",
-        ],
-      },
-      {
-        heading: "როდის დავრეკოთ 112-ზე?",
-        paragraphs: [
-          "საქართველოში დარეკეთ 112-ზე, თუ დაზარალებულს უჭირს სუნთქვა, აქვს ტკივილი გულმკერდში, კრუნჩხვა, ჩხვლეტილ ადგილზე ძლიერი შეშუპება, ძლიერი სისხლდენა, ღებინება, თავბრუსხვევა ან კარგავს გონებას.",
-          "ზღვის ჩიქვის ჩხვლეტით გამოწვეული შეშუპება შეიძლება წუთებში მთელ ხელსა თუ ფეხზე გავრცელდეს. თუ სწრაფად ვრცელდება, სამედიცინო დახმარებას ნუ დააყოვნებთ.",
-        ],
-      },
-      {
-        heading: "რით განსხვავდება ზღვის კატის ჭრილობა?",
-        paragraphs: [
-          "ზღვის კატის შხამი კუდის ხერხიან ეკალშია. ჭრილობა, როგორც წესი, დაკბილულია და ძლიერ სისხლდება, შიგნით კი შეიძლება ეკლის ნატეხები დარჩეს.",
-          "ძლიერი სისხლდენა მჭიდრო ზეწოლით შეაჩერეთ და ჭრილობა ზღვის წყლით ჩამოიბანეთ. ღრმად შესულ ეკალს ნუ ამოაძრობთ: ამას საავადმყოფოში აკეთებენ. ზღვის კატის ჭრილობის შემდეგ ყოველთვის მიმართეთ ექიმს. MSD-ის მიხედვით, თბილი წყლის ეფექტი ზღვის კატის ჭრილობის ადრეულ მკურნალობაში დადასტურებული არ არის.",
+          "ზღვის დრაკონი ქვიშიან, ლამიან და ხრეშიან ფსკერზე რამდენიმე მეტრის სიღრმიდან გვხვდება, ამიტომ მას ნაპირთანაც შეიძლება შეხვდეთ.",
         ],
       },
       {
@@ -284,45 +344,28 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         list: {
           items: [
             "ზღვის დრაკონს, ზღვის ჩიქვსა და ზღვის კატას ხელით ნუ დაიჭერთ.",
-            "თევზი დაიჭირეთ თევზის მაშით (გრიპით), ანკესი კი გრძელცხვირა ბრტყელტუჩათი ამოიღეთ.",
-            "ბადიდან თევზის ამოღებისას სქელი ხელთათმანი გეკეთოთ.",
-            "გასუფთავებისასაც ასევე ფრთხილად იყავით: ეკლები შხამს თევზის სიკვდილის შემდეგაც ინარჩუნებს.",
+            "თევზი სპეციალური მაშით (გრიპით) დაიჭირეთ, ნემსკავი კი გრძელცხვირა ბრტყელტუჩათი ამოიღეთ.",
+            "ბადიდან თევზის ამოღებისას სქელი ხელთათმანები გეკეთოთ.",
+            "თევზის გაფხეკისა და გასუფთავების დროსაც გამოიყენეთ ხელთათმანები და ხელსაწყოები. ეკლებში შხამი თევზის სიკვდილის შემდეგაც მოქმედებს.",
           ],
         },
         paragraphs: [
-          "ზღვის დრაკონი, ზღვის ჩიქვი და ზღვის ძროხა ფსკერზე ცხოვრობენ, ამიტომ ფსკერული ანკესიდან ან ბადიდან ამოღებული ყოველი თევზი შეხებამდე დაათვალიერეთ.",
+          "ზღვის დრაკონი, ზღვის ჩიქვი და ზღვის ძროხა ფსკერზე ცხოვრობენ. ამიტომ ფსკერული ანკესით ან ბადით დაჭერილ თევზს შეხებამდე კარგად დააკვირდით.",
         ],
       },
       {
-        heading: "ლუფარის ნაკბენი საშიშია?",
+        heading: "საშიშია ლუფარის ნაკბენი?",
         paragraphs: [
-          "[ლუფარი](pomatomus-saltatrix) შხამიანი არ არის, მაგრამ დიდი, ბასრი კბილები აქვს და ხელში აყვანისას იკბინება. დაიჭირეთ თავს უკან, მაშით, და თითები პირიდან მოშორებით გეჭიროთ.",
-        ],
-      },
-      {
-        heading: "როგორ ავიცილოთ ჩხვლეტა პლაჟზე?",
-        list: {
-          items: [
-            "არაღრმა წყალსა და ქვიან ადგილებში იარეთ წყლის ფეხსაცმლით ან სანდლებით.",
-            "არაღრმა წყალში ფეხი ფსკერზე გაასრიალეთ ან დააბაკუნეთ, რომ ფსკერზე მწოლმა თევზმა შეგამჩნიოთ და გაცუროს.",
-            "ფსკერზე დანახულ თევზს ნუ შეეხებით და ხელში ნუ აიყვანთ.",
-          ],
-        },
-        paragraphs: [
-          "ზღვის დრაკონი ქვიშიან, ლამიან და ხრეშიან ფსკერზე ცხოვრობს რამდენიმე მეტრის სიღრმიდან, ამიტომ მასთან შეხვედრა ნაპირთანაც შეიძლება.",
-        ],
-      },
-      {
-        heading: "როდის მივმართოთ ექიმს მოგვიანებით?",
-        paragraphs: [
-          "მიმართეთ ექიმს, თუ ძლიერი ტკივილი ცხელი წყლის შემდეგაც გრძელდება, შეშუპება დიდია, თავს ცუდად გრძნობთ, სიმპტომები ბრუნდება, ჭრილობას ინფექციის ნიშნები აქვს ან შიგნით ეკლის ნატეხი დარჩა.",
-          "ზღვაში მიღებული ჭრილობა შეიძლება ზღვის ბაქტერიებით დაინფიცირდეს. ეკლით მიყენებული ჩხვლეტილი ჭრილობის შემდეგ ღირს ტეტანუსის აცრაზე ფიქრი.",
+          "[ლუფარი](pomatomus-saltatrix) (Pomatomus saltatrix) შხამიანი არ არის, მაგრამ დიდი, ბასრი კბილები აქვს და ხელში აყვანისას იკბინება.",
+          "ლუფარს მაშით თავის უკან ჩაავლეთ და თითები პირისგან მოშორებით გეჭიროთ.",
         ],
       },
     ],
+
     summary:
-      "თუ თევზის ეკალმა დაგჩხვლიტათ, გამოდით წყლიდან, ჩამოიბანეთ ზღვის წყლით და ხილული ეკლები პინცეტით ამოიღეთ. ადგილი მინიმუმ 30 წუთით ჩაყავით იმდენად ცხელ წყალში, რამდენსაც დაუწვავად გაუძლებთ; ყინულს ნუ დადებთ. ზღვის კატის ჭრილობისას სისხლდენა ზეწოლით შეაჩერეთ და მიმართეთ ექიმს. საქართველოში დარეკეთ 112-ზე, თუ სუნთქვა გიჭირთ, გულმკერდი გტკივათ, გონებას კარგავთ ან ძლიერი შეშუპება გაქვთ.",
-    title: "შხამიანი თევზები შავ ზღვაში: როგორ ავიცილოთ ჩხვლეტა და რა ვქნათ",
+      "თუ თევზის ეკალმა დაგჩხვლიტათ, გამოდით წყლიდან და დაჯექით. ზღვის დრაკონისა და ზღვის ჩიქვის ჩხვლეტისას ადგილი ზღვის წყლით ჩამოიბანეთ, ხილული ეკლები პინცეტით ამოიღეთ და ჩხვლეტის ადგილი მინიმუმ 30 წუთით ჩაყავით იმდენად ცხელ წყალში, რამდენსაც დაუწვავად გაუძლებთ. ზღვის კატის ჭრილობისას ძლიერი სისხლდენა ზეწოლით შეაჩერეთ, ღრმად შესულ ეკალს ნუ ამოაძრობთ და ყოველთვის მიმართეთ ექიმს. თუ სუნთქვა გიჭირთ, გულმკერდი გტკივათ, გონებას კარგავთ ან ძლიერი შეშუპება გაქვთ, საქართველოში დარეკეთ 112-ზე.",
+    title:
+      "შხამიანი თევზები შავ ზღვაში: როგორ ავიცილოთ ჩხვლეტა და რა ვქნათ, თუ ეკალი შეგვერჭო?",
   },
   ru: {
     description:
@@ -358,6 +401,51 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       "У нескольких рыб Чёрного моря есть ядовитые шипы: морской дракон зарывается в песок у берега, морской ёрш прячется среди камней, а у морского кота шип на хвосте. Чаще всего страдают купальщики, наступившие на рыбу, и рыбаки, снимающие её с крючка или из сети.",
     metaTitle: "Ядовитые рыбы Чёрного моря: что делать при уколе",
     sections: [
+      {
+        heading: "Что делать сразу после укола?",
+        image: "hot-water",
+        list: {
+          items: [
+            "Выйдите из воды и сядьте.",
+            "Промойте место укола морской водой, а не пресной.",
+            "Удалите видимые шипы пинцетом или краем банковской карты, не касаясь их голыми пальцами.",
+            "Опустите место укола в воду настолько горячую, насколько можно терпеть, около 40–45 °C. Сначала проверьте воду здоровой рукой, чтобы не обжечься.",
+            "Держите не меньше 30 минут, пока боль не стихнет, или до 90 минут. Если опустить в воду нельзя, приложите горячую ткань или полотенце.",
+          ],
+          ordered: true,
+        },
+        paragraphs: [
+          "Яд рыб разрушается от тепла, поэтому горячая вода уменьшает боль. Лучше всего она действует, если начать примерно в течение 4 часов после укола.",
+        ],
+      },
+      {
+        heading: "Чего делать нельзя?",
+        paragraphs: [
+          "Не прикладывайте лёд или холодный компресс и не трогайте шипы голыми руками. Не садитесь сами за руль, чтобы ехать в больницу: попросите кого-нибудь отвезти вас или позвоните 112.",
+          "Горячая вода — для уколов морского дракона, морского ерша и похожих шипов. С раной от морского кота поступают иначе, как описано ниже.",
+        ],
+      },
+      {
+        heading: "Когда звонить 112?",
+        paragraphs: [
+          "В Грузии звоните 112, если пострадавшему трудно дышать, у него боль в груди, судороги, сильный отёк вокруг укола, сильное кровотечение, рвота, головокружение или потеря сознания.",
+          "Отёк после укола морского ерша может за минуты распространиться на всю руку или ногу. Если он быстро распространяется, не откладывайте медицинскую помощь.",
+        ],
+      },
+      {
+        heading: "Чем отличается рана от морского кота?",
+        paragraphs: [
+          "Яд морского кота находится в зазубренном шипе на хвосте. Рана обычно рваная и сильно кровоточит, а внутри могут остаться обломки шипа.",
+          "Остановите сильное кровотечение плотным давлением и промойте рану морской водой. Глубоко вошедший шип не вытаскивайте: это делают в больнице. После раны от морского кота всегда обращайтесь к врачу. По данным MSD, эффективность тёплой воды в раннем лечении таких ран не подтверждена.",
+        ],
+      },
+      {
+        heading: "Когда обратиться к врачу позже?",
+        paragraphs: [
+          "Обратитесь к врачу, если сильная боль не проходит после горячей воды, отёк большой, вы чувствуете общее недомогание, симптомы возвращаются, у раны есть признаки инфекции или внутри остался обломок шипа.",
+          "Рана, полученная в море, может инфицироваться морскими бактериями. После колотой раны от шипа стоит подумать о прививке от столбняка.",
+        ],
+      },
       {
         heading: "Какие рыбы Чёрного моря колются?",
         paragraphs: [
@@ -398,41 +486,16 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         ],
       },
       {
-        heading: "Что делать сразу после укола?",
-        image: "hot-water",
+        heading: "Как избежать укола на пляже?",
         list: {
           items: [
-            "Выйдите из воды и сядьте.",
-            "Промойте место укола морской водой, а не пресной.",
-            "Удалите видимые шипы пинцетом или краем банковской карты, не касаясь их голыми пальцами.",
-            "Опустите место укола в воду настолько горячую, насколько можно терпеть, около 40–45 °C. Сначала проверьте воду здоровой рукой, чтобы не обжечься.",
-            "Держите не меньше 30 минут, пока боль не стихнет, или до 90 минут. Если опустить в воду нельзя, приложите горячую ткань или полотенце.",
+            "На мелководье и на камнях ходите в аквашузах или сандалиях.",
+            "На мелководье шаркайте или притопывайте ногами, чтобы рыба на дне заметила вас и уплыла.",
+            "Не трогайте и не берите в руки рыбу, которую видите на дне.",
           ],
-          ordered: true,
         },
         paragraphs: [
-          "Яд рыб разрушается от тепла, поэтому горячая вода уменьшает боль. Лучше всего она действует, если начать примерно в течение 4 часов после укола.",
-        ],
-      },
-      {
-        heading: "Чего делать нельзя?",
-        paragraphs: [
-          "Не прикладывайте лёд или холодный компресс и не трогайте шипы голыми руками. Не садитесь сами за руль, чтобы ехать в больницу: попросите кого-нибудь отвезти вас или позвоните 112.",
-          "Горячая вода — для уколов морского дракона, морского ерша и похожих шипов. С раной от морского кота поступают иначе, как описано ниже.",
-        ],
-      },
-      {
-        heading: "Когда звонить 112?",
-        paragraphs: [
-          "В Грузии звоните 112, если пострадавшему трудно дышать, у него боль в груди, судороги, сильный отёк вокруг укола, сильное кровотечение, рвота, головокружение или потеря сознания.",
-          "Отёк после укола морского ерша может за минуты распространиться на всю руку или ногу. Если он быстро распространяется, не откладывайте медицинскую помощь.",
-        ],
-      },
-      {
-        heading: "Чем отличается рана от морского кота?",
-        paragraphs: [
-          "Яд морского кота находится в зазубренном шипе на хвосте. Рана обычно рваная и сильно кровоточит, а внутри могут остаться обломки шипа.",
-          "Остановите сильное кровотечение плотным давлением и промойте рану морской водой. Глубоко вошедший шип не вытаскивайте: это делают в больнице. После раны от морского кота всегда обращайтесь к врачу. По данным MSD, эффективность тёплой воды в раннем лечении таких ран не подтверждена.",
+          "Морской дракон живёт на песчаном, илистом и гравийном дне начиная с глубины в несколько метров, поэтому встретить его можно и у берега.",
         ],
       },
       {
@@ -454,26 +517,6 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         heading: "Опасен ли укус луфаря?",
         paragraphs: [
           "[Луфарь](pomatomus-saltatrix) не ядовит, но у него крупные острые зубы, и он кусается, когда его берут в руки. Держите его за головой липгрипом, а пальцы — подальше от пасти.",
-        ],
-      },
-      {
-        heading: "Как избежать укола на пляже?",
-        list: {
-          items: [
-            "На мелководье и на камнях ходите в аквашузах или сандалиях.",
-            "На мелководье шаркайте или притопывайте ногами, чтобы рыба на дне заметила вас и уплыла.",
-            "Не трогайте и не берите в руки рыбу, которую видите на дне.",
-          ],
-        },
-        paragraphs: [
-          "Морской дракон живёт на песчаном, илистом и гравийном дне начиная с глубины в несколько метров, поэтому встретить его можно и у берега.",
-        ],
-      },
-      {
-        heading: "Когда обратиться к врачу позже?",
-        paragraphs: [
-          "Обратитесь к врачу, если сильная боль не проходит после горячей воды, отёк большой, вы чувствуете общее недомогание, симптомы возвращаются, у раны есть признаки инфекции или внутри остался обломок шипа.",
-          "Рана, полученная в море, может инфицироваться морскими бактериями. После колотой раны от шипа стоит подумать о прививке от столбняка.",
         ],
       },
     ],
@@ -516,6 +559,51 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
     metaTitle: "Karadeniz'in zehirli balıkları: batarsa ne yapmalı?",
     sections: [
       {
+        heading: "Batmadan hemen sonra ne yapmalı?",
+        image: "hot-water",
+        list: {
+          items: [
+            "Sudan çıkın ve oturun.",
+            "Batan yeri tatlı suyla değil, deniz suyuyla durulayın.",
+            "Görünen dikenleri çıplak parmakla dokunmadan cımbızla veya bir banka kartının kenarıyla çıkarın.",
+            "Bölgeyi dayanabileceğiniz kadar sıcak suya, yaklaşık 40–45 °C, sokun. Yanmamak için suyu önce yaralanmamış elinizle deneyin.",
+            "En az 30 dakika, ağrı azalana kadar veya 90 dakikaya kadar suda tutun. Suya sokamıyorsanız sıcak bez veya havlu koyun.",
+          ],
+          ordered: true,
+        },
+        paragraphs: [
+          "Balık zehiri ısıyla bozulur, bu yüzden sıcak su ağrıyı azaltır. Batmadan sonraki yaklaşık 4 saat içinde başlanırsa en iyi sonucu verir.",
+        ],
+      },
+      {
+        heading: "Neler yapılmamalı?",
+        paragraphs: [
+          "Batan yere buz veya soğuk kompres koymayın, dikenlere çıplak elle dokunmayın. Hastaneye kendiniz araba kullanarak gitmeyin: birinden sizi götürmesini isteyin veya 112'yi arayın.",
+          "Sıcak su; trakonya, iskorpit ve benzeri diken batmaları içindir. İğneli vatoz yarasına aşağıda anlatıldığı gibi farklı davranılır.",
+        ],
+      },
+      {
+        heading: "112 ne zaman aranmalı?",
+        paragraphs: [
+          "Gürcistan'da kişide nefes darlığı, göğüs ağrısı, nöbet, batan yerin çevresinde şiddetli şişlik, şiddetli kanama, kusma, baş dönmesi veya bilinç kaybı varsa 112'yi arayın.",
+          "İskorpit batmasından sonraki şişlik dakikalar içinde tüm kola veya bacağa yayılabilir. Hızla yayılıyorsa tıbbi yardımı geciktirmeyin.",
+        ],
+      },
+      {
+        heading: "İğneli vatoz yarası neden farklıdır?",
+        paragraphs: [
+          "İğneli vatozun zehri kuyruğundaki tırtıklı dikendedir. Yara genellikle düzensizdir ve bol kanar; içinde diken parçaları kalabilir.",
+          "Şiddetli kanamayı sıkı basınçla durdurun ve yarayı deniz suyuyla durulayın. Derine giren dikeni çekip çıkarmayın: bu hastanede yapılır. İğneli vatoz yarasından sonra her zaman doktora başvurun. MSD'ye göre ılık suyun bu yaraların erken tedavisinde etkili olduğu doğrulanmamıştır.",
+        ],
+      },
+      {
+        heading: "Daha sonra ne zaman doktora gidilmeli?",
+        paragraphs: [
+          "Şiddetli ağrı sıcak sudan sonra da sürüyorsa, şişlik büyükse, genel olarak kendinizi kötü hissediyorsanız, belirtiler geri geliyorsa, yarada enfeksiyon belirtileri varsa veya içinde diken parçası kaldıysa doktora başvurun.",
+          "Denizde açılan yaralar deniz bakterileriyle enfekte olabilir. Diken batmasından sonra tetanoz aşısı düşünülmelidir.",
+        ],
+      },
+      {
         heading: "Karadeniz'de hangi balıklar batar?",
         paragraphs: [
           "Karadeniz'de [trakonya](trachinus-draco), [iskorpit](scorpaena-porcus), [tiryaki balığı](uranoscopus-scaber), iğneli vatoz ve mahmuzlu camgöz yaşar. Yarayı dişleri değil dikenleri açar.",
@@ -555,41 +643,16 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         ],
       },
       {
-        heading: "Batmadan hemen sonra ne yapmalı?",
-        image: "hot-water",
+        heading: "Plajda batmadan nasıl korunulur?",
         list: {
           items: [
-            "Sudan çıkın ve oturun.",
-            "Batan yeri tatlı suyla değil, deniz suyuyla durulayın.",
-            "Görünen dikenleri çıplak parmakla dokunmadan cımbızla veya bir banka kartının kenarıyla çıkarın.",
-            "Bölgeyi dayanabileceğiniz kadar sıcak suya, yaklaşık 40–45 °C, sokun. Yanmamak için suyu önce yaralanmamış elinizle deneyin.",
-            "En az 30 dakika, ağrı azalana kadar veya 90 dakikaya kadar suda tutun. Suya sokamıyorsanız sıcak bez veya havlu koyun.",
+            "Sığ suda ve kayalık yerlerde deniz ayakkabısı veya sandalet giyin.",
+            "Sığ suda ayaklarınızı dipte sürüyün veya yere vurun; dipteki balık sizi fark edip uzaklaşsın.",
+            "Dipte gördüğünüz balıklara dokunmayın, elinize almayın.",
           ],
-          ordered: true,
         },
         paragraphs: [
-          "Balık zehiri ısıyla bozulur, bu yüzden sıcak su ağrıyı azaltır. Batmadan sonraki yaklaşık 4 saat içinde başlanırsa en iyi sonucu verir.",
-        ],
-      },
-      {
-        heading: "Neler yapılmamalı?",
-        paragraphs: [
-          "Batan yere buz veya soğuk kompres koymayın, dikenlere çıplak elle dokunmayın. Hastaneye kendiniz araba kullanarak gitmeyin: birinden sizi götürmesini isteyin veya 112'yi arayın.",
-          "Sıcak su; trakonya, iskorpit ve benzeri diken batmaları içindir. İğneli vatoz yarasına aşağıda anlatıldığı gibi farklı davranılır.",
-        ],
-      },
-      {
-        heading: "112 ne zaman aranmalı?",
-        paragraphs: [
-          "Gürcistan'da kişide nefes darlığı, göğüs ağrısı, nöbet, batan yerin çevresinde şiddetli şişlik, şiddetli kanama, kusma, baş dönmesi veya bilinç kaybı varsa 112'yi arayın.",
-          "İskorpit batmasından sonraki şişlik dakikalar içinde tüm kola veya bacağa yayılabilir. Hızla yayılıyorsa tıbbi yardımı geciktirmeyin.",
-        ],
-      },
-      {
-        heading: "İğneli vatoz yarası neden farklıdır?",
-        paragraphs: [
-          "İğneli vatozun zehri kuyruğundaki tırtıklı dikendedir. Yara genellikle düzensizdir ve bol kanar; içinde diken parçaları kalabilir.",
-          "Şiddetli kanamayı sıkı basınçla durdurun ve yarayı deniz suyuyla durulayın. Derine giren dikeni çekip çıkarmayın: bu hastanede yapılır. İğneli vatoz yarasından sonra her zaman doktora başvurun. MSD'ye göre ılık suyun bu yaraların erken tedavisinde etkili olduğu doğrulanmamıştır.",
+          "Trakonya birkaç metre derinlikten başlayarak kumlu, çamurlu ve çakıllı diplerde yaşar; bu yüzden kıyıya yakın yerlerde de karşılaşılabilir.",
         ],
       },
       {
@@ -613,26 +676,6 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
           "[Lüfer](pomatomus-saltatrix) zehirli değildir, ancak belirgin ve keskin dişleri vardır ve elle tutulduğunda ısırdığı bildirilir. Onu başının arkasından balık tutucuyla tutun, parmaklarınızı ağzından uzak tutun.",
         ],
       },
-      {
-        heading: "Plajda batmadan nasıl korunulur?",
-        list: {
-          items: [
-            "Sığ suda ve kayalık yerlerde deniz ayakkabısı veya sandalet giyin.",
-            "Sığ suda ayaklarınızı dipte sürüyün veya yere vurun; dipteki balık sizi fark edip uzaklaşsın.",
-            "Dipte gördüğünüz balıklara dokunmayın, elinize almayın.",
-          ],
-        },
-        paragraphs: [
-          "Trakonya birkaç metre derinlikten başlayarak kumlu, çamurlu ve çakıllı diplerde yaşar; bu yüzden kıyıya yakın yerlerde de karşılaşılabilir.",
-        ],
-      },
-      {
-        heading: "Daha sonra ne zaman doktora gidilmeli?",
-        paragraphs: [
-          "Şiddetli ağrı sıcak sudan sonra da sürüyorsa, şişlik büyükse, genel olarak kendinizi kötü hissediyorsanız, belirtiler geri geliyorsa, yarada enfeksiyon belirtileri varsa veya içinde diken parçası kaldıysa doktora başvurun.",
-          "Denizde açılan yaralar deniz bakterileriyle enfekte olabilir. Diken batmasından sonra tetanoz aşısı düşünülmelidir.",
-        ],
-      },
     ],
     summary:
       "Bir balık dikeni battıysa sudan çıkın, bölgeyi deniz suyuyla durulayın ve görünen dikenleri cımbızla çıkarın. Bölgeyi en az 30 dakika boyunca yanmadan dayanabileceğiniz kadar sıcak suda tutun; buz koymayın. İğneli vatoz yarasında kanamayı basınçla durdurun ve doktora gidin. Gürcistan'da nefes darlığı, göğüs ağrısı, bayılma veya şiddetli şişlikte 112'yi arayın.",
@@ -646,7 +689,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "NHS — Jellyfish and other sea creature stings",
     supports: {
       en: "Sea creature sting first aid (seawater rinse, removing spines, very warm water for at least 30 minutes, no ice), 999/emergency signs, not driving yourself, and prevention (water shoes, shuffling feet, not touching sea creatures).",
-      ka: "ზღვის ცხოველის ჩხვლეტის პირველადი დახმარება (ზღვის წყლით ჩამობანა, ეკლების ამოღება, ცხელი წყალი მინიმუმ 30 წუთით, ყინულის გარეშე), გადაუდებელი შემთხვევის ნიშნები, მანქანის თავად არტარება და პრევენცია (წყლის ფეხსაცმელი, ფეხის სრიალი, ზღვის ცხოველებთან შეხების არიდება).",
+      ka: "ზღვის ცხოველის ჩხვლეტისას პირველადი დახმარება, ზღვის წყლით ჩამობანა, ეკლების ამოღება, ცხელი წყლის გამოყენება მინიმუმ 30 წუთით და ყინულის აკრძალვა. გადაუდებელი დახმარების გამოძახების პირობები, მანქანის თავად მართვისგან თავის შეკავება და ჩხვლეტის თავიდან აცილების გზები.",
       ru: "Первая помощь при уколах морских животных (промывание морской водой, удаление шипов, горячая вода не менее 30 минут, без льда), признаки неотложного состояния, запрет садиться за руль и профилактика (аквашузы, шарканье ногами, не трогать морских животных).",
       tr: "Deniz canlısı batmalarında ilk yardım (deniz suyuyla durulama, dikenleri çıkarma, en az 30 dakika sıcak su, buz yok), acil durum belirtileri, kendiniz araç kullanmama ve korunma (deniz ayakkabısı, ayakları sürüme, deniz canlılarına dokunmama).",
     },
@@ -656,7 +699,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "Helsenorge (Norwegian Poisons Information Centre) — Weever fish and other fish with venomous spines",
     supports: {
       en: "Hot water at about 40–45 °C tested with an unaffected hand, 30–45 minutes up to 90 minutes, best within 4 hours; toxin active after the fish dies; spiny dogfish venomous spines; when to see a doctor; tetanus.",
-      ka: "დაახლოებით 40–45 °C ცხელი წყალი, უვნებელი ხელით შემოწმება, 30–45 წუთი 90 წუთამდე, საუკეთესოდ 4 საათში; შხამის მოქმედება თევზის სიკვდილის შემდეგ; კატრანის შხამიანი ეკლები; როდის მივმართოთ ექიმს; ტეტანუსი.",
+      ka: "წყლის ტემპერატურა (დაახლოებით 40–45 °C), დაუზიანებელი ხელით შემოწმება და ცხელი წყლის გამოყენების ხანგრძლივობა (ხშირად 30–45 წუთი, მაქსიმუმ 90 წუთი). პირველი 4 საათის მნიშვნელობა, შხამის მოქმედება თევზის სიკვდილის შემდეგ, კატრანის შხამიანი ეკლები, ექიმთან მიმართვის პირობები და ტეტანუსის საწინააღმდეგო აცრა.",
       ru: "Горячая вода около 40–45 °C с проверкой здоровой рукой, 30–45 минут и до 90 минут, лучше в первые 4 часа; яд действует после гибели рыбы; ядовитые шипы катрана; когда к врачу; столбняк.",
       tr: "Yaralanmamış elle denenen yaklaşık 40–45 °C sıcak su, 30–45 dakikadan 90 dakikaya kadar, en iyisi ilk 4 saatte; balık öldükten sonra da etkili zehir; mahmuzlu camgözün zehirli dikenleri; ne zaman doktora gidilmeli; tetanoz.",
     },
@@ -666,7 +709,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "MedlinePlus (U.S. National Library of Medicine) — Scorpion fish sting",
     supports: {
       en: "Scorpionfish stings cause intense pain and swelling that can spread to a whole limb within minutes; serious symptoms; seawater rinse and hot-water soak for 30–90 minutes; seek medical help.",
-      ka: "ზღვის ჩიქვის ოჯახის თევზების ჩხვლეტა ძლიერ ტკივილსა და შეშუპებას იწვევს, რომელიც წუთებში მთელ კიდურზე ვრცელდება; მძიმე სიმპტომები; ზღვის წყლით ჩამობანა და ცხელი წყალი 30–90 წუთით; სამედიცინო დახმარება.",
+      ka: "ზღვის ჩიქვის ოჯახის თევზების ჩხვლეტით გამოწვეული ძლიერი ტკივილი და შეშუპება, რომელიც შეიძლება წუთებში მთელ კიდურზე გავრცელდეს. მძიმე მდგომარეობის ნიშნები, ზღვის წყლით ჩამობანა, ცხელი წყლის გამოყენება 30–90 წუთით და სამედიცინო დახმარება.",
       ru: "Уколы скорпеновых вызывают сильную боль и отёк, который за минуты распространяется на всю конечность; тяжёлые симптомы; промывание морской водой и горячая вода 30–90 минут; медицинская помощь.",
       tr: "İskorpitgillerin batması şiddetli ağrı ve dakikalar içinde tüm uzva yayılabilen şişlik yapar; ağır belirtiler; deniz suyuyla durulama ve 30–90 dakika sıcak su; tıbbi yardım.",
     },
@@ -676,7 +719,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "MSD Manual Professional — Stingray Stings",
     supports: {
       en: "Venom in the tail spine, jagged bleeding wounds with spine fragments, pressure for bleeding, seawater irrigation, removing only superficial spines in the field, and that warm water is not verified as early treatment for stingray injuries.",
-      ka: "შხამი კუდის ეკალში, დაკბილული, სისხლმდენი ჭრილობა ეკლის ნატეხებით, სისხლდენის ზეწოლით შეჩერება, ზღვის წყლით ჩამობანა, მხოლოდ ზედაპირული ეკლის ადგილზე ამოღება და ის, რომ თბილი წყლის ეფექტი ზღვის კატის ჭრილობაზე დადასტურებული არ არის.",
+      ka: "ზღვის კატის კუდის შხამიანი ეკალი, ჭრილობის დაკბილული კიდეები, სისხლდენა და ჭრილობაში დარჩენილი ეკლის ნატეხები. სისხლდენის ზეწოლით შეჩერება, ზღვის წყლით ჩამობანა და ადგილზე მხოლოდ ზედაპირულად შესული ეკლის ამოღება. თბილი წყლის ეფექტიანობა პირველადი დახმარებისას დადასტურებული არ არის.",
       ru: "Яд в шипе хвоста, рваные кровоточащие раны с обломками шипа, давление при кровотечении, промывание морской водой, удаление на месте только поверхностных шипов и то, что тёплая вода не подтверждена как раннее лечение.",
       tr: "Zehrin kuyruk dikeninde olması, diken parçalı düzensiz ve kanayan yaralar, kanamaya basınç, deniz suyuyla yıkama, yalnızca yüzeysel dikenlerin yerinde çıkarılması ve ılık suyun erken tedavide doğrulanmamış olması.",
     },
@@ -686,7 +729,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "MSD Manual Professional — Overview of Marine Bites and Stings",
     supports: {
       en: "Marine wounds are at risk of infection with marine bacteria.",
-      ka: "ზღვაში მიღებული ჭრილობები ზღვის ბაქტერიებით დაინფიცირების რისკს შეიცავს.",
+      ka: "ზღვაში მიღებული ჭრილობის ზღვის ბაქტერიებით დაინფიცირების საფრთხე.",
       ru: "Раны, полученные в море, могут инфицироваться морскими бактериями.",
       tr: "Denizde açılan yaralarda deniz bakterileriyle enfeksiyon riski vardır.",
     },
@@ -696,7 +739,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "Gorman et al. 2020, Toxicon: X — The venoms of the lesser and greater weever fish: a review",
     supports: {
       en: "Weevers partially bury themselves in the substrate; most fish venoms are heat-labile, which is why hot-water immersion is used.",
-      ka: "ზღვის დრაკონი ნაწილობრივ ფსკერში იფლობა; თევზების შხამის უმეტესობა სიცხისგან იშლება, ამიტომ იყენებენ ცხელ წყალს.",
+      ka: "ზღვის დრაკონი ნაწილობრივ ფსკერში იფლობა. თევზების შხამის უმეტესობა სიცხისგან იშლება, ამიტომ იყენებენ ცხელ წყალს.",
       ru: "Морские драконы частично зарываются в грунт; большинство рыбьих ядов разрушается от тепла, поэтому применяют горячую воду.",
       tr: "Trakonyalar kısmen dibe gömülür; balık zehirlerinin çoğu ısıyla bozulur, bu yüzden sıcak su kullanılır.",
     },
@@ -706,7 +749,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "FishBase — Trachinus draco (greater weever)",
     supports: {
       en: "Black Sea range, sandy and muddy bottoms, burying with eyes and dorsal fin tip exposed, the black venomous first dorsal fin.",
-      ka: "შავ ზღვაში გავრცელება, ქვიშიანი და ლამიანი ფსკერი, ჩაფლვა თვალებისა და ზურგის ფარფლის წვერის გამოჩენით, ზურგის შავი შხამიანი ფარფლი.",
+      ka: "ზღვის დრაკონის გავრცელება შავ ზღვაში, ქვიშიანი და ლამიანი ფსკერი, ჩაფლული თევზის თვალებისა და ზურგის ფარფლის წვერის გამოჩენა, ზურგის შავი ფარფლის შხამიანი ეკლები.",
       ru: "Ареал в Чёрном море, песчаное и илистое дно, зарывание с видимыми глазами и кончиком плавника, чёрный ядовитый первый спинной плавник.",
       tr: "Karadeniz'deki yayılış, kumlu ve çamurlu dip, gözleri ve yüzgeç ucu görünecek şekilde gömülme, siyah zehirli birinci sırt yüzgeci.",
     },
@@ -716,7 +759,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "FishBase — Uranoscopus scaber (Atlantic stargazer)",
     supports: {
       en: "Listed as venomous; shoulder spines can inflict painful stings; usually buried in sand or mud.",
-      ka: "შხამიან თევზად არის მითითებული; მხრის ეკლებით მტკივნეულად ჩხვლეტს; ჩვეულებრივ, ქვიშაში ან ლამში ჩაფლული წევს.",
+      ka: "ზღვის ძროხა შხამიან თევზადაა მითითებული. მხრის ეკლებით მტკივნეულად ჩხვლეტს და ჩვეულებრივ ქვიშაში ან ლამში ჩაფლული წევს.",
       ru: "Указан как ядовитый; плечевые шипы наносят болезненные уколы; обычно зарыт в песок или ил.",
       tr: "Zehirli olarak listelenir; omuz dikenleri acı veren batmalara yol açar; genellikle kuma veya çamura gömülüdür.",
     },
@@ -726,7 +769,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "FishBase — Dasyatis pastinaca (common stingray)",
     supports: {
       en: "Present in the Black Sea; dangerous to bathers and fishers because of its venomous barbed tail spine.",
-      ka: "შავ ზღვაში გვხვდება; საშიშია მოცურავეებისა და მეთევზეებისთვის კუდის შხამიანი, ხერხიანი ეკლის გამო.",
+      ka: "ზღვის კატის გავრცელება შავ ზღვაში და საფრთხე, რომელსაც კუდის შხამიანი, ხერხივით დაკბილული ეკალი უქმნის მოცურავეებსა და მეთევზეებს.",
       ru: "Встречается в Чёрном море; опасен для купальщиков и рыбаков из-за ядовитого зазубренного шипа на хвосте.",
       tr: "Karadeniz'de bulunur; kuyruğundaki zehirli tırtıklı diken nedeniyle yüzücüler ve balıkçılar için tehlikelidir.",
     },
@@ -736,7 +779,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "FishBase — Squalus acanthias (spiny dogfish)",
     supports: {
       en: "Two dorsal fin spines; listed as venomous.",
-      ka: "ზურგის ფარფლების ორი ეკალი; შხამიან თევზად არის მითითებული.",
+      ka: "კატრანი შხამიან თევზადაა მითითებული. ზურგის ფარფლებზე ორი ეკალი აქვს.",
       ru: "Два шипа спинных плавников; указан как ядовитый.",
       tr: "İki sırt yüzgeci dikeni; zehirli olarak listelenir.",
     },
@@ -746,7 +789,7 @@ const SOURCES: readonly GuideArticleSource[] = [
     name: "FishBase — Pomatomus saltatrix (bluefish)",
     supports: {
       en: "Not venomous; prominent sharp teeth; reported to bite when handled.",
-      ka: "შხამიანი არ არის; დიდი, ბასრი კბილები; ხელში აყვანისას იკბინება.",
+      ka: "ლუფარი შხამიანი არ არის. დიდი, ბასრი კბილები აქვს და ხელში აყვანისას იკბინება.",
       ru: "Не ядовит; крупные острые зубы; кусается, когда его берут в руки.",
       tr: "Zehirli değildir; belirgin keskin dişler; elle tutulduğunda ısırdığı bildirilir.",
     },
@@ -769,7 +812,7 @@ export const VENOMOUS_FISH = defineGuideArticle({
   hero: {
     alt: {
       en: "A fish buried in sand in shallow sea water with only its eyes and a dark dorsal fin showing, a foot in a water shoe nearby — illustrative image",
-      ka: "არაღრმა ზღვის წყალში ქვიშაში ჩაფლული თევზი, რომელსაც მხოლოდ თვალები და მუქი ზურგის ფარფლი უჩანს, ახლოს წყლის ფეხსაცმლიანი ფეხი — ილუსტრაციული გამოსახულება",
+      ka: "არაღრმა ზღვის წყალში ქვიშაში ჩაფლული თევზი, რომელსაც მხოლოდ თვალები და მუქი ზურგის ფარფლი უჩანს, ახლოს წყლის ფეხსაცმლიანი ფეხი. ილუსტრაცია",
       ru: "Рыба, зарывшаяся в песок на мелководье, видны только глаза и тёмный спинной плавник, рядом нога в аквашузе — иллюстративное изображение",
       tr: "Sığ deniz suyunda kuma gömülü, yalnızca gözleri ve koyu sırt yüzgeci görünen bir balık, yakınında deniz ayakkabılı bir ayak — temsili görsel",
     },
@@ -782,7 +825,7 @@ export const VENOMOUS_FISH = defineGuideArticle({
     handling: {
       alt: {
         en: "Gloved hands holding a spiny fish with a fish gripper and removing a hook with long-nose pliers on a boat — illustrative image",
-        ka: "ნავზე ხელთათმანიანი ხელები ეკლიან თევზს მაშით იჭერს და ანკესს გრძელცხვირა ბრტყელტუჩათი იღებს — ილუსტრაციული გამოსახულება",
+        ka: "ნავზე მეთევზეს ხელთათმანები აცვია, ეკლიანი თევზი მაშით უჭირავს და ნემსკავს გრძელცხვირა ბრტყელტუჩათი იღებს. ილუსტრაცია",
         ru: "Руки в перчатках держат колючую рыбу липгрипом и вынимают крючок длинногубцами на лодке — иллюстративное изображение",
         tr: "Teknede eldivenli eller dikenli bir balığı balık tutucuyla tutuyor ve iğneyi uzun burunlu penseyle çıkarıyor — temsili görsel",
       },
@@ -793,7 +836,7 @@ export const VENOMOUS_FISH = defineGuideArticle({
     "hot-water": {
       alt: {
         en: "A person soaking one foot in a basin of hot water on a seaside terrace, a towel beside it — illustrative image",
-        ka: "ადამიანი ზღვისპირა ტერასაზე ფეხს ცხელი წყლით სავსე ტაშტში ალბობს, გვერდით პირსახოცია — ილუსტრაციული გამოსახულება",
+        ka: "ადამიანი ზღვისპირა ტერასაზე ფეხს ცხელი წყლით სავსე ტაშტში ალბობს, გვერდით პირსახოცია. ილუსტრაცია",
         ru: "Человек на террасе у моря держит ногу в тазу с горячей водой, рядом полотенце — иллюстративное изображение",
         tr: "Deniz kenarındaki bir terasta ayağını sıcak su dolu bir leğende tutan kişi, yanında havlu — temsili görsel",
       },
