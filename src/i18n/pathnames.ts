@@ -38,6 +38,10 @@ export const pathnames = {
     "/tevzebi/shxamiani-tevzebi",
     "/fish/venomous-fish",
   ),
+  "/fish/tevzaobis-tsesebi": kaLatin(
+    "/tevzebi/tevzaobis-tsesebi",
+    "/fish/fishing-rules",
+  ),
   "/insects": kaLatin("/mtserebi", "/insects"),
   "/insects/[slug]": kaLatin("/mtserebi/[slug]", "/insects/[slug]"),
   "/insects/baghlinjo-sakhlshi": kaLatin(

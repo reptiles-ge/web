@@ -320,7 +320,8 @@
         "mouseInHouse": "Evde fare",
         "hedgehogInWinter": "Kışın bulunan kirpi",
         "spiderInHouse": "Evde örümcek",
-        "venomousFish": "Karadeniz'in zehirli balıkları: batarsa ne yapmalı?"
+        "venomousFish": "Karadeniz'in zehirli balıkları: batarsa ne yapmalı?",
+        "fishingRules": "Gürcistan'da balıkçılık kuralları: lisans, boylar, cezalar"
       }
     }
   },
@@ -415,7 +416,8 @@
     "developers": "Geliştiriciler için",
     "status": "Hizmet durumu",
     "spiderInHouse": "Evde örümcek",
-    "venomousFish": "Karadeniz'in zehirli balıkları"
+    "venomousFish": "Karadeniz'in zehirli balıkları",
+    "fishingRules": "Gürcistan'da balıkçılık kuralları"
   },
   "legal": {
     "privacy": {
@@ -2005,6 +2007,12 @@
         "eyebrow": "Pratik rehber",
         "title": "Karadeniz'in zehirli balıkları",
         "body": "Trakonya, iskorpit ve diğerleri: batmayı nasıl önlersiniz, batarsa ne yaparsınız.",
+        "cta": "Rehberi oku"
+      },
+      "fishingRules": {
+        "eyebrow": "Pratik rehber",
+        "title": "Gürcistan'da balıkçılık kuralları",
+        "body": "Amatör balıkçılığa lisans gerekmez. İzin verilen takımlar, asgari boylar, korunan türler ve cezalar.",
         "cta": "Rehberi oku"
       }
     },
