@@ -12,6 +12,7 @@ import { needsApiKey } from "./lib/apiKeys";
 import { ApiError, errorResponse, handleError } from "./lib/errors";
 import { allowedOrigins } from "./lib/origins";
 import { noindex } from "./middleware/noindex";
+import { requestLog } from "./middleware/requestLog";
 import { requireApiKey } from "./middleware/requireApiKey";
 import { accessRequests } from "./routes/accessRequests";
 import { adminApiKeys } from "./routes/adminApiKeys";
@@ -58,6 +59,7 @@ const uploadBodyLimit = limitBody(MAX_UPLOAD_BODY_BYTES);
 const CORS_MAX_AGE = 86_400;
 
 export const app = new Hono<ApiEnv>()
+  .use(requestLog)
   .use(
     secureHeaders({ strictTransportSecurity: STRICT_TRANSPORT_SECURITY.value }),
   )

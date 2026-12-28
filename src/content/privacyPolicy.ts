@@ -6,7 +6,7 @@ const EMAIL = `\`${CONTACT_EMAIL}\``;
 
 const ka = `# კონფიდენციალურობის პოლიტიკა
 
-ბოლო განახლება: 2026-11-23
+ბოლო განახლება: 2026-12-28
 
 ეს კონფიდენციალურობის პოლიტიკა განმარტავს, როგორ მუშავდება პერსონალური მონაცემები ვებსაიტზე reptiles.ge („საიტი“). საიტი არის საქართველოს ცხოველთა ატლასი და საგანმანათლებლო რესურსი. მას არ აქვს მომხმარებლის ანგარიში, რეგისტრაცია, ფასიანი სერვისი, კალათა, newsletter ან საიტშივე ჩაშენებული საკონტაქტო ფორმა.
 
@@ -37,6 +37,8 @@ const ka = `# კონფიდენციალურობის პოლ�
 ზოგ შემთხვევაში analytics event შეიძლება შეიცავდეს ძებნის ტექსტს. გთხოვთ, საიტის ძებნაში არ ჩაწეროთ თქვენი ან სხვა პირის პერსონალური მონაცემები.
 
 Google Tag Manager-ის მეშვეობით იტვირთება Google Analytics 4. ის reptiles.ge-ზე ინახავს ქვემოთ ცხრილში აღწერილ cookie-ებს.
+
+საიტზე ასევე მუშაობს top.ge-ის ვიზიტების მრიცხველი. ის აღრიცხავს გვერდის ნახვას და მას გადაეცემა გვერდის მისამართი, referrer და ბრაუზერის ტექნიკური მონაცემები. top.ge საკუთარ დომენზე (.top.ge) ინახავს ქვემოთ ცხრილში აღწერილ cookie-ებს.
 
 ### ელფოსტით კონტაქტი
 
@@ -80,8 +82,9 @@ Google Tag Manager-ის მეშვეობით იტვირთებ�
 | \`reptiles.quiz.draft.{quizId}\` | sessionStorage | quiz progress | browser tab/session-ის დასრულებამდე ან quiz დასრულებამდე | ფუნქციური |
 | \`_ga\` | cookie (reptiles.ge) | Google Analytics 4: შემთხვევითი იდენტიფიკატორი, რომლითაც ვიზიტორები ერთმანეთისგან განირჩევა | 2 წლამდე (Chrome-ში 400 დღე) | ანალიტიკური |
 | \`_ga_7TTKJPY059\` | cookie (reptiles.ge) | Google Analytics 4: სესიის მდგომარეობა | 2 წლამდე (Chrome-ში 400 დღე) | ანალიტიკური |
+| \`datetime\`, \`id\`, \`cust\`, \`url\`, \`__tgb\` | cookie (.top.ge) | top.ge-ის ვიზიტების მრიცხველი: ვიზიტის დრო, ვიზიტორის იდენტიფიკატორი და ნანახი გვერდი | top.ge-ის კონფიგურაციაზე დამოკიდებული | ანალიტიკური |
 
-საიტი cookie-ების თანხმობის ფანჯარას არ აჩვენებს. Google Analytics 4 ყველა გვერდზე იტვირთება და ეფუძნება საიტის გამოყენების გაზომვისა და შინაარსის გაუმჯობესების ლეგიტიმურ ინტერესს. ანალიტიკის შესაჩერებლად ბრაუზერში წაშალეთ ან დაბლოკეთ ამ საიტის cookie-ები, ან დააყენეთ Google Analytics-ის opt-out დანამატი (tools.google.com/dlpage/gaoptout). საიტი ამის შემდეგაც სრულად იმუშავებს. დამუშავების გასაპროტესტებლად მოგვწერეთ ${EMAIL}-ზე.
+საიტი cookie-ების თანხმობის ფანჯარას არ აჩვენებს. Google Analytics 4 და top.ge-ის მრიცხველი ყველა გვერდზე იტვირთება და ეფუძნება საიტის გამოყენების გაზომვისა და შინაარსის გაუმჯობესების ლეგიტიმურ ინტერესს. ანალიტიკის შესაჩერებლად ბრაუზერში წაშალეთ ან დაბლოკეთ ამ საიტისა და top.ge-ის cookie-ები, ან დააყენეთ Google Analytics-ის opt-out დანამატი (tools.google.com/dlpage/gaoptout). საიტი ამის შემდეგაც სრულად იმუშავებს. დამუშავების გასაპროტესტებლად მოგვწერეთ ${EMAIL}-ზე.
 
 ## ვის გადაეცემა მონაცემები {#recipients}
 
@@ -89,6 +92,7 @@ Google Tag Manager-ის მეშვეობით იტვირთებ�
 
 - Cloudflare — hosting, CDN, უსაფრთხოება, ტექნიკური მიწოდება და ფოტო/აუდიო ფაილების შენახვა (R2, admin-იდან ატვირთვის ჩათვლით);
 - Google Tag Manager, Google Analytics 4 და შესაძლო Google Ads tags — analytics/conversion, GTM container-ის კონფიგურაციის მიხედვით;
+- top.ge — ვიზიტების მრიცხველი;
 - Sentry — შეცდომებისა და საიტის სისწრაფის მონიტორინგი;
 - Telegram — საიტის შეფასებების მიწოდება საიტის ადმინისტრატორისთვის;
 - Google Maps და სხვა გარე წყაროები — მხოლოდ მაშინ, როცა მომხმარებელი თავად გადადის გარე ბმულზე.
@@ -144,7 +148,7 @@ Google Tag Manager-ის მეშვეობით იტვირთებ�
 
 const en = `# Privacy Policy
 
-Last updated: 2026-11-23
+Last updated: 2026-12-28
 
 This privacy policy explains how personal data is processed on the reptiles.ge website (the "Site"). The Site is an atlas of the animals of Georgia and an educational resource. It has no user accounts, registration, paid services, shopping cart, newsletter or built-in contact form.
 
@@ -175,6 +179,8 @@ The Site uses Google Tag Manager. Through Google Tag Manager, page views, langua
 In some cases an analytics event may contain the search text. Please do not type your own or anyone else's personal data into the site search.
 
 Google Tag Manager loads Google Analytics 4. It stores the cookies described in the table below on reptiles.ge.
+
+The Site also runs the top.ge visit counter. It records page views and receives the page address, the referrer and technical data about your browser. top.ge stores the cookies described in the table below on its own domain (.top.ge).
 
 ### Contact by email
 
@@ -218,8 +224,9 @@ The legal basis may be fulfilling your request, the legitimate interest in the s
 | \`reptiles.quiz.draft.{quizId}\` | sessionStorage | quiz progress | until the browser tab/session ends or the quiz is finished | functional |
 | \`_ga\` | cookie (reptiles.ge) | Google Analytics 4: a random identifier that tells visitors apart | up to 2 years (400 days in Chrome) | analytics |
 | \`_ga_7TTKJPY059\` | cookie (reptiles.ge) | Google Analytics 4: session state | up to 2 years (400 days in Chrome) | analytics |
+| \`datetime\`, \`id\`, \`cust\`, \`url\`, \`__tgb\` | cookie (.top.ge) | top.ge visit counter: visit time, a visitor identifier and the page viewed | depends on the top.ge configuration | analytics |
 
-The Site does not show a cookie consent banner. Google Analytics 4 loads on every page and relies on the legitimate interest in measuring how the Site is used and improving its content. To stop analytics, delete or block this Site's cookies in your browser, or install the Google Analytics opt-out add-on (tools.google.com/dlpage/gaoptout). The Site keeps working fully. To object to the processing, write to ${EMAIL}.
+The Site does not show a cookie consent banner. Google Analytics 4 and the top.ge counter load on every page and rely on the legitimate interest in measuring how the Site is used and improving its content. To stop analytics, delete or block this Site's and top.ge's cookies in your browser, or install the Google Analytics opt-out add-on (tools.google.com/dlpage/gaoptout). The Site keeps working fully. To object to the processing, write to ${EMAIL}.
 
 ## Who receives data {#recipients}
 
@@ -227,6 +234,7 @@ The following third parties are used to run the Site:
 
 - Cloudflare: hosting, CDN, security, technical delivery and storage of photo and audio files (R2, including uploads from the admin);
 - Google Tag Manager, Google Analytics 4 and possible Google Ads tags: analytics/conversion, depending on the GTM container configuration;
+- top.ge: visit counter;
 - Sentry: monitoring of errors and Site speed;
 - Telegram: delivering Site ratings to the Site administrator;
 - Google Maps and other external sources: only when you follow an external link yourself.
@@ -282,7 +290,7 @@ This policy may be updated from time to time. When it is updated, the "last upda
 
 const ru = `# Политика конфиденциальности
 
-Последнее обновление: 2026-11-23
+Последнее обновление: 2026-12-28
 
 Настоящая политика конфиденциальности объясняет, как обрабатываются персональные данные на сайте reptiles.ge («Сайт»). Сайт — атлас животных Грузии и образовательный ресурс. На нём нет учётных записей, регистрации, платных услуг, корзины, рассылки и встроенной контактной формы.
 
@@ -313,6 +321,8 @@ const ru = `# Политика конфиденциальности
 В некоторых случаях событие аналитики может содержать текст поискового запроса. Пожалуйста, не вводите в поиск по Сайту свои или чужие персональные данные.
 
 Google Tag Manager загружает Google Analytics 4. Он хранит на reptiles.ge cookies, описанные в таблице ниже.
+
+На Сайте также работает счётчик посещений top.ge. Он учитывает просмотр страницы и получает адрес страницы, referrer и технические данные о браузере. top.ge хранит на своём домене (.top.ge) cookies, описанные в таблице ниже.
 
 ### Связь по электронной почте
 
@@ -356,8 +366,9 @@ Google Tag Manager загружает Google Analytics 4. Он хранит на
 | \`reptiles.quiz.draft.{quizId}\` | sessionStorage | прогресс квиза | до закрытия вкладки/сессии браузера или до завершения квиза | функциональные |
 | \`_ga\` | cookie (reptiles.ge) | Google Analytics 4: случайный идентификатор, по которому различаются посетители | до 2 лет (в Chrome 400 дней) | аналитические |
 | \`_ga_7TTKJPY059\` | cookie (reptiles.ge) | Google Analytics 4: состояние сессии | до 2 лет (в Chrome 400 дней) | аналитические |
+| \`datetime\`, \`id\`, \`cust\`, \`url\`, \`__tgb\` | cookie (.top.ge) | счётчик посещений top.ge: время визита, идентификатор посетителя и просмотренная страница | зависит от настроек top.ge | аналитические |
 
-Сайт не показывает окно согласия на cookies. Google Analytics 4 загружается на каждой странице и основан на законном интересе в измерении использования Сайта и улучшении его материалов. Чтобы остановить аналитику, удалите или заблокируйте cookies этого Сайта в браузере или установите дополнение для отказа от Google Analytics (tools.google.com/dlpage/gaoptout). Сайт продолжит полностью работать. Чтобы возразить против обработки, напишите на ${EMAIL}.
+Сайт не показывает окно согласия на cookies. Google Analytics 4 и счётчик top.ge загружаются на каждой странице и основаны на законном интересе в измерении использования Сайта и улучшении его материалов. Чтобы остановить аналитику, удалите или заблокируйте cookies этого Сайта и top.ge в браузере или установите дополнение для отказа от Google Analytics (tools.google.com/dlpage/gaoptout). Сайт продолжит полностью работать. Чтобы возразить против обработки, напишите на ${EMAIL}.
 
 ## Кому передаются данные {#recipients}
 
@@ -365,6 +376,7 @@ Google Tag Manager загружает Google Analytics 4. Он хранит на
 
 - Cloudflare — хостинг, CDN, безопасность, техническая доставка и хранение фото- и аудиофайлов (R2, включая загрузку через админку);
 - Google Tag Manager, Google Analytics 4 и возможные теги Google Ads — аналитика/конверсии в зависимости от настроек контейнера GTM;
+- top.ge — счётчик посещений;
 - Sentry — мониторинг ошибок и скорости Сайта;
 - Telegram — доставка оценок Сайта администратору Сайта;
 - Google Maps и другие внешние источники — только когда пользователь сам переходит по внешней ссылке.
@@ -420,7 +432,7 @@ Google Tag Manager загружает Google Analytics 4. Он хранит на
 
 const tr = `# Gizlilik Politikası
 
-Son güncelleme: 2026-11-23
+Son güncelleme: 2026-12-28
 
 Bu gizlilik politikası, reptiles.ge web sitesinde ("Site") kişisel verilerin nasıl işlendiğini açıklar. Site, Gürcistan hayvanlarının atlası ve bir eğitim kaynağıdır. Sitede kullanıcı hesabı, kayıt, ücretli hizmet, alışveriş sepeti, bülten veya site içine yerleştirilmiş iletişim formu yoktur.
 
@@ -451,6 +463,8 @@ Sitede Google Tag Manager kullanılır. Google Tag Manager aracılığıyla sayf
 Bazı durumlarda bir analitik olayı arama metnini içerebilir. Lütfen site aramasına kendinize veya başkasına ait kişisel veri yazmayın.
 
 Google Tag Manager, Google Analytics 4'ü yükler. Google Analytics 4, aşağıdaki tabloda açıklanan çerezleri reptiles.ge üzerinde saklar.
+
+Sitede ayrıca top.ge ziyaret sayacı çalışır. Sayaç sayfa görüntülemesini kaydeder ve sayfa adresini, referrer'ı ve tarayıcınıza ilişkin teknik verileri alır. top.ge, aşağıdaki tabloda açıklanan çerezleri kendi alan adında (.top.ge) saklar.
 
 ### E-posta ile iletişim
 
@@ -494,8 +508,9 @@ Hukuki dayanak; talebinizin yerine getirilmesi, Sitenin ve kullanıcıların gü
 | \`reptiles.quiz.draft.{quizId}\` | sessionStorage | quiz ilerlemesi | tarayıcı sekmesi/oturumu kapanana veya quiz bitene kadar | işlevsel |
 | \`_ga\` | çerez (reptiles.ge) | Google Analytics 4: ziyaretçileri birbirinden ayıran rastgele bir tanımlayıcı | 2 yıla kadar (Chrome'da 400 gün) | analitik |
 | \`_ga_7TTKJPY059\` | çerez (reptiles.ge) | Google Analytics 4: oturum durumu | 2 yıla kadar (Chrome'da 400 gün) | analitik |
+| \`datetime\`, \`id\`, \`cust\`, \`url\`, \`__tgb\` | çerez (.top.ge) | top.ge ziyaret sayacı: ziyaret zamanı, ziyaretçi tanımlayıcısı ve görüntülenen sayfa | top.ge yapılandırmasına bağlı | analitik |
 
-Site bir çerez onay penceresi göstermez. Google Analytics 4 her sayfada yüklenir ve Sitenin kullanımını ölçme ve içeriğini iyileştirmeye ilişkin meşru menfaate dayanır. Analitiği durdurmak için tarayıcınızda bu Sitenin çerezlerini silin veya engelleyin ya da Google Analytics devre dışı bırakma eklentisini (tools.google.com/dlpage/gaoptout) kurun. Site bundan sonra da tam olarak çalışır. İşlemeye itiraz etmek için ${EMAIL} adresine yazın.
+Site bir çerez onay penceresi göstermez. Google Analytics 4 ve top.ge sayacı her sayfada yüklenir ve Sitenin kullanımını ölçme ve içeriğini iyileştirmeye ilişkin meşru menfaate dayanır. Analitiği durdurmak için tarayıcınızda bu Sitenin ve top.ge'nin çerezlerini silin veya engelleyin ya da Google Analytics devre dışı bırakma eklentisini (tools.google.com/dlpage/gaoptout) kurun. Site bundan sonra da tam olarak çalışır. İşlemeye itiraz etmek için ${EMAIL} adresine yazın.
 
 ## Veriler kimlere aktarılır {#recipients}
 
@@ -503,6 +518,7 @@ Sitenin çalışması için aşağıdaki üçüncü taraflar kullanılır:
 
 - Cloudflare: barındırma, CDN, güvenlik, teknik sunum ve fotoğraf/ses dosyalarının depolanması (R2, yönetim panelinden yüklemeler dahil);
 - Google Tag Manager, Google Analytics 4 ve olası Google Ads etiketleri: GTM container yapılandırmasına göre analitik/dönüşüm;
+- top.ge: ziyaret sayacı;
 - Sentry: hataların ve Site hızının izlenmesi;
 - Telegram: Site değerlendirmelerinin Site yöneticisine iletilmesi;
 - Google Maps ve diğer dış kaynaklar: yalnızca kullanıcı bir dış bağlantıya kendisi geçtiğinde.
