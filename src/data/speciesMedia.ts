@@ -173,6 +173,12 @@ export const images = {
   tickBiteHero: "https://cdn.reptiles.ge/images/guides/tick-bite-hero.jpg",
   tickBiteRemoval:
     "https://cdn.reptiles.ge/images/guides/tick-bite-removal.jpg",
+  venomousFishHandling:
+    "https://cdn.reptiles.ge/images/guides/venomous-fish-handling.jpg",
+  venomousFishHero:
+    "https://cdn.reptiles.ge/images/guides/venomous-fish-hero.jpg",
+  venomousFishHotWater:
+    "https://cdn.reptiles.ge/images/guides/venomous-fish-hot-water.jpg",
   waspNestComb: "/images/guides/wasp-nest-open-comb.jpg",
   waspNestHero: "/images/guides/wasp-nest-enclosed.jpg",
 };

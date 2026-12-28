@@ -319,7 +319,8 @@
         "mosquitoesAtHome": "Evde ve bahçede sivrisinekler",
         "mouseInHouse": "Evde fare",
         "hedgehogInWinter": "Kışın bulunan kirpi",
-        "spiderInHouse": "Evde örümcek"
+        "spiderInHouse": "Evde örümcek",
+        "venomousFish": "Karadeniz'in zehirli balıkları: batarsa ne yapmalı?"
       }
     }
   },
@@ -413,7 +414,8 @@
     "photoUse": "Fotoğraf kullanımı",
     "developers": "Geliştiriciler için",
     "status": "Hizmet durumu",
-    "spiderInHouse": "Evde örümcek"
+    "spiderInHouse": "Evde örümcek",
+    "venomousFish": "Karadeniz'in zehirli balıkları"
   },
   "legal": {
     "privacy": {
@@ -1997,6 +1999,12 @@
         "eyebrow": "Pratik rehber",
         "title": "Evde örümcek",
         "body": "Evde hangi örümcekler yaşar, karakurttan ne zaman uzak durulmalı ve örümcek ona dokunmadan nasıl çıkarılır.",
+        "cta": "Rehberi oku"
+      },
+      "venomousFish": {
+        "eyebrow": "Pratik rehber",
+        "title": "Karadeniz'in zehirli balıkları",
+        "body": "Trakonya, iskorpit ve diğerleri: batmayı nasıl önlersiniz, batarsa ne yaparsınız.",
         "cta": "Rehberi oku"
       }
     },
