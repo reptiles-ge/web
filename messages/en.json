@@ -320,7 +320,8 @@
         "mouseInHouse": "Mouse in the house",
         "hedgehogInWinter": "Hedgehog found in winter",
         "spiderInHouse": "Spider in the house",
-        "venomousFish": "Venomous Black Sea fish: what to do if stung"
+        "venomousFish": "Venomous Black Sea fish: what to do if stung",
+        "fishingRules": "Fishing rules in Georgia: licence, sizes, fines"
       }
     }
   },
@@ -415,7 +416,8 @@
     "developers": "For developers",
     "status": "Service status",
     "spiderInHouse": "Spider in the house",
-    "venomousFish": "Venomous fish in the Black Sea"
+    "venomousFish": "Venomous fish in the Black Sea",
+    "fishingRules": "Fishing rules in Georgia"
   },
   "legal": {
     "privacy": {
@@ -2005,6 +2007,12 @@
         "eyebrow": "Practical guide",
         "title": "Venomous fish in the Black Sea",
         "body": "Weever, scorpionfish and others: how to avoid a sting and what to do if one happens.",
+        "cta": "Read the guide"
+      },
+      "fishingRules": {
+        "eyebrow": "Practical guide",
+        "title": "Fishing rules in Georgia",
+        "body": "No licence for amateur angling. Allowed gear, minimum sizes, protected species and fines.",
         "cta": "Read the guide"
       }
     },

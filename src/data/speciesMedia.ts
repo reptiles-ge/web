@@ -88,6 +88,12 @@ export const images = {
   cockroachesInHouseTrap: "/images/guides/cockroaches-at-home-trap.jpg",
   cta: "https://cdn.reptiles.ge/landing-cta-cover.jpeg",
   detail: "https://cdn.reptiles.ge/vipera-dinnik-3.webp",
+  fishingRulesHero:
+    "https://cdn.reptiles.ge/images/guides/fishing-rules-hero.jpg",
+  fishingRulesMeasure:
+    "https://cdn.reptiles.ge/images/guides/fishing-rules-measure.jpg",
+  fishingRulesRelease:
+    "https://cdn.reptiles.ge/images/guides/fishing-rules-release.jpg",
   fleaAdultMacro: "/images/guides/flea-adult-macro-fedaro.jpg",
   fleasInHouseHero: "/images/guides/fleas-home-pet-care-hero.jpg",
   gyurzaBiteClinicalAssessment:

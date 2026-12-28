@@ -8,6 +8,7 @@ import { BAT_IN_HOUSE } from "@/content/guides/batInHouse";
 import { BED_BUGS_AT_HOME } from "@/content/guides/bedBugsAtHome";
 import { CLOTHES_MOTH } from "@/content/guides/clothesMoth";
 import { COCKROACHES_IN_HOUSE } from "@/content/guides/cockroachesInHouse";
+import { FISHING_RULES } from "@/content/guides/fishingRules";
 import { FLEAS_IN_HOUSE } from "@/content/guides/fleasInHouse";
 import { GYURZA_BITE } from "@/content/guides/gyurzaBite";
 import { HEDGEHOG_IN_WINTER } from "@/content/guides/hedgehogInWinter";
@@ -53,6 +54,7 @@ const GUIDE_ARTICLES: readonly GuideArticle[] = [
   GYURZA_BITE,
   TICK_BITE,
   VENOMOUS_FISH,
+  FISHING_RULES,
 ];
 
 const byPath = new Map<GuideArticlePath, GuideArticle>();

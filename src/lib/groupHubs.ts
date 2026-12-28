@@ -130,7 +130,14 @@ export const RESERVED_HUB_SLUGS: Record<GroupHubId, readonly string[]> = {
     "newts",
   ],
   birds: ["saxeoebebi", "species"],
-  fish: ["saxeoebebi", "species", "shxamiani-tevzebi", "venomous-fish"],
+  fish: [
+    "saxeoebebi",
+    "species",
+    "shxamiani-tevzebi",
+    "venomous-fish",
+    "tevzaobis-tsesebi",
+    "fishing-rules",
+  ],
   insects: [
     "saxeoebebi",
     "species",

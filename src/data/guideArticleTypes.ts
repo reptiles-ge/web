@@ -55,6 +55,7 @@ export type GuideArticleMessageKey =
   | "bite"
   | "clothesMoth"
   | "cockroachesInHouse"
+  | "fishingRules"
   | "fleasInHouse"
   | "gyurzaBite"
   | "hedgehogInWinter"
