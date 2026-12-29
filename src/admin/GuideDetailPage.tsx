@@ -12,7 +12,7 @@ import {
   Tabs,
   Typography,
 } from "antd";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { locales } from "@/i18n/locales";
 import { GROUP_HUBS } from "@/lib/groupHubs";
@@ -102,6 +102,24 @@ function GuideCopyFields({
   onSearch: (field: "subtitle" | "title", value: string) => void;
   search: { subtitle: string; title: string };
 }) {
+  const [sectionKeys, setSectionKeys] = useState(() =>
+    copy.sections.map(() => crypto.randomUUID()),
+  );
+
+  function removeSection(index: number) {
+    setSectionKeys((keys) => keys.filter((_, i) => i !== index));
+    onCopy({ ...copy, sections: copy.sections.filter((_, i) => i !== index) });
+  }
+
+  function addSection() {
+    const key = crypto.randomUUID();
+    setSectionKeys((keys) => [...keys, key]);
+    onCopy({
+      ...copy,
+      sections: [...copy.sections, { heading: "", paragraphs: [""] }],
+    });
+  }
+
   return (
     <>
       {textFields.map((key) => (
@@ -151,7 +169,7 @@ function GuideCopyFields({
       </Form.Item>
       {copy.sections.map((section, index) => (
         <Card
-          key={index}
+          key={sectionKeys[index]}
           size="small"
           style={{ marginBlockEnd: 12 }}
           title={`Section ${index + 1}`}
@@ -196,27 +214,13 @@ function GuideCopyFields({
           <Button
             danger
             disabled={copy.sections.length === 1}
-            onClick={() =>
-              onCopy({
-                ...copy,
-                sections: copy.sections.filter((_, i) => i !== index),
-              })
-            }
+            onClick={() => removeSection(index)}
           >
             Remove section
           </Button>
         </Card>
       ))}
-      <Button
-        onClick={() =>
-          onCopy({
-            ...copy,
-            sections: [...copy.sections, { heading: "", paragraphs: [""] }],
-          })
-        }
-      >
-        Add section
-      </Button>
+      <Button onClick={addSection}>Add section</Button>
     </>
   );
 }
@@ -236,6 +240,7 @@ function GuideEditor({
   const [status, setStatus] = useState(initialStatus);
   const [version, setVersion] = useState(initialVersion);
   const [pending, setPending] = useState(false);
+  const saveRequest = useRef<null | symbol>(null);
   const [notice, setNotice] = useState<null | {
     text: string;
     type: "error" | "success" | "warning";
@@ -247,6 +252,9 @@ function GuideEditor({
   }
 
   async function submit() {
+    if (saveRequest.current) return;
+    const request = Symbol();
+    saveRequest.current = request;
     setPending(true);
     setNotice(null);
     try {
@@ -282,7 +290,10 @@ function GuideEditor({
         });
       }
     } finally {
-      setPending(false);
+      if (saveRequest.current === request) {
+        saveRequest.current = null;
+        setPending(false);
+      }
     }
   }
 

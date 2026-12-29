@@ -1,8 +1,9 @@
 import { type PageParams, toPage } from "@/lib/pagination";
 
-import type { GuideDocument, GuideMetadata } from "../schemas/guide";
+import type { GuideDocument } from "../schemas/guide";
 import type { ApiDatabase } from "./database";
 
+import { guideMetadataSchema } from "../schemas/guide";
 import { readPage } from "./paging";
 import { containsPattern } from "./search";
 
@@ -86,7 +87,7 @@ export async function readGuide(
 
   return {
     article: {
-      ...(JSON.parse(row.metadata) as GuideMetadata),
+      ...guideMetadataSchema.parse(JSON.parse(row.metadata)),
       copy: {
         en: JSON.parse(row.copy_en) as GuideDocument["copy"]["en"],
         ka: JSON.parse(row.copy_ka) as GuideDocument["copy"]["ka"],
@@ -166,7 +167,7 @@ function summary(row: SummaryRow) {
     images: _images,
     sources: _sources,
     ...metadata
-  } = JSON.parse(row.metadata) as GuideMetadata;
+  } = guideMetadataSchema.parse(JSON.parse(row.metadata));
   return {
     ...metadata,
     copy: {
