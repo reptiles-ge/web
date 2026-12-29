@@ -1,9 +1,10 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 
 import { cn } from "@/lib/cn";
+import { activeSectionId, useScrollFrame } from "@/lib/useScrollFrame";
 
 type NewsArticleTocItem = {
   id: string;
@@ -25,35 +26,15 @@ export function NewsArticleToc({
   const [activeId, setActiveId] = useState<null | string>(null);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    let frame = 0;
-
-    function measure() {
-      frame = 0;
-      const line = window.innerHeight * ACTIVE_LINE_VIEWPORT_RATIO;
-      let current: null | string = null;
-      for (const item of items) {
-        const target = document.getElementById(item.id);
-        if (target && target.getBoundingClientRect().top <= line) {
-          current = item.id;
-        }
-      }
-      setActiveId(current);
-    }
-
-    function schedule() {
-      if (frame === 0) frame = window.requestAnimationFrame(measure);
-    }
-
-    measure();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (frame !== 0) window.cancelAnimationFrame(frame);
-    };
-  }, [items]);
+  useScrollFrame(() =>
+    setActiveId(
+      activeSectionId(
+        items.map((item) => item.id),
+        ACTIVE_LINE_VIEWPORT_RATIO,
+        null,
+      ),
+    ),
+  );
 
   return (
     <nav
