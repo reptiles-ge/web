@@ -9,9 +9,28 @@ import { SPECIES_COLORS } from "@/lib/speciesColors";
 
 import { REGION_IDS } from "../lib/catalogFilter";
 import { AFFILIATIONS, AUTHOR_JOB_TITLES } from "./authors";
+import { guideDetailSchema, guideSummarySchema } from "./guide";
 import { HABITATS, PHOTO_CONFIDENCE } from "./speciesRecord";
 
 export const responseSchemas = z.registry<{ id: string }>();
+
+responseSchemas.add(
+  z.strictObject({
+    data: guideDetailSchema.describe("The published guide."),
+  }),
+  { id: "GuideResponse" },
+);
+responseSchemas.add(
+  z.strictObject({
+    data: z.array(guideSummarySchema).describe("Guides on this page."),
+    limit: z.int().describe("Maximum results per page."),
+    locale: z.enum(locales).describe("Locale requested by the caller."),
+    page: z.int().describe("Current page number."),
+    pageCount: z.int().describe("Number of pages."),
+    total: z.int().describe("Total number of guides."),
+  }),
+  { id: "GuideListResponse" },
+);
 
 const TEXT = "Localized text with inline links (see *Text format*).";
 

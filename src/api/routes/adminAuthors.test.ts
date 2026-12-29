@@ -442,7 +442,7 @@ describe("POST /v1/admin/authors/:id/revalidate and /revalidate", () => {
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(body.data).toEqual({ id: "sandro-khakhva" });
     expect(await sentBody()).toEqual({
-      tags: ["species", "authors", "news"],
+      tags: ["species", "authors", "guides", "news"],
     });
   });
 
@@ -451,7 +451,7 @@ describe("POST /v1/admin/authors/:id/revalidate and /revalidate", () => {
     expect(response.status).toBe(200);
     expect(body.data).toEqual({ tags: ["authors"] });
     expect(await sentBody()).toEqual({
-      tags: ["species", "authors", "news"],
+      tags: ["species", "authors", "guides", "news"],
     });
   });
 

@@ -18,6 +18,7 @@ import { accessRequests } from "./routes/accessRequests";
 import { adminApiKeys } from "./routes/adminApiKeys";
 import { adminAuthors } from "./routes/adminAuthors";
 import { adminDrafts } from "./routes/adminDrafts";
+import { adminGuides } from "./routes/adminGuides";
 import { adminImages } from "./routes/adminImages";
 import { adminNews } from "./routes/adminNews";
 import { adminPageViews } from "./routes/adminPageViews";
@@ -32,6 +33,7 @@ import { authors } from "./routes/authors";
 import { catalog } from "./routes/catalog";
 import { contributors } from "./routes/contributors";
 import { docs } from "./routes/docs";
+import { guides } from "./routes/guides";
 import { health } from "./routes/health";
 import { images } from "./routes/images";
 import { mcp } from "./routes/mcp";
@@ -85,6 +87,7 @@ export const app = new Hono<ApiEnv>()
   .route("/v1/authors", authors)
   .route("/v1/contributors", contributors)
   .route("/v1/news", news)
+  .route("/v1/guides", guides)
   .route("/v1/images", images)
   .route("/v1/mcp", mcp)
   .route("/v1/ratings", ratings)
@@ -94,6 +97,7 @@ export const app = new Hono<ApiEnv>()
   .route("/v1/admin/api-keys", adminApiKeys)
   .route("/v1/admin/authors", adminAuthors)
   .route("/v1/admin/drafts", adminDrafts)
+  .route("/v1/admin/guides", adminGuides)
   .route("/v1/admin/images", adminImages)
   .route("/v1/admin/news", adminNews)
   .route("/v1/admin/page-views", adminPageViews)
