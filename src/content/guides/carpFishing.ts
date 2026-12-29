@@ -25,8 +25,13 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
       {
         answer:
-          "For example, you can use three rods with one baited hook on each.",
+          "In inland waters, one angler may use no more than 3 baited hooks in total. For example, you can use three rods with one baited hook on each.",
         question: "How many rods can I use for carp?",
+      },
+      {
+        answer:
+          "No. Amateur fishing in common-use waters is free and unlicensed. A private pond sets its own permission and fee.",
+        question: "Do I need a licence to fish for carp?",
       },
       {
         answer:
@@ -35,7 +40,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
     ],
     intro:
-      "The common carp is one of the most popular angling fish in Georgia's fresh waters. How well it bites depends on water temperature, season and bait.",
+      "The common carp is one of the most popular angling fish in Georgia's fresh waters. How well it bites depends on water temperature, season and bait. Anglers must observe the hook limit and may keep only carp that meet the minimum length.",
     metaTitle: "Carp fishing in Georgia: season, bait and where to fish",
     sections: [
       {
@@ -122,7 +127,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         paragraphs: [
           "Amateur fishing in common-use waters is free and requires no licence. For a private pond you need the owner's permission. The owner sets the fee.",
           "Fishing within 500 m of a dam is banned for everyone. In a protected area you may fish only where its management plan allows it.",
-          "In inland waters one angler may use no more than 3 baited hooks in total.",
+          "In inland waters (rivers, lakes and reservoirs), one angler may use no more than 3 baited hooks in total.",
           "Do not leave a set rod unattended: Georgian rules forbid it, and a carp can pull a rod into the water.",
           "The Technical Regulation also lists closed periods for carp: wild carp in Paravani from 15 May to 1 August and carp in Paliastomi from 1 April to 1 September. The same paragraph states that these closures do not apply to amateur and sport fishing.",
         ],
@@ -154,7 +159,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
     ],
     summary:
-      "Carp feed best at 20–28 °C, from late spring to early autumn, mostly at dawn and dusk. Good baits are sweetcorn, worms, bread, boilies and soaked and boiled maize. Keep only carp of at least 32 cm. Handle the fish with wet hands over a mat, and never move live fish to another water.",
+      "Carp feed best at 20–28 °C, from late spring to early autumn, mostly at dawn and dusk. Good baits are sweetcorn, worms, bread, boilies and soaked and boiled maize. In inland waters use no more than 3 baited hooks and never leave a rod unattended. Keep only carp of at least 32 cm. Handle the fish with wet hands over a mat, and never move live fish to another water.",
     title: "Carp fishing in Georgia: season, bait, places and rules",
   },
   ka: {
@@ -173,8 +178,13 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
       {
         answer:
-          "მაგალითად, შეგიძლიათ ჩააგდოთ სამი ანკესი, თითოეულზე თითო ნემსკავით.",
+          "შიდა წყლებში ერთ მეთევზეს სატყუარით ჯამში 3 ნემსკავის გამოყენება შეუძლია. მაგალითად, შეგიძლიათ ჩააგდოთ სამი ანკესი, თითოეულზე თითო ნემსკავით.",
         question: "რამდენი ანკესით შეიძლება კობრზე თევზაობა?",
+      },
+      {
+        answer:
+          "არა. საერთო სარგებლობის წყალსატევებში სამოყვარულო თევზაობა უფასოა და ლიცენზია არ სჭირდება. კერძო ტბორში ნებართვასა და საფასურს მფლობელი ადგენს.",
+        question: "კობრზე თევზაობისთვის ლიცენზია მჭირდება?",
       },
       {
         answer:
@@ -189,7 +199,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       {
         heading: "რა უნდა იცოდეთ კობრზე?",
         paragraphs: [
-          "[კობრი](cyprinus-carpio) (Cyprinus carpio) კობრისებრთა ოჯახის დიდი თევზია და საქართველოს მტკნარ წყლებში ერთ-ერთი ყველაზე პოპულარული სათევზაო სახეობაა. ველური კობრი ბუნებრივად მხოლოდ შავი, კასპიისა და არალის ზღვების აუზების მდინარეებში ბინადრობს. საქართველოს წყლები შავი და კასპიის ზღვების აუზებს ეკუთვნის.",
+          "[კობრი](cyprinus-carpio) კობრისებრთა ოჯახის დიდი თევზია და საქართველოს მტკნარ წყლებში ერთ-ერთი ყველაზე პოპულარული სათევზაო სახეობაა. ველური კობრი ბუნებრივად მხოლოდ შავი, კასპიისა და არალის ზღვების აუზების მდინარეებში ბინადრობს. საქართველოს წყლები შავი და კასპიის ზღვების აუზებს ეკუთვნის.",
           "ბევრ ტბასა და წყალსაცავში კობრი ხელოვნურად გაუშვეს. ხშირად ეს მეურნეობებში გამოზრდილი სარკისებრი კობრია.",
           "საქართველოში კობრი 1 მეტრამდე იზრდება და 20 კგ-მდე იწონის. სქესობრივად 3–5 წლის ასაკში მწიფდება. ზომიერ კლიმატში 1–2 კგ-მდე გაზრდას 2–4 სავეგეტაციო სეზონი სჭირდება.",
         ],
@@ -323,7 +333,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
     ],
     summary:
-      "კობრზე თევზაობისთვის საუკეთესო დრო გვიანი გაზაფხულიდან ადრეულ შემოდგომამდეა. კობრი ყველაზე აქტიურად 20–28 °C-ზე იკვებება, უმეტესად გამთენიისას და შებინდებისას. კარგი სატყუარაა დაკონსერვებული სიმინდი, ჭიაყელა, პური, ბოილები და წინასწარ დალბობილი და მოხარშული ხმელი სიმინდი. 32 სმ-ზე პატარა კობრი წყალში დააბრუნეთ. თევზს მხოლოდ სველი ხელით, საფენის თავზე შეეხეთ. ცოცხალი თევზი სხვა წყალსატევში არ გადაიყვანოთ.",
+      "კობრზე თევზაობისთვის საუკეთესო დრო გვიანი გაზაფხულიდან ადრეულ შემოდგომამდეა. კობრი ყველაზე აქტიურად 20–28 °C-ზე იკვებება, უმეტესად გამთენიისას და შებინდებისას. კარგი სატყუარაა დაკონსერვებული სიმინდი, ჭიაყელა, პური, ბოილები და წინასწარ დალბობილი და მოხარშული ხმელი სიმინდი. შიდა წყლებში სატყუარით ჯამში 3-ზე მეტი ნემსკავი არ გამოიყენოთ და ანკესი უყურადღებოდ არ დატოვოთ. 32 სმ-ზე პატარა კობრი წყალში დააბრუნეთ. თევზს მხოლოდ სველი ხელით, საფენის თავზე შეეხეთ. ცოცხალი თევზი სხვა წყალსატევში არ გადაიყვანოთ.",
     title: "კობრზე თევზაობა საქართველოში: სეზონი, ადგილები, სატყუარა და წესები",
   },
   ru: {
@@ -342,8 +352,13 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
       {
         answer:
-          "Например, можно поставить три удочки с одним крючком на каждой.",
+          "Во внутренних водах одному рыболову разрешено использовать в общей сложности не более 3 крючков с наживкой. Например, можно поставить три удочки с одним крючком на каждой.",
         question: "Сколько удочек можно ставить на карпа?",
+      },
+      {
+        answer:
+          "Нет. Любительская рыбалка в водоёмах общего пользования бесплатна и не требует лицензии. На частном пруду разрешение и плату устанавливает владелец.",
+        question: "Нужна ли лицензия для ловли карпа?",
       },
       {
         answer:
@@ -352,7 +367,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
     ],
     intro:
-      "Карп — одна из самых популярных рыб для ловли в пресных водах Грузии. Клёв зависит от температуры воды, сезона и наживки.",
+      "Карп — одна из самых популярных рыб для ловли в пресных водах Грузии. Клёв зависит от температуры воды, сезона и наживки. Рыболовы обязаны соблюдать ограничение на количество крючков. Оставлять себе можно только карпа, достигшего минимально допустимой длины.",
     metaTitle: "Ловля карпа в Грузии: сезон, наживка и где ловить",
     sections: [
       {
@@ -443,7 +458,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         paragraphs: [
           "Любительская рыбалка в водоёмах общего пользования бесплатна и не требует лицензии. Для ловли в частном пруду нужно разрешение владельца. Он же устанавливает плату.",
           "Ближе 500 м к плотине ловить запрещено всем. На охраняемой территории рыбачить можно только там, где это допускает план управления территорией.",
-          "Во внутренних водах одному рыболову разрешено использовать в общей сложности не более 3 крючков с наживкой.",
+          "Во внутренних водах (реках, озёрах и водохранилищах) одному рыболову разрешено использовать в общей сложности не более 3 крючков с наживкой.",
           "Не оставляйте снасть без присмотра: правила Грузии это запрещают, а карп может утащить удочку в воду.",
           "В Техническом регламенте указаны и запретные сроки для карпа: для дикого сазана на Паравани с 15 мая по 1 августа и для карпа на Палиастоми с 1 апреля по 1 сентября. В том же пункте сказано, что эти сроки не распространяются на любительский и спортивный лов.",
         ],
@@ -475,7 +490,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
     ],
     summary:
-      "Лучше всего карп кормится при 20–28 °C, с конца весны до начала осени, чаще на рассвете и в сумерках. Хорошие наживки — кукуруза, черви, хлеб, бойлы и замоченная и сваренная сухая кукуруза. Оставляйте только карпа от 32 см. Берите рыбу мокрыми руками над матом и не переносите живую рыбу в другой водоём.",
+      "Лучше всего карп кормится при 20–28 °C, с конца весны до начала осени, чаще на рассвете и в сумерках. Хорошие наживки — кукуруза, черви, хлеб, бойлы и замоченная и сваренная сухая кукуруза. Во внутренних водах используйте не больше 3 крючков с наживкой и не оставляйте удочку без присмотра. Оставляйте только карпа от 32 см. Берите рыбу мокрыми руками над матом и не переносите живую рыбу в другой водоём.",
     title: "Ловля карпа в Грузии: сезон, наживка, места и правила",
   },
   tr: {
@@ -494,8 +509,13 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
       {
         answer:
-          "Örneğin her birinde birer yemli iğne bulunan üç olta kullanabilirsiniz.",
+          "İç sularda bir balıkçı toplamda en fazla 3 yemli iğne kullanabilir. Örneğin her birinde birer yemli iğne bulunan üç olta kullanabilirsiniz.",
         question: "Sazan için kaç olta kullanabilirim?",
+      },
+      {
+        answer:
+          "Hayır. Ortak kullanım sularında amatör balıkçılık ücretsizdir ve lisans gerektirmez. Özel bir göletin izin ve ücretini sahibi belirler.",
+        question: "Sazan avı için lisans gerekir mi?",
       },
       {
         answer:
@@ -504,7 +524,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
     ],
     intro:
-      "Sazan, Gürcistan'ın tatlı sularında en sevilen av balıklarından biridir. Ne kadar iyi yem aldığı su sıcaklığına, mevsime ve yeme bağlıdır.",
+      "Sazan, Gürcistan'ın tatlı sularında en sevilen av balıklarından biridir. Ne kadar iyi yem aldığı su sıcaklığına, mevsime ve yeme bağlıdır. Balıkçılar iğne sayısı sınırına uymalı ve yalnızca asgari boya ulaşmış sazanları alıkoymalıdır.",
     metaTitle: "Gürcistan'da sazan avı: mevsim, yem ve av yerleri",
     sections: [
       {
@@ -587,7 +607,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
         paragraphs: [
           "Ortak kullanıma açık sularda amatör balıkçılık ücretsizdir ve lisans gerektirmez. Özel göletlerde gölet sahibinin izni gerekir. Ücreti de gölet sahibi belirler.",
           "Baraj gövdesine 500 m'den daha yakın yerlerde avlanmak herkese yasaktır. Korunan alanlarda yalnızca alanın yönetim planının izin verdiği yerlerde avlanılabilir.",
-          "İç sularda bir balıkçı toplamda en fazla 3 yemli iğne kullanabilir.",
+          "İç sularda (akarsularda, göllerde ve baraj göllerinde) bir balıkçı toplamda en fazla 3 yemli iğne kullanabilir.",
           "Kurulu oltayı başıboş bırakmayın: Gürcistan kuralları bunu yasaklar ve sazan oltayı suya çekebilir.",
           "Teknik Yönetmeliğe göre Paravani'de yabani sazan avı 15 Mayıs–1 Ağustos, Paliastomi'de sazan avı 1 Nisan–1 Eylül tarihleri arasında yasaktır. Aynı fıkraya göre bu yasaklar amatör ve sportif balıkçılığa uygulanmaz.",
         ],
@@ -619,7 +639,7 @@ const COPY: Record<AppLocale, GuideArticleCopy<ImageKey>> = {
       },
     ],
     summary:
-      "Sazan en iyi 20–28 °C'de, geç ilkbahardan erken sonbahara kadar, çoğunlukla şafakta ve alacakaranlıkta beslenir. İyi yemler konserve mısır, solucan, ekmek, boilie ve ıslatılıp haşlanmış kuru mısırdır. Yalnızca 32 cm ve üzeri sazanı alıkoyun. Balığa minderin üstünde ıslak elle dokunun ve canlı balığı başka bir suya taşımayın.",
+      "Sazan en iyi 20–28 °C'de, geç ilkbahardan erken sonbahara kadar, çoğunlukla şafakta ve alacakaranlıkta beslenir. İyi yemler konserve mısır, solucan, ekmek, boilie ve ıslatılıp haşlanmış kuru mısırdır. İç sularda en fazla 3 yemli iğne kullanın ve oltayı başıboş bırakmayın. Yalnızca 32 cm ve üzeri sazanı alıkoyun. Balığa minderin üstünde ıslak elle dokunun ve canlı balığı başka bir suya taşımayın.",
     title: "Gürcistan'da sazan avı: mevsim, yem, av yerleri ve kurallar",
   },
 };
@@ -678,10 +698,10 @@ const SOURCES: readonly GuideArticleSource[] = [
   {
     name: "FAO Cultured Aquatic Species Information Programme — Cyprinus carpio",
     supports: {
-      en: "Omnivorous diet; European carp start spawning at 17–18 °C; in temperate climates carp reach 1–2 kg after 2–4 growing seasons.",
-      ka: "ყოვლისმჭამელია; ევროპული კობრი ქვირითობას 17–18 °C-ზე იწყებს; ზომიერ კლიმატში 1–2 კგ-ს 2–4 სავეგეტაციო სეზონში აღწევს.",
-      ru: "Всеяден; европейский карп начинает нереститься при 17–18 °C; в умеренном климате достигает 1–2 кг за 2–4 вегетационных сезона.",
-      tr: "Hepçil beslenme; Avrupa sazanı 17–18 °C'de yumurtlamaya başlar; ılıman iklimde 2–4 büyüme mevsiminde 1–2 kg'a ulaşır.",
+      en: "Omnivorous diet with a strong tendency towards animal food; European carp start spawning at 17–18 °C; in temperate climates carp reach 1–2 kg after 2–4 growing seasons.",
+      ka: "ყოვლისმჭამელია, ცხოველური საკვებისკენ მკვეთრი მიდრეკილებით; ევროპული კობრი ქვირითობას 17–18 °C-ზე იწყებს; ზომიერ კლიმატში 1–2 კგ-ს 2–4 სავეგეტაციო სეზონში აღწევს.",
+      ru: "Всеядный, с выраженной склонностью к животной пище; европейский карп начинает нереститься при 17–18 °C; в умеренном климате достигает 1–2 кг за 2–4 вегетационных сезона.",
+      tr: "Hayvansal besine belirgin eğilimli hepçil beslenme; Avrupa sazanı 17–18 °C'de yumurtlamaya başlar; ılıman iklimde 2–4 büyüme mevsiminde 1–2 kg'a ulaşır.",
     },
     url: "https://www.fao.org/fishery/docs/DOCUMENT/aquaculture/CulturedSpecies/file/en/en_commoncarp.htm",
   },
@@ -808,30 +828,30 @@ const SOURCES: readonly GuideArticleSource[] = [
   {
     name: "Epitashvili et al. (2025) — Fish of the Algeti River basin, Caucasiana 4: 45–58",
     supports: {
-      en: "Carp have nearly disappeared from the Algeti reservoir.",
-      ka: "ალგეთის წყალსაცავში კობრი თითქმის გაქრა.",
-      ru: "В Алгетском водохранилище карп почти исчез.",
-      tr: "Algeti barajında sazan neredeyse yok oldu.",
+      en: "Carp was introduced into the Algeti reservoir for aquaculture about 40 years ago and is now close to disappearing there.",
+      ka: "კობრი ალგეთის წყალსაცავში დაახლოებით 40 წლის წინ აკვაკულტურისთვის შეიყვანეს და იქ ახლა თითქმის გაქრა.",
+      ru: "Карп был вселён в Алгетское водохранилище для аквакультуры около 40 лет назад и сейчас там почти исчез.",
+      tr: "Sazan yaklaşık 40 yıl önce su ürünleri yetiştiriciliği için Algeti barajına bırakıldı ve şimdi orada neredeyse yok oldu.",
     },
     url: "https://doi.org/10.3897/caucasiana.4.e155494",
   },
   {
     name: "Batumi Shota Rustaveli State University — PhD thesis annotation on the fish of Paliastomi Lake (2021)",
     supports: {
-      en: "Carp numbers in Paliastomi have fallen because of overfishing.",
-      ka: "პალიასტომში კობრის რაოდენობა გადაჭარბებული ჭერის გამო შემცირდა.",
-      ru: "Численность карпа в Палиастоми сократилась из-за перелова.",
-      tr: "Paliastomi'de sazan sayısı aşırı avlanma yüzünden azaldı.",
+      en: "Common carp numbers in Paliastomi have fallen sharply because of overfishing and human interference.",
+      ka: "პალიასტომში კობრის რაოდენობა გადაჭარბებული ჭერისა და ადამიანის ჩარევის გამო მკვეთრად შემცირდა.",
+      ru: "Численность карпа в Палиастоми резко сократилась из-за перелова и вмешательства человека.",
+      tr: "Paliastomi'de sazan sayısı aşırı avlanma ve insan müdahalesi yüzünden keskin biçimde azaldı.",
     },
     url: "https://www.bsu.edu.ge/text_files/en_file_2505_2.pdf",
   },
   {
     name: "FAO — Fishery Country Profile: Georgia (2005)",
     supports: {
-      en: "Many Georgian lakes and reservoirs are stocked with carp. Mirror carp are farmed in ponds.",
-      ka: "საქართველოს ბევრ ტბასა და წყალსაცავში კობრი ხელოვნურად გაუშვეს. სარკისებრ კობრს ტბორებში ზრდიან.",
-      ru: "Во многие озёра и водохранилища Грузии выпускали карпа. Зеркального карпа выращивают в прудах.",
-      tr: "Gürcistan'da birçok göl ve baraj gölüne sazan bırakılmıştır. Aynalı sazan göletlerde yetiştirilir.",
+      en: "Common carp is a main commercial species in Georgian lakes and reservoirs, many of which are restocked; mirror carp is farmed in ponds.",
+      ka: "კობრი საქართველოს ტბებისა და წყალსაცავების მთავარი სარეწაო სახეობაა, ბევრ მათგანს კობრით აშენებენ; სარკისებრ კობრს ტბორებში ზრდიან.",
+      ru: "Карп — основной промысловый вид озёр и водохранилищ Грузии, многие из которых зарыбляют; зеркального карпа выращивают в прудах.",
+      tr: "Sazan, Gürcistan göl ve barajlarının başlıca ticari türüdür ve bunların çoğuna balık bırakılır; aynalı sazan göletlerde yetiştirilir.",
     },
     url: "https://www.fao.org/fishery/docs/DOCUMENT/fcp/en/FI_CP_GE.pdf",
   },
