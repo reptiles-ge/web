@@ -121,7 +121,7 @@ export async function GuidesIndexPage({ guides, locale, view }: Props) {
             >
               {t.rich(`${view}.title`, lineBreak)}
             </h1>
-            <p className="mt-3 text-[15px] leading-[1.6] text-white/76 lg:mt-5 lg:max-w-[480px] lg:text-[16.5px]">
+            <p className="mt-3 text-[15px] leading-[1.6] text-white/76 lg:mt-5 lg:max-w-[560px] lg:text-[16.5px]">
               {t(`${view}.subtitle`)}
             </p>
           </div>
