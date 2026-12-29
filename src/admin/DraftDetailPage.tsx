@@ -29,6 +29,8 @@ import {
   mergeDraft,
   rejectDraft,
 } from "./drafts";
+import { GuideDraftDetail } from "./GuideDraftDetail";
+import { GuideDraftsPage } from "./GuideDraftsPage";
 import { diffWords } from "./textDiff";
 import { useAdminData } from "./useAdminList";
 
@@ -41,36 +43,13 @@ export function DraftDetailPage({
   id: string;
   onSessionExpired: () => void;
 }) {
-  const { data, reload, status } = useAdminData(
-    () => fetchDraft(id),
-    onSessionExpired,
-  );
-  const [messages, contextHolder] = message.useMessage();
-
-  return (
-    <>
-      {contextHolder}
-      <AdminDetailGate
-        back={<AdminLink path={LIST_PATH}>← Drafts</AdminLink>}
-        data={data}
-        failure="Could not load this draft."
-        id={id}
-        notFoundTitle="Draft not found"
-        onReload={reload}
-        status={status}
-      >
-        {(detail) => (
-          <DraftReview
-            detail={detail}
-            messages={messages}
-            onDecided={reload}
-            onReload={reload}
-            onSessionExpired={onSessionExpired}
-          />
-        )}
-      </AdminDetailGate>
-    </>
-  );
+  if (id === "guides")
+    return <GuideDraftsPage onSessionExpired={onSessionExpired} />;
+  if (id.startsWith("guide-"))
+    return (
+      <GuideDraftDetail id={id.slice(6)} onSessionExpired={onSessionExpired} />
+    );
+  return <SpeciesDraftDetail id={id} onSessionExpired={onSessionExpired} />;
 }
 
 function changeColumns(before: string): ColumnsType<DraftChange> {
@@ -316,4 +295,43 @@ function DraftReview({
 
 function localTime(value: string) {
   return new Date(value).toLocaleString();
+}
+
+function SpeciesDraftDetail({
+  id,
+  onSessionExpired,
+}: {
+  id: string;
+  onSessionExpired: () => void;
+}) {
+  const { data, reload, status } = useAdminData(
+    () => fetchDraft(id),
+    onSessionExpired,
+  );
+  const [messages, contextHolder] = message.useMessage();
+
+  return (
+    <>
+      {contextHolder}
+      <AdminDetailGate
+        back={<AdminLink path={LIST_PATH}>← Drafts</AdminLink>}
+        data={data}
+        failure="Could not load this draft."
+        id={id}
+        notFoundTitle="Draft not found"
+        onReload={reload}
+        status={status}
+      >
+        {(detail) => (
+          <DraftReview
+            detail={detail}
+            messages={messages}
+            onDecided={reload}
+            onReload={reload}
+            onSessionExpired={onSessionExpired}
+          />
+        )}
+      </AdminDetailGate>
+    </>
+  );
 }
