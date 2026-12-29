@@ -41,7 +41,7 @@ const section = z.strictObject({
     .optional(),
 });
 
-export const guideCopySchema = z
+const guideCopySchema = z
   .strictObject({
     description: text,
     faq: z.array(z.strictObject({ answer: text, question: text })),
@@ -67,7 +67,7 @@ export const guideCopySchema = z
   })
   .describe("The full text of a guide in one locale.");
 
-export const guideIdSchema = z
+const guideIdSchema = z
   .string()
   .max(120)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -159,4 +159,3 @@ export const guideDetailSchema = guideArticleSchema.extend({
   updatedAt: z.string().describe("Last content update time."),
 });
 export type GuideDocument = z.infer<typeof guideArticleSchema>;
-export type GuideMetadata = z.infer<typeof guideMetadataSchema>;

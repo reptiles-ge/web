@@ -86,12 +86,6 @@ export type GuideArticleSection<ImageKey extends string = string> = {
     | { headers: [string, string]; rows: [string, string][] };
 };
 
-export type GuideArticleSource = {
-  name: string;
-  supports: Record<AppLocale, string>;
-  url: string;
-};
-
 type GuideArticleFaq = { answer: string; question: string };
 
 type GuideArticleHeroPosition = `${number}% ${number}%`;
@@ -107,4 +101,10 @@ type GuideArticleSearch = {
   rank?: number;
   subtitle: Record<AppLocale, string>;
   title: Record<AppLocale, string>;
+};
+
+type GuideArticleSource = {
+  name: string;
+  supports: Record<AppLocale, string>;
+  url: string;
 };
