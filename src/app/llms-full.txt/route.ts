@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 export async function GET() {
   return new Response(
-    buildLlmsFullText(await loadLlmsSpecies(routing.defaultLocale)),
+    buildLlmsFullText(await loadLlmsSpecies(routing.defaultLocale, true)),
     {
       headers: llmsTextResponseHeaders({ noindex: true }),
     },

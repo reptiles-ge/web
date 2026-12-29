@@ -6,7 +6,8 @@ import {
   contributorListQuery,
 } from "../schemas/authors";
 import { catalogQuery } from "../schemas/catalog";
-import { LOCALE_HEADER, localeHeader } from "../schemas/common";
+import { LOCALE_HEADER, localeHeader, pageQuery } from "../schemas/common";
+import { guideParam } from "../schemas/guide";
 import { newsListQuery, newsParam } from "../schemas/news";
 import { responseSchemas } from "../schemas/responses";
 import { speciesListQuery, speciesParam } from "../schemas/species";
@@ -34,7 +35,7 @@ type Operation = {
     schema: JsonSchema;
   };
   summary: string;
-  tag: "Authors" | "Catalog" | "Images" | "News" | "Species";
+  tag: "Authors" | "Catalog" | "Guides" | "Images" | "News" | "Species";
 };
 
 type ParameterDoc = { description: string; example: string };
@@ -429,6 +430,38 @@ const OPERATIONS: Operation[] = [
   },
   {
     description:
+      "Published guides and their localized titles, without article body.",
+    errors: [400],
+    header: localeHeader,
+    method: "get",
+    operationId: "listGuides",
+    path: "/v1/guides",
+    query: pageQuery,
+    success: {
+      description: "Published guides.",
+      examples: {},
+      schema: ref("GuideListResponse"),
+    },
+    summary: "List guides",
+    tag: "Guides",
+  },
+  {
+    description: "The full article and translations for a published guide.",
+    errors: [400, 404],
+    method: "get",
+    operationId: "getGuide",
+    param: guideParam,
+    path: "/v1/guides/{id}",
+    success: {
+      description: "Published guide.",
+      examples: {},
+      schema: ref("GuideResponse"),
+    },
+    summary: "Get a guide",
+    tag: "Guides",
+  },
+  {
+    description:
       "Published news articles in the requested locale, newest first, without their body. Only articles written in that locale are listed. Filter with `hub`, `region`, `species`, `series`, `author` or the text search `q`; filters combine. Pages are numbered: `page` (from 1) and `limit` (default 50), with `total` and `pageCount` in every response. `facets.hub` counts the matches for each hub with the other filters applied.",
     errors: [400],
     header: localeHeader,
@@ -633,6 +666,7 @@ export function buildOpenApiDocument() {
         description: "Published news articles of the atlas.",
         name: "News",
       },
+      { description: "Published guide articles.", name: "Guides" },
       {
         description: "Resized AVIF and WebP copies of uploaded photos.",
         name: "Images",

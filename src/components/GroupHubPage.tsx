@@ -24,7 +24,7 @@ import { GuideArticleRelatedBlock } from "@/components/GuideArticleRelatedBlock"
 import { GuideSources } from "@/components/GuideSources";
 import { SectionNav } from "@/components/SectionNav";
 import { TurtlesHubSections } from "@/components/TurtlesHubSections";
-import { getGuideArticlesForHub } from "@/data/guideArticles";
+import { GUIDE_ARTICLE_PATHS } from "@/data/guideArticlePaths";
 import {
   HERPETOFAUNA_CHECKLIST_SOURCE,
   isHerpetofaunaGroup,
@@ -42,6 +42,7 @@ import { cn } from "@/lib/cn";
 import { hubFaqValues } from "@/lib/groupHubFaqValues";
 import { HUB_DISPLAY_ORDER, hubGuideCards } from "@/lib/groupHubLayout";
 import { GROUP_HUB_ILLUSTRATIONS, GROUP_HUBS } from "@/lib/groupHubs";
+import { getPublishedGuidesForHub } from "@/lib/guideArticlesApi";
 import { usesDangerScale } from "@/lib/speciesRisk";
 import { pageDateFields } from "@/lib/structuredDataDates";
 
@@ -72,10 +73,8 @@ export async function GroupHubPage({
   const showRisk =
     usesDangerScale(hub.group) &&
     species.some((item) => isVenomousDanger(item.danger));
-  const articles = getGuideArticlesForHub(hubId);
-  const articlePaths = new Set<string>(
-    articles.map((article) => article.pathname),
-  );
+  const articles = await getPublishedGuidesForHub(hubId);
+  const articlePaths = new Set<string>(GUIDE_ARTICLE_PATHS);
   const guideCards = hubGuideCards(HUB_CLUSTER_CARDS[hubId]).filter(
     (card) =>
       card.kind !== "page" ||

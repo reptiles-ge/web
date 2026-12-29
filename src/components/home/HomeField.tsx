@@ -5,8 +5,8 @@ import type { AppLocale } from "@/i18n/routing";
 
 import { CoverImage } from "@/components/CoverImage";
 import { HomeSectionHeading } from "@/components/home/HomeSectionHeading";
-import { GYURZA_BITE } from "@/content/guides/gyurzaBite";
 import { Link } from "@/i18n/navigation";
+import { getPublishedGuides } from "@/lib/guideArticlesApi";
 import { quizHref } from "@/lib/quizzes";
 
 const GUIDES = [
@@ -19,11 +19,19 @@ const GUIDES = [
 ];
 
 export async function HomeField({ locale }: { locale: AppLocale }) {
-  const [t, tSafety, tKnowledge] = await Promise.all([
+  const [t, tSafety, tKnowledge, articles] = await Promise.all([
     getTranslations({ locale, namespace: "home.field" }),
     getTranslations({ locale, namespace: "home.safety" }),
     getTranslations({ locale, namespace: "home.knowledge" }),
+    getPublishedGuides(),
   ]);
+
+  const hero = articles.find((item) => item.id === "gyurza-bite")?.hero;
+  const guides = GUIDES.filter(
+    (item) =>
+      item.key !== "yard" ||
+      articles.some((article) => article.id === "snakes-in-yard"),
+  );
 
   return (
     <section className="bg-surface pt-11 lg:pt-20">
@@ -36,13 +44,15 @@ export async function HomeField({ locale }: { locale: AppLocale }) {
 
         <article className="mt-6 overflow-hidden rounded-[30px] bg-card p-2.5 shadow-[0_24px_60px_rgba(14,20,17,0.07)] lg:mt-11 lg:grid lg:grid-cols-[minmax(0,520px)_minmax(0,1fr)] lg:rounded-[40px] lg:p-3.5">
           <div className="relative h-[220px] overflow-hidden rounded-[22px] bg-ink lg:h-auto lg:min-h-[460px] lg:rounded-[28px]">
-            <CoverImage
-              alt={GYURZA_BITE.hero.alt[locale]}
-              className="object-cover object-[35%_center]"
-              defer
-              sizes="(max-width: 1023px) calc(100vw - 68px), 520px"
-              src={GYURZA_BITE.hero.src}
-            />
+            {hero ? (
+              <CoverImage
+                alt={hero.alt[locale]}
+                className="object-cover object-[35%_center]"
+                defer
+                sizes="(max-width: 1023px) calc(100vw - 68px), 520px"
+                src={hero.src}
+              />
+            ) : null}
           </div>
           <div className="min-w-0 px-3 pt-5 pb-4 lg:px-11 lg:py-7">
             <span className="inline-flex min-h-[30px] items-center gap-2 rounded-full bg-destructive/10 px-3 text-[11px] font-medium tracking-[0.16em] text-destructive uppercase">
@@ -56,7 +66,7 @@ export async function HomeField({ locale }: { locale: AppLocale }) {
               {tKnowledge("venomous.body")}
             </p>
             <ol className="mt-5 flex flex-col gap-2 lg:mt-[22px]">
-              {GUIDES.map((guide, index) => (
+              {guides.map((guide, index) => (
                 <li key={guide.key}>
                   <Link
                     className="group flex min-h-[68px] items-center gap-3 rounded-[20px] bg-background px-3 py-2.5 transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:gap-4 lg:rounded-[22px]"

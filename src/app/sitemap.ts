@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 
-import { getGuideArticles } from "@/data/guideArticles";
 import {
   sitemapPathDatePublished,
   sitemapQuizDatePublished,
@@ -17,6 +16,8 @@ import {
   getCreditAuthorPhotos,
 } from "@/lib/creditAuthors";
 import { GROUP_HUB_LIST } from "@/lib/groupHubs";
+import { guideArticleHref } from "@/lib/guideArticleHref";
+import { getPublishedGuides } from "@/lib/guideArticlesApi";
 import { LEGAL_PATHS } from "@/lib/legalPages";
 import {
   newsArticleAlternates,
@@ -80,13 +81,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push(lastModified ? { ...rest, lastModified } : rest);
   }
 
-  const [catalogs, creditPhotos, contributors, news, slugMaps] =
+  const [catalogs, creditPhotos, contributors, news, slugMaps, guides] =
     await Promise.all([
       Promise.all(routing.locales.map((locale) => getSpeciesCatalog(locale))),
       getCreditPhotoCatalog(),
       getContributors(routing.defaultLocale),
       getNewsSummaries(),
       getSpeciesSlugMaps(),
+      getPublishedGuides(),
     ]);
   const photosById = new Map(creditPhotos.map((item) => [item.id, item]));
   const pending: Array<Promise<SitemapEntry>> = [];
@@ -131,9 +133,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: newsPageUrl(locale, newsPageNumber),
       });
     }
-    for (const article of getGuideArticles()) {
+    for (const article of guides) {
       add(
-        page(article.pathname).then((entry) => ({
+        page(
+          guideArticleHref(article),
+          article.updatedAt,
+          article.publishedAt,
+        ).then((entry) => ({
           ...entry,
           images: guidePageImageUrls([article.hero.src]),
         })),

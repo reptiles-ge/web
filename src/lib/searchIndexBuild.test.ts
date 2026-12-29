@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { routing } from "@/i18n/routing";
 import { buildSearchIndex } from "@/lib/searchIndexBuild";
 
+import { getGuideArticles } from "../../tests/fixtures/guideArticles";
 import { getPublishedNewsArticles } from "../../tests/fixtures/newsSeed";
 import {
   catalogSpeciesFixture,
@@ -16,6 +17,7 @@ describe.each(routing.locales)("buildSearchIndex(%s)", (locale) => {
     searchCatalogsFixture(),
     searchContributorsFixture(),
     getPublishedNewsArticles(),
+    getGuideArticles(),
   );
 
   it("is not empty and every document has the basics", () => {
@@ -76,6 +78,7 @@ describe("buildSearchIndex across locales", () => {
         searchCatalogsFixture(),
         searchContributorsFixture(),
         getPublishedNewsArticles(),
+        getGuideArticles(),
       )
         .map((doc) => doc.key)
         .sort(),

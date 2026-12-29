@@ -322,6 +322,7 @@
         "spiderInHouse": "Evde örümcek",
         "venomousFish": "Karadeniz'in zehirli balıkları: batarsa ne yapmalı?",
         "fishingRules": "Gürcistan'da balıkçılık kuralları: lisans, boylar, cezalar",
+        "carpFishing": "Gürcistan'da sazan avı: mevsim, yem ve av yerleri",
         "fishingCalendar": "Karadeniz balık takvimi: her mevsim ne tutulur"
       }
     }
@@ -419,6 +420,7 @@
     "spiderInHouse": "Evde örümcek",
     "venomousFish": "Karadeniz'in zehirli balıkları",
     "fishingRules": "Gürcistan'da balıkçılık kuralları",
+    "carpFishing": "Gürcistan'da sazan avı",
     "fishingCalendar": "Karadeniz balık takvimi"
   },
   "legal": {
@@ -2015,6 +2017,12 @@
         "eyebrow": "Pratik rehber",
         "title": "Gürcistan'da balıkçılık kuralları",
         "body": "Amatör balıkçılığa lisans gerekmez. İzin verilen takımlar, asgari boylar, korunan türler ve cezalar.",
+        "cta": "Rehberi oku"
+      },
+      "carpFishing": {
+        "eyebrow": "Pratik rehber",
+        "title": "Gürcistan'da sazan avı",
+        "body": "Sazan ne zaman yem alır, hangi yemle ve nerede tutulur, kaç iğneye izin verilir ve yakalanan balığa nasıl davranılır.",
         "cta": "Rehberi oku"
       },
       "fishingCalendar": {

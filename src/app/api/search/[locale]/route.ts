@@ -1,5 +1,6 @@
 import { routing } from "@/i18n/routing";
 import { getContributors } from "@/lib/authorsApi";
+import { getPublishedGuides } from "@/lib/guideArticlesApi";
 import { getNewsSummaries } from "@/lib/newsApi";
 import {
   buildSearchIndex,
@@ -13,10 +14,11 @@ export const dynamic = "force-static";
 export const revalidate = 3600;
 
 const route = staticLocaleJsonRoute(async (locale) => {
-  const [lists, authorLists, news] = await Promise.all([
+  const [lists, authorLists, news, guides] = await Promise.all([
     Promise.all(routing.locales.map((item) => getSpeciesCatalog(item))),
     Promise.all(routing.locales.map((item) => getContributors(item))),
     getNewsSummaries(),
+    getPublishedGuides(),
   ]);
   const catalogs = {} as SearchCatalogs;
   const contributors = {} as SearchContributors;
@@ -24,7 +26,7 @@ const route = staticLocaleJsonRoute(async (locale) => {
     catalogs[item] = lists[index] ?? [];
     contributors[item] = authorLists[index] ?? [];
   }
-  return buildSearchIndex(locale, catalogs, contributors, news);
+  return buildSearchIndex(locale, catalogs, contributors, news, guides);
 });
 
 export const generateStaticParams = route.generateStaticParams;

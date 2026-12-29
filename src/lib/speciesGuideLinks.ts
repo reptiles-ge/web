@@ -1,6 +1,6 @@
 import type { SpeciesSummary } from "@/data/speciesTypes";
+import type { GuideArticleSummary } from "@/lib/guideArticlesApi";
 
-import { getGuideArticlesForSpecies } from "@/data/guideArticles";
 import {
   dedupeGuideLinks,
   getSpeciesGuideLinks,
@@ -11,14 +11,24 @@ export const SPECIES_GUIDE_LINK_LIMIT = 6;
 
 export function getSpeciesProfileGuideLinks(
   species: Pick<SpeciesSummary, "danger" | "genus" | "id">,
+  articles: readonly GuideArticleSummary[],
 ): HubClusterCard[] {
-  const practical: HubClusterCard[] = getGuideArticlesForSpecies(
-    species.id,
-  ).map((article) => ({
-    href: article.pathname,
-    key: article.messageKey,
-    kind: "page",
-  }));
+  const practical: HubClusterCard[] = articles.flatMap((article) => {
+    if (!article.messageKey || article.pathname.startsWith("/guides/"))
+      return [];
+    if (!(
+      article.relatedSpeciesIds?.includes(species.id) ||
+      article.profileSpeciesIds?.includes(species.id)
+    ))
+      return [];
+    return [
+      {
+        href: article.pathname as import("@/data/guideArticlePaths").GuideArticlePath,
+        key: article.messageKey,
+        kind: "page",
+      },
+    ];
+  });
   return dedupeGuideLinks([
     ...practical,
     ...getSpeciesGuideLinks(species),

@@ -322,6 +322,7 @@
         "spiderInHouse": "Spider in the house",
         "venomousFish": "Venomous Black Sea fish: what to do if stung",
         "fishingRules": "Fishing rules in Georgia: licence, sizes, fines",
+        "carpFishing": "Carp fishing in Georgia: season, bait and where to fish",
         "fishingCalendar": "Black Sea fishing calendar: what to catch in each season"
       }
     }
@@ -419,6 +420,7 @@
     "spiderInHouse": "Spider in the house",
     "venomousFish": "Venomous fish in the Black Sea",
     "fishingRules": "Fishing rules in Georgia",
+    "carpFishing": "Carp fishing in Georgia",
     "fishingCalendar": "Black Sea fishing calendar"
   },
   "legal": {
@@ -2015,6 +2017,12 @@
         "eyebrow": "Practical guide",
         "title": "Fishing rules in Georgia",
         "body": "No licence for amateur angling. Allowed gear, minimum sizes, protected species and fines.",
+        "cta": "Read the guide"
+      },
+      "carpFishing": {
+        "eyebrow": "Practical guide",
+        "title": "Carp fishing in Georgia",
+        "body": "When carp bite, which baits work and where, how many hooks are allowed and how to handle a caught fish.",
         "cta": "Read the guide"
       },
       "fishingCalendar": {

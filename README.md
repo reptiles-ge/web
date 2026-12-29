@@ -188,7 +188,7 @@ Reference profiles: `macrovipera-lebetina`, `paralaudakia-caucasia`, `pseudopus-
 
 ### Guide articles
 
-Practical long-form guides (bat in the house, wasp nest, tick bite, …) live in `src/content/guides/{id}.ts` and are registered in `src/data/guideArticles.ts` and `src/data/guideArticlePaths.ts`. The sitemap, search, navigation, `llms.txt`, and redirects derive from that registry. Read [`.agents/skills/guide-article/SKILL.md`](.agents/skills/guide-article/SKILL.md) first. `src/data/guideArticles.test.ts` fails on any missing wiring.
+Practical long-form guides live in D1 and are served by the reptiles.ge API. The **Guides** section of `admin.reptiles.ge` manages drafts, translations, publishing and unpublishing. Existing guide URLs retain their localized paths. New guides use their ID in the guide route. Publishing updates the public guide cache, so edits and additions go live without a deploy. For the first rollout, apply the merged D1 migration, deploy the API and admin, then promote the site from staging to main.
 
 ### News
 

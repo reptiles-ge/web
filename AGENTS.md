@@ -66,7 +66,7 @@ src/data/speciesSlugs.generated.ts gitignored (Edge slug table, from the API)
 src/data/speciesAtlasMeta.generated.ts gitignored (group + habitats per species, from the API)
 src/app/api/search/[locale] search index JSON, built from the API catalog (static per deploy)
 news content             D1 (reptiles-db) → reptiles-api → src/lib/newsApi.ts; MDX is only the import format
-src/content/guides/{id}.ts long-form guide articles (all locales) → src/data/guideArticles.ts
+long-form guide articles  D1 → reptiles-api → src/lib/guideArticlesApi.ts
 src/data/news.ts           published news registry
 src/lib/                   routing, SEO, quiz, clusters, news
 src/i18n/                  next-intl routing + pathnames
@@ -168,7 +168,7 @@ New cluster page checklist: `pathnames.ts` → `RESERVED_HUB_SLUGS` → `CLUSTER
 
 Long-form, answer-first practical guides (bat in the house, wasp nest, …) use one shared builder. **Before adding or editing one, read `.agents/skills/guide-article/SKILL.md`.**
 
-- One content file per article: `src/content/guides/{id}.ts` with `defineGuideArticle({...})`. It holds copy (4 locales), images, sources, and search keywords.
+- Use the Guides page of the admin to manage long-form guide articles in D1. Each guide has four locales, images, sources and search metadata.
 - Register it in `src/data/guideArticles.ts` and `src/data/guideArticlePaths.ts`. The route is a 3-line `createGuideArticleRoute(path)` page.
 - Sitemap, site search, `llms.txt`, footer and home SEO links, navbar, and the KA↔Latin 301s (`src/proxy.ts`) derive from the registry. Do not hand-add them.
 - `src/data/guideArticles.test.ts` fails on any missing wiring: pathnames, reserved slugs, dates, hub card, messages, images, and locale parity. Do not weaken it.

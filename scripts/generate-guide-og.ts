@@ -10,7 +10,7 @@ import {
   type StorageAdapter,
 } from "@reptiles-ge/img-compression/storage";
 
-import { getGuideArticles } from "../src/data/guideArticles";
+import { getPublishedGuides } from "../src/lib/guideArticlesApi";
 import { optimizedImgSrc } from "../src/data/optimizedImages";
 import { createCdnStorage } from "./scriptUtils";
 
@@ -64,8 +64,8 @@ function createStorage(upload: boolean): StorageAdapter {
   return createCdnStorage();
 }
 
-function selectArticles(options: CliOptions) {
-  const articles = getGuideArticles();
+async function selectArticles(options: CliOptions) {
+  const articles = await getPublishedGuides();
   if (options.guideIds.length > 0) {
     const known = new Set(articles.map((article) => article.id));
     const unknown = options.guideIds.filter((id) => !known.has(id));
@@ -87,7 +87,7 @@ async function main() {
   const options = parseArguments(process.argv.slice(2));
   const og = resolveOgImageConfig();
   const storage = createStorage(options.upload);
-  const articles = selectArticles(options);
+  const articles = await selectArticles(options);
 
   if (articles.length === 0) {
     console.log("Every guide already has its share image. Nothing to do.");

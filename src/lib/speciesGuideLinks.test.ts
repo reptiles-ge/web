@@ -2,13 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { getGuideArticles } from "@/data/guideArticles";
 import { routing } from "@/i18n/routing";
 import {
   getSpeciesProfileGuideLinks,
   SPECIES_GUIDE_LINK_LIMIT,
 } from "@/lib/speciesGuideLinks";
 
+import { getGuideArticles } from "../../tests/fixtures/guideArticles";
 import {
   catalogSpeciesFixture,
   speciesFixture,
@@ -31,6 +31,7 @@ function profileHrefs(id: string) {
   const species = speciesFixture(id) ?? { danger: "harmless", genus: "", id };
   return getSpeciesProfileGuideLinks(
     species as Parameters<typeof getSpeciesProfileGuideLinks>[0],
+    getGuideArticles(),
   ).map((link) => (link.kind === "page" ? link.href : null));
 }
 
@@ -40,9 +41,10 @@ describe("species profile guide links", () => {
   it("links every species a guide names back to that guide", () => {
     for (const article of getGuideArticles()) {
       for (const id of article.relatedSpeciesIds ?? []) {
-        const hrefs = getSpeciesProfileGuideLinks(speciesFixture(id)!).map(
-          (link) => (link.kind === "page" ? link.href : null),
-        );
+        const hrefs = getSpeciesProfileGuideLinks(
+          speciesFixture(id)!,
+          getGuideArticles(),
+        ).map((link) => (link.kind === "page" ? link.href : null));
         expect(hrefs, `${id} -> ${article.pathname}`).toContain(
           article.pathname,
         );
@@ -84,14 +86,17 @@ describe("species profile guide links", () => {
       ["halyomorpha-halys", "/insects/farosana-sakhlshi"],
     ] as const;
     for (const [id, href] of pairs) {
-      const [first] = getSpeciesProfileGuideLinks(speciesFixture(id)!);
+      const [first] = getSpeciesProfileGuideLinks(
+        speciesFixture(id)!,
+        getGuideArticles(),
+      );
       expect(first?.kind === "page" ? first.href : null, id).toBe(href);
     }
   });
 
   it("stays within the limit without repeating a destination", () => {
     for (const item of catalog) {
-      const links = getSpeciesProfileGuideLinks(item);
+      const links = getSpeciesProfileGuideLinks(item, getGuideArticles());
       expect(links.length, item.id).toBeLessThanOrEqual(
         SPECIES_GUIDE_LINK_LIMIT,
       );
@@ -106,7 +111,10 @@ describe("species profile guide links", () => {
     for (const locale of routing.locales) {
       const copy = clusterCopy(locale);
       for (const item of catalog) {
-        for (const link of getSpeciesProfileGuideLinks(item)) {
+        for (const link of getSpeciesProfileGuideLinks(
+          item,
+          getGuideArticles(),
+        )) {
           const card = copy[link.key];
           const label = `${locale} ${item.id} ${link.key}`;
           expect(card?.title?.trim(), label).toBeTruthy();

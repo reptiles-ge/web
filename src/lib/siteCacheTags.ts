@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const SPECIES_LIST_CACHE_TAG = "species";
 
-export const CONTENT_CACHE_TAGS = ["authors", "news"] as const;
+export const CONTENT_CACHE_TAGS = ["authors", "guides", "news"] as const;
 
 const SPECIES_PAGE_TAG = /^species:[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

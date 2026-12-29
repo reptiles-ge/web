@@ -53,6 +53,7 @@ export type GuideArticleMessageKey =
   | "batInHouse"
   | "bedBugsAtHome"
   | "bite"
+  | "carpFishing"
   | "clothesMoth"
   | "cockroachesInHouse"
   | "fishingCalendar"
@@ -85,12 +86,6 @@ export type GuideArticleSection<ImageKey extends string = string> = {
     | { headers: [string, string]; rows: [string, string][] };
 };
 
-export type GuideArticleSource = {
-  name: string;
-  supports: Record<AppLocale, string>;
-  url: string;
-};
-
 type GuideArticleFaq = { answer: string; question: string };
 
 type GuideArticleHeroPosition = `${number}% ${number}%`;
@@ -108,8 +103,8 @@ type GuideArticleSearch = {
   title: Record<AppLocale, string>;
 };
 
-export function defineGuideArticle<ImageKey extends string = never>(
-  article: GuideArticle<ImageKey>,
-): GuideArticle<ImageKey> {
-  return article;
-}
+type GuideArticleSource = {
+  name: string;
+  supports: Record<AppLocale, string>;
+  url: string;
+};
