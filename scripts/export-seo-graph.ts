@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { GUIDE_ARTICLE_PATHS } from "../src/data/guideArticlePaths";
+import { GUIDE_ARTICLE_ROUTE_PATHS } from "../src/data/guideArticleRoutes";
 import { getNewsArticleLocales } from "../src/data/news";
 import { regions } from "../src/data/regions";
 import { type AppLocale, routing } from "../src/i18n/routing";
@@ -79,7 +79,7 @@ async function addAuthors() {
 function addGuides() {
   const guidePaths = [
     ...CLUSTER_GUIDE_LIST.map((guide) => guide.pathname),
-    ...GUIDE_ARTICLE_PATHS,
+    ...GUIDE_ARTICLE_ROUTE_PATHS,
   ];
   for (const pathname of guidePaths) {
     for (const locale of routing.locales) {

@@ -5,6 +5,7 @@
     "groups": "Groups",
     "reptiles": "Reptiles",
     "snakes": "Snakes",
+    "guides": "Guides",
     "quizzes": "Quizzes",
     "lizards": "Lizards",
     "turtles": "Turtles",
@@ -159,7 +160,7 @@
     },
     "knowledge": {
       "eyebrow": "Guides",
-      "title": "Guides for questions people actually ask",
+      "title": "Practical guides for questions people actually ask",
       "subtitle": "Venomous-snake ID, the species catalog, and other animal groups.",
       "yard": {
         "title": "Snakes in the yard",
@@ -254,10 +255,11 @@
       }
     },
     "guides": {
-      "eyebrow": "Practical guides",
-      "title": "At home or in the yard: what to do",
-      "subtitle": "A bat indoors, a wasp nest, a scorpion sting, and more — find the guide for your situation.",
-      "more": "Other situations"
+      "title": "Practical guides",
+      "all": "All guides",
+      "hikers": "Venomous snakes, ticks and scorpions: what to do if you meet one on the trail.",
+      "anglers": "Fishing rules, seasons and venomous fish in the Black Sea.",
+      "hunters": "Safety in the forest: ticks and snake bites."
     },
     "contributors": {
       "eyebrow": "Contributors",
@@ -1222,10 +1224,13 @@
   "guideArticle": {
     "contents": "In this guide",
     "contentsCount": "{count, plural, one {# section} other {# sections}}",
+    "editorial": "Reptiles.ge editorial team",
     "faq": "Frequently asked questions",
+    "otherGuides": "More guides",
     "related": "Related guides",
-    "relatedSpecies": "Related species",
-    "sources": "Sources and supported claims",
+    "share": "Share",
+    "sources": "Sources",
+    "speciesProfile": "Species profile",
     "summary": "In short"
   },
   "site": {
@@ -2057,6 +2062,49 @@
       "shownOf": "Showing {shown} of {total}",
       "noResults": "No species match this name.",
       "speciesCount": "{count} species"
+    }
+  },
+  "guidesIndex": {
+    "breadcrumbHome": "Home",
+    "breadcrumbGuides": "Guides",
+    "filterLabel": "Guides for",
+    "searchLabel": "Search guides",
+    "empty": "No guide matches your search",
+    "showAll": "Show all guides",
+    "emergencyCall": "Emergency help — call 112",
+    "emergencyQuestion": "Bitten by a snake, scorpion or spider?",
+    "emergencyAction": "Call 112 right away.",
+    "all": {
+      "chip": "All guides",
+      "title": "Practical<br></br>guides",
+      "subtitle": "Identification, safe encounters and practical steps at home and in the yard, without the alarm.",
+      "heroAlt": "A white-breasted hedgehog on a stone step by an open door and muddy boots at dusk",
+      "metaTitle": "Practical guides: bites, home, yard and fishing",
+      "metaDescription": "Snake, tick and scorpion bites, animals in the house and yard, fishing rules: practical guides to the animals of Georgia, with sources."
+    },
+    "hikers": {
+      "chip": "For hikers",
+      "title": "Practical guides<br></br>for hikers",
+      "subtitle": "What to do if you meet a snake, tick or scorpion on the trail.",
+      "heroAlt": "A hiker with a backpack and poles on a mountain ridge, snowy peaks behind",
+      "metaTitle": "Practical guides for hikers: snake, tick and scorpion bites",
+      "metaDescription": "On the trail: snake and scorpion bites, removing a tick correctly and when to call 112 in Georgia."
+    },
+    "anglers": {
+      "chip": "For anglers",
+      "title": "Practical guides<br></br>for anglers",
+      "subtitle": "Fishing rules, seasons and venomous fish in the Black Sea.",
+      "heroAlt": "An angler standing in a mountain river casting a line, mist over the water",
+      "metaTitle": "Practical guides for anglers: rules, seasons and carp",
+      "metaDescription": "Fishing rules in Georgia, the Black Sea fishing calendar, carp fishing and venomous fish: practical guides for anglers."
+    },
+    "hunters": {
+      "chip": "For hunters",
+      "title": "Practical guides<br></br>for hunters",
+      "subtitle": "Safety in the forest: ticks and snake bites.",
+      "heroAlt": "A man looking through binoculars in an autumn forest, a dog sitting beside him",
+      "metaTitle": "Practical guides for hunters: ticks and snake bites",
+      "metaDescription": "Safety in the forest: how to remove a tick, what to do after a snake bite and when to call 112 in Georgia."
     }
   },
   "snakes": {

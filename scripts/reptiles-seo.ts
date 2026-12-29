@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-import { GUIDE_ARTICLE_PATHS } from "../src/data/guideArticlePaths";
+import { GUIDE_ARTICLE_ROUTE_PATHS } from "../src/data/guideArticleRoutes";
 import {
   sitemapPathDatePublished,
   sitemapQuizDatePublished,
@@ -2012,7 +2012,7 @@ function inspectionFamilies(
     families.set(normalizeUrl(url), family);
   for (const locale of routing.locales) {
     add(absoluteFromPath(localePath(locale, "/")), "home");
-    for (const guidePath of GUIDE_ARTICLE_PATHS)
+    for (const guidePath of GUIDE_ARTICLE_ROUTE_PATHS)
       add(absoluteFromPath(localePath(locale, guidePath)), "guide article");
     for (const hub of GROUP_HUB_LIST)
       add(absoluteFromPath(localePath(locale, hub.path)), "hub");

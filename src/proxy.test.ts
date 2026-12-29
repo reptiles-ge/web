@@ -163,7 +163,7 @@ describe("configured redirects", () => {
     ["/lizards", "/xvlikebi"],
     ["/turtles/land", "/kuebi/xmelis-kuebi"],
     ["/venomous-snakes", "/gvelebi/shxamiani-gvelebi"],
-    ["/snakes-in-the-yard", "/gvelebi/gveli-ezoshi"],
+    ["/snakes-in-the-yard", "/gidebi/gveli-ezoshi"],
     ["/species/vipera-ammodytes", "/gvelebi/tsxvirrkosani-gvelgesla"],
     ["/terms", "/terms-and-conditions"],
     ["/v1/docs", "/docs"],

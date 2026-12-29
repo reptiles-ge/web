@@ -80,7 +80,7 @@ export const SITE_PAGE_GROUPS: SitePageGroup[] = [
     label: "Safety guides",
     routes: [
       page("/[locale]/venomous-snakes"),
-      page("/[locale]/snakes/gveli-ezoshi"),
+      page("/[locale]/guides/gveli-ezoshi"),
       page("/[locale]/dangerous-animals"),
       page("/[locale]/risk-to-humans"),
     ],

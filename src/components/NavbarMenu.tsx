@@ -34,6 +34,7 @@ export type NavLink = {
     | "/about"
     | "/authors"
     | "/contact"
+    | "/guides"
     | "/news"
     | "/quiz"
     | "/regions"

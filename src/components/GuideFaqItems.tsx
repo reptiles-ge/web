@@ -1,12 +1,9 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 
-import {
-  FaqAnswerPanel,
-  FaqQuestion,
-  FaqToggleIcon,
-} from "@/components/FaqAccordionParts";
+import { FaqAnswerPanel, FaqQuestion } from "@/components/FaqAccordionParts";
 import { PhoneLinkedText } from "@/components/PhoneLinkedText";
 import { faqItemIds } from "@/lib/faqAccordion";
 
@@ -21,18 +18,15 @@ export function GuideFaqItems({
   const [open, setOpen] = useState(() => items.map((_, index) => index === 0));
 
   return (
-    <div className="mt-7">
+    <div>
       {items.map((item, index) => {
         const isOpen = open[index] ?? false;
         const ids = faqItemIds(id, index);
 
         return (
-          <div
-            className="border-t border-border last:border-b"
-            key={item.question}
-          >
+          <div className="border-t border-(--nw-line)" key={item.question}>
             <FaqQuestion
-              className="flex w-full items-start justify-between gap-6 py-6 text-left focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none focus-visible:ring-inset"
+              className="flex w-full cursor-pointer items-center justify-between gap-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--nw-accent)"
               ids={ids}
               isOpen={isOpen}
               onToggle={() =>
@@ -43,13 +37,17 @@ export function GuideFaqItems({
                 )
               }
             >
-              <span className="font-display text-xl font-semibold text-foreground">
+              <span className="text-[16.5px] leading-[1.4] font-semibold text-(--nw-ink)">
                 {item.question}
               </span>
-              <FaqToggleIcon isOpen={isOpen} />
+              <ChevronDown
+                aria-hidden="true"
+                className={`size-[18px] shrink-0 text-(--nw-muted) transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                strokeWidth={1.75}
+              />
             </FaqQuestion>
             <FaqAnswerPanel ids={ids} isOpen={isOpen}>
-              <p className="pr-12 pb-7 text-[16px] leading-[1.8] text-muted-foreground">
+              <p className="pr-6 pb-5 text-[16.5px] leading-[1.7] text-[#2a332d] lg:text-[18px] lg:leading-[1.72] dark:text-(--nw-soft)">
                 <PhoneLinkedText>{item.answer}</PhoneLinkedText>
               </p>
             </FaqAnswerPanel>
