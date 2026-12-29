@@ -32,12 +32,15 @@ import { cn } from "@/lib/cn";
 import { formatContentDate } from "@/lib/formatDate";
 import { GROUP_HUBS } from "@/lib/groupHubs";
 import { guideArticleHref } from "@/lib/guideArticleHref";
+import { guideRelatedSpecies } from "@/lib/guideRelatedSpecies";
 import { GUIDES_INDEX_PATHS } from "@/lib/guidesIndex";
 import { absoluteUrl, localePath } from "@/lib/site";
 import { getSpeciesCatalog } from "@/lib/speciesCatalogApi";
 import { getSpeciesCoverSrc } from "@/lib/speciesContent";
 import { speciesHref } from "@/lib/speciesRoutes";
 import { hasMeaningfulUpdate } from "@/lib/structuredDataDates";
+
+export const GUIDE_HERO_SIZES = "(max-width: 1023px) 100vw, 1320px";
 
 const BODY_TEXT =
   "text-[16.5px] leading-[1.7] text-[#2a332d] lg:text-[18px] lg:leading-[1.72] dark:text-(--nw-soft)";
@@ -76,7 +79,10 @@ export async function GuideArticlePage({
     id: anchor,
     label: section.heading,
   }));
-  const relatedSpecies = guideRelatedSpecies(article, catalog);
+  const relatedSpecies = guideRelatedSpecies(article, catalog).slice(
+    0,
+    SPECIES_CARD_LIMIT,
+  );
   const showToc = sections.length > 2;
 
   return (
@@ -284,7 +290,7 @@ function GuideArticleHeader({
             alt={article.hero.alt[locale]}
             className="object-cover object-(--hero-position,50%_20%) lg:object-(--hero-position,50%_12%)"
             priority
-            sizes="(max-width: 1023px) 100vw, 1320px"
+            sizes={GUIDE_HERO_SIZES}
             src={article.hero.src}
           />
         </span>
@@ -694,22 +700,6 @@ function GuideRelatedGuides({
       </ul>
     </section>
   );
-}
-
-function guideRelatedSpecies(
-  article: PublishedGuide,
-  catalog: readonly SpeciesSummary[],
-) {
-  const byId = new Map(catalog.map((item) => [item.id, item]));
-  const speciesIds = article.relatedSpeciesIds?.length
-    ? article.relatedSpeciesIds
-    : (article.profileSpeciesIds ?? []);
-  return speciesIds
-    .flatMap((id) => {
-      const item = byId.get(id);
-      return item ? [item] : [];
-    })
-    .slice(0, SPECIES_CARD_LIMIT);
 }
 
 function GuideSources({

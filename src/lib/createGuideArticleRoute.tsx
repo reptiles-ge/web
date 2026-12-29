@@ -7,7 +7,10 @@ import { notFound } from "next/navigation";
 import type { GuideArticlePath } from "@/data/guideArticlePaths";
 
 import { CoverImagePreload } from "@/components/CoverImagePreload";
-import { GuideArticlePage } from "@/components/GuideArticlePage";
+import {
+  GUIDE_HERO_SIZES,
+  GuideArticlePage,
+} from "@/components/GuideArticlePage";
 import { JsonLd } from "@/components/JsonLd";
 import { type GuideArticleImage } from "@/data/guideArticles";
 import { optimizedEntry, optimizedImgSrc } from "@/data/optimizedImages";
@@ -21,6 +24,7 @@ import {
   getPublishedGuides,
   type PublishedGuide,
 } from "@/lib/guideArticlesApi";
+import { guideRelatedSpecies } from "@/lib/guideRelatedSpecies";
 import { GUIDES_INDEX_PATHS } from "@/lib/guidesIndex";
 import { guideImageRights } from "@/lib/imageRights";
 import { kaMetaDescriptionOverride } from "@/lib/kaMetaDescriptionOverrides";
@@ -28,6 +32,7 @@ import {
   breadcrumbListLd,
   localePageUrl,
   pageNodeId,
+  speciesTaxonRef,
   webPageRef,
 } from "@/lib/pageStructuredData";
 import {
@@ -41,10 +46,10 @@ import {
   siteConfig,
   siteEntityId,
 } from "@/lib/site";
+import { getSpeciesCatalog } from "@/lib/speciesCatalogApi";
 
 type Props = { params: Promise<{ locale: string; slug?: string }> };
 
-const HERO_SIZES = "(max-width: 1023px) 100vw, 1400px";
 const RELATED_LIMIT = 5;
 
 export function createGuideArticleRoute(pathname: GuideArticlePath) {
@@ -98,6 +103,8 @@ function guideRoute(load: (props: Props) => Promise<null | PublishedGuide>) {
         description,
         images: [image],
         locale: openGraphLocale(locale),
+        modifiedTime: article.updatedAt,
+        publishedTime: article.publishedAt,
         siteName: siteConfig.name,
         title: copy.metaTitle,
         type: "article",
@@ -124,11 +131,15 @@ function guideRoute(load: (props: Props) => Promise<null | PublishedGuide>) {
     const href = guideArticleHref(article);
     const parent = GROUP_HUBS[article.parentHub];
 
-    const [tShared, tParent, tIndex] = await Promise.all([
+    const [tShared, tParent, tIndex, catalog] = await Promise.all([
       getTranslations({ locale, namespace: "groupHubShared" }),
       getTranslations({ locale, namespace: parent.messageKey }),
       getTranslations({ locale, namespace: "guidesIndex" }),
+      getSpeciesCatalog(locale),
     ]);
+    const mentions = guideRelatedSpecies(article, catalog).map((species) =>
+      speciesTaxonRef(locale, species),
+    );
     const copy = article.copy[locale];
     const url = absoluteUrl(localePath(locale, href));
     const dates = {
@@ -176,13 +187,14 @@ function guideRoute(load: (props: Props) => Promise<null | PublishedGuide>) {
       inLanguage: locale,
       isPartOf: { "@id": siteEntityId("website") },
       mainEntityOfPage: webPageRef(url),
+      ...(mentions.length > 0 ? { mentions } : {}),
       publisher: organizationRef(),
       url,
     };
 
     return (
       <>
-        <CoverImagePreload sizes={HERO_SIZES} src={article.hero.src} />
+        <CoverImagePreload sizes={GUIDE_HERO_SIZES} src={article.hero.src} />
         <JsonLd data={[articleLd, breadcrumbLd]} />
         <GuideArticlePage
           article={article}
