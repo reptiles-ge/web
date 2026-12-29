@@ -67,6 +67,13 @@ describe("GuidesIndexPage", () => {
       }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: en.guidesIndex.hikers.aboutTitle,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(en.guidesIndex.hikers.about)).toBeInTheDocument();
+    expect(
       screen.getByRole("link", { current: "page", name: /For hikers\s*4/ }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("searchbox")).toBeNull();

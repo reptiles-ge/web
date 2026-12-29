@@ -2087,7 +2087,9 @@
       "title": "Practical guides<br></br>for hikers",
       "subtitle": "What to do if you meet a snake, tick or scorpion on the trail.",
       "heroAlt": "A hiker with a backpack and poles on a mountain ridge, snowy peaks behind",
-      "metaTitle": "Practical guides for hikers: snake, tick and scorpion bites",
+      "aboutTitle": "Bites and stings on the trail",
+      "about": "If a snake bites you and it is venomous or you could not identify it, call 112 at once. Do not cut the wound, do not suck out venom and do not apply a tight tourniquet. The Levantine viper (gyurza) has its own guide: what its venom does, which symptoms have been reported and why 112 comes first. With a scorpion sting, the first minutes matter, and so do the signs that mean you should see a doctor or call 112. Remove an attached tick with tweezers. The tick guide explains what not to do and when to see a doctor. A photo of the bite does not replace a diagnosis.",
+      "metaTitle": "Practical guides for hikers: bites and stings",
       "metaDescription": "On the trail: snake and scorpion bites, removing a tick correctly and when to call 112 in Georgia."
     },
     "anglers": {
@@ -2095,7 +2097,9 @@
       "title": "Practical guides<br></br>for anglers",
       "subtitle": "Fishing rules, seasons and venomous fish in the Black Sea.",
       "heroAlt": "An angler standing in a mountain river casting a line, mist over the water",
-      "metaTitle": "Practical guides for anglers: rules, seasons and carp",
+      "aboutTitle": "Rules, seasons and safety by the water",
+      "about": "You do not need a licence for amateur angling in Georgia, but rules still apply. The rules guide covers how many hooks are allowed, the minimum size of fish you may keep, protected species, the turbot and trout bans and the fines. The Black Sea calendar shows, season by season, when anchovy, garfish, bluefish, bonito, mullet and red mullet come near the Georgian shore. The carp guide explains when carp feed, which baits work and what the 32 cm size limit means. Weever, scorpionfish and stingray sting with their spines. Handle your catch with care, and know when hot water helps and when to call 112.",
+      "metaTitle": "Practical guides for anglers: rules and seasons",
       "metaDescription": "Fishing rules in Georgia, the Black Sea fishing calendar, carp fishing and venomous fish: practical guides for anglers."
     },
     "hunters": {
@@ -2103,7 +2107,9 @@
       "title": "Practical guides<br></br>for hunters",
       "subtitle": "Safety in the forest: ticks and snake bites.",
       "heroAlt": "A man looking through binoculars in an autumn forest, a dog sitting beside him",
-      "metaTitle": "Practical guides for hunters: ticks and snake bites",
+      "aboutTitle": "Ticks and snakes in the forest and fields",
+      "about": "Remove an attached tick with tweezers and do not try other methods. The tick guide explains what to avoid, what to watch after a bite and when to see a doctor. A photo of the bite does not replace a diagnosis. After a snakebite, call 112 straight away if the snake is venomous or you did not see which one it was. Do not cut the bite, do not try to suck out venom and do not bind the limb with a tight tourniquet. The Levantine viper (gyurza) is the largest viper in Georgia. Its bite has its own guide: venom effects, reported symptoms and why 112 comes first.",
+      "metaTitle": "Practical guides for hunters: ticks and snakes",
       "metaDescription": "Safety in the forest: how to remove a tick, what to do after a snake bite and when to call 112 in Georgia."
     }
   },
