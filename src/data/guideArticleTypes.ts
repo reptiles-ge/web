@@ -53,6 +53,7 @@ export type GuideArticleMessageKey =
   | "batInHouse"
   | "bedBugsAtHome"
   | "bite"
+  | "carpFishing"
   | "clothesMoth"
   | "cockroachesInHouse"
   | "fishingCalendar"

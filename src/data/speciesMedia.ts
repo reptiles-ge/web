@@ -78,6 +78,12 @@ export const images = {
     "https://cdn.reptiles.ge/images/guides/bed-bugs-at-home-hero.jpg",
   bedBugsAtHomeSigns:
     "https://cdn.reptiles.ge/images/guides/bed-bugs-at-home-signs.jpg",
+  carpFishingHandling:
+    "https://cdn.reptiles.ge/images/guides/carp-fishing-handling.jpg",
+  carpFishingHero:
+    "https://cdn.reptiles.ge/images/guides/carp-fishing-hero.jpg",
+  carpFishingMeasurement:
+    "https://cdn.reptiles.ge/images/guides/carp-fishing-measurement.jpg",
   clothesMothAdult: "/images/guides/clothes-moth-adult.jpg",
   clothesMothCloset:
     "https://cdn.reptiles.ge/images/guides/clothes-moth-closet.jpg",

@@ -1,4 +1,5 @@
 export const GUIDE_ARTICLE_PATHS = [
+  "/fish/kobris-tevzaoba",
   "/fish/tevzaobis-kalendari",
   "/fish/tevzaobis-tsesebi",
   "/fish/shxamiani-tevzebi",

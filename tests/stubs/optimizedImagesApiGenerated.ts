@@ -4924,6 +4924,27 @@ export const uploadedOptimizedImages: Record<string, OptimizedImageEntry> = {
     widths: [320, 400, 640, 800, 1200, 1280],
     formats: ["avif", "webp"],
   },
+  "https://cdn.reptiles.ge/images/guides/carp-fishing-handling.jpg": {
+    path: "images/guides/carp-fishing-handling",
+    width: 1536,
+    height: 1024,
+    widths: [320, 400, 640, 800, 1200, 1536],
+    formats: ["avif", "webp"],
+  },
+  "https://cdn.reptiles.ge/images/guides/carp-fishing-hero.jpg": {
+    path: "images/guides/carp-fishing-hero",
+    width: 1672,
+    height: 941,
+    widths: [320, 400, 640, 800, 1200, 1672],
+    formats: ["avif", "webp"],
+  },
+  "https://cdn.reptiles.ge/images/guides/carp-fishing-measurement.jpg": {
+    path: "images/guides/carp-fishing-measurement",
+    width: 1536,
+    height: 1024,
+    widths: [320, 400, 640, 800, 1200, 1536],
+    formats: ["avif", "webp"],
+  },
   "https://cdn.reptiles.ge/images/guides/fishing-calendar-garfish.jpg": {
     path: "images/guides/fishing-calendar-garfish",
     width: 1672,
