@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+
+import type { GuideArticleSummary } from "@/lib/guideArticlesApi";
+
+import { pathnames } from "@/i18n/pathnames";
+import {
+  GUIDE_AUDIENCE_GUIDE_IDS,
+  GUIDE_AUDIENCE_IDS,
+  GUIDES_INDEX_PATHS,
+  GUIDES_INDEX_VIEWS,
+  guidesForView,
+  isGuidesIndexPath,
+} from "@/lib/guidesIndex";
+
+import { getGuideArticles } from "../../tests/fixtures/guideArticles";
+
+const guides = getGuideArticles() as unknown as GuideArticleSummary[];
+
+describe("guides index", () => {
+  it("lists every published guide once in the all view", () => {
+    const ids = guidesForView(guides, "all").map((guide) => guide.id);
+    expect(ids.toSorted()).toEqual(guides.map((guide) => guide.id).toSorted());
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids[0]).toBe("snake-bite");
+  });
+
+  it("appends guides missing from the curated order, newest first", () => {
+    const base = guides[0] as GuideArticleSummary;
+    const older = { ...base, id: "zz-older", publishedAt: "2026-01-01" };
+    const newer = { ...base, id: "zz-newer", publishedAt: "2026-12-01" };
+    const ids = guidesForView([...guides, older, newer], "all").map(
+      (guide) => guide.id,
+    );
+    expect(ids.slice(-2)).toEqual(["zz-newer", "zz-older"]);
+  });
+
+  it("only lists existing guides for each audience, in the curated order", () => {
+    const known = new Set(guides.map((guide) => guide.id));
+    for (const audience of GUIDE_AUDIENCE_IDS) {
+      for (const id of GUIDE_AUDIENCE_GUIDE_IDS[audience]) {
+        expect(known.has(id), `${audience}: ${id}`).toBe(true);
+      }
+      expect(guidesForView(guides, audience).map((guide) => guide.id)).toEqual(
+        GUIDE_AUDIENCE_GUIDE_IDS[audience],
+      );
+    }
+    expect(
+      guidesForView(
+        guides.filter((guide) => guide.id !== "tick-bite"),
+        "hunters",
+      ).map((guide) => guide.id),
+    ).toEqual(["snake-bite", "gyurza-bite"]);
+  });
+
+  it("has a localized pathname for every view", () => {
+    for (const view of GUIDES_INDEX_VIEWS) {
+      expect(pathnames).toHaveProperty(GUIDES_INDEX_PATHS[view]);
+      expect(isGuidesIndexPath(GUIDES_INDEX_PATHS[view])).toBe(true);
+    }
+    expect(isGuidesIndexPath("/guides/snake-bite")).toBe(false);
+  });
+});

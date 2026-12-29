@@ -251,6 +251,9 @@ function GuideEditor({
     setDraft({ ...draft, copy: { ...draft.copy, [locale]: next } });
   }
 
+  const needsReview =
+    version > 0 && (initialStatus === "published" || status === "published");
+
   function submit() {
     if (saveRequest.current) return;
     saveRequest.current = true;
@@ -261,18 +264,15 @@ function GuideEditor({
           advanced === null ? draft : (JSON.parse(advanced) as GuideDocument);
         const saved = await saveAdminGuide(input, version, status);
         setDraft(input);
+        if (saved.draftId) {
+          navigate(`/drafts/guide-${saved.draftId}`);
+          return;
+        }
         setVersion(saved.version);
         setAdvanced(null);
         if (initialVersion === 0)
           navigate(`/guides/${saved.id}`, { replace: true });
-        setNotice(
-          saved.cacheCleared === false
-            ? {
-                text: "Saved. The public cache could not be refreshed yet. Use Clear guide cache on the guides page.",
-                type: "warning",
-              }
-            : { text: "Guide saved.", type: "success" },
-        );
+        setNotice({ text: "Guide saved.", type: "success" });
       } catch (error) {
         if (error instanceof SessionExpiredError) onSessionExpired();
         else {
@@ -309,10 +309,17 @@ function GuideEditor({
           type={notice.type}
         />
       ) : null}
+      {needsReview ? (
+        <Alert
+          title="Changes stay in Drafts until approved. The public guide remains unchanged."
+          type="info"
+        />
+      ) : null}
       <Form disabled={pending} layout="vertical" onFinish={submit}>
         <Card>
           <Form.Item label="Status">
             <Select
+              disabled={version === 0}
               onChange={setStatus}
               options={[
                 { label: "Draft", value: "draft" },
@@ -454,7 +461,7 @@ function GuideEditor({
           )}
           <Space wrap>
             <Button htmlType="submit" loading={pending} type="primary">
-              Save guide
+              {needsReview ? "Submit for review" : "Save guide"}
             </Button>
             <Button
               onClick={() =>

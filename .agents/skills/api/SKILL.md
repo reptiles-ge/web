@@ -171,7 +171,7 @@ wrangler.api.jsonc    Worker config: main src/api/index.ts, D1 binding DB.
 
 Migration `0033` imports the guide articles into D1 with their public paths and four translations. `GET /v1/guides` gives a paged catalog without the article body. `GET /v1/guides/:id` supplies the complete published document. Drafts are available only through the admin API.
 
-The Guides admin uses the existing session, origin and rate-limit guards. A save supplies the current version. Publishing or hiding a guide refreshes the public `guides` cache tag. If the cache refresh fails, the save remains committed and the scheduled content clear retries it. The admin also has a manual cache refresh.
+The Guides admin uses the existing session, origin and rate-limit guards. Saving an unpublished guide keeps it private. Updating a published guide or requesting publication submits a proposal to **Drafts → Guide drafts**. Migration `0034` stores the base and proposed documents. Approval checks that the base version still matches and applies the change atomically. Rejection keeps the prior guide. Approvals refresh the public `guides` cache tag, with the scheduled content clear available for retries.
 
 ## Pagination
 

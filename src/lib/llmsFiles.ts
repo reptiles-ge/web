@@ -6,6 +6,7 @@ import type {
   PublishedGuide,
 } from "@/lib/guideArticlesApi";
 
+import { legacyGuideRoute } from "@/data/guideArticleRoutes";
 import { newsSourceName } from "@/data/news";
 import { regions } from "@/data/regions";
 import { type AnimalGroup } from "@/data/speciesAtlasMeta";
@@ -763,7 +764,8 @@ function localizedNewsUrl(locale: AppLocale, slug: string) {
   return absoluteUrl(withLocalePrefix(locale, `/news/${slug}`));
 }
 
-function localizedPath(locale: AppLocale, path: string) {
+function localizedPath(locale: AppLocale, linkPath: string) {
+  const path = legacyGuideRoute(linkPath) ?? linkPath;
   if (!(path in pathnames)) return withLocalePrefix(locale, path);
   const mapped = pathnames[path as keyof typeof pathnames];
   const template = typeof mapped === "string" ? mapped : mapped[locale];

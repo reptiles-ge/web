@@ -1,6 +1,7 @@
 import type { SpeciesSummary } from "@/data/speciesTypes";
 import type { GuideArticleSummary } from "@/lib/guideArticlesApi";
 
+import { guideArticleRoute } from "@/data/guideArticleRoutes";
 import {
   dedupeGuideLinks,
   getSpeciesGuideLinks,
@@ -23,7 +24,9 @@ export function getSpeciesProfileGuideLinks(
       return [];
     return [
       {
-        href: article.pathname as import("@/data/guideArticlePaths").GuideArticlePath,
+        href: guideArticleRoute(
+          article.pathname as import("@/data/guideArticlePaths").GuideArticlePath,
+        ),
         key: article.messageKey,
         kind: "page",
       },

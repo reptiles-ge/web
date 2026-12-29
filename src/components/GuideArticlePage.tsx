@@ -1,6 +1,6 @@
-import type { ComponentProps, CSSProperties } from "react";
+import type { CSSProperties } from "react";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type {
@@ -8,37 +8,47 @@ import type {
   GuideArticleSection,
 } from "@/data/guideArticles";
 import type { GuideArticleCopy } from "@/data/guideArticleTypes";
+import type { SpeciesSummary } from "@/data/speciesTypes";
 import type {
   GuideArticleSummary,
   PublishedGuide,
 } from "@/lib/guideArticlesApi";
 
-import { ContentAttribution } from "@/components/ContentAttribution";
 import { CoverImage } from "@/components/CoverImage";
-import { GuideArticleContents } from "@/components/GuideArticleContents";
+import {
+  GuideArticleToc,
+  GuideArticleTocDisclosure,
+} from "@/components/GuideArticleToc";
 import { GuideFaqItems } from "@/components/GuideFaqItems";
-import { GuideSources } from "@/components/GuideSources";
+import { GuideReadingProgress } from "@/components/GuideReadingProgress";
+import { GuideShareButton } from "@/components/GuideShareButton";
+import { Logo } from "@/components/Logo";
+import { NewsShareButtons } from "@/components/NewsShareButtons";
 import { PhoneLinkedText } from "@/components/PhoneLinkedText";
-import { SectionNav } from "@/components/SectionNav";
 import { guideArticleSectionAnchor } from "@/data/guideArticles";
 import { Link } from "@/i18n/navigation";
 import { type AppLocale } from "@/i18n/routing";
+import { cn } from "@/lib/cn";
 import { formatContentDate } from "@/lib/formatDate";
 import { GROUP_HUBS } from "@/lib/groupHubs";
 import { guideArticleHref } from "@/lib/guideArticleHref";
+import { guideRelatedSpecies } from "@/lib/guideRelatedSpecies";
+import { GUIDES_INDEX_PATHS } from "@/lib/guidesIndex";
+import { absoluteUrl, localePath } from "@/lib/site";
 import { getSpeciesCatalog } from "@/lib/speciesCatalogApi";
+import { getSpeciesCoverSrc } from "@/lib/speciesContent";
 import { speciesHref } from "@/lib/speciesRoutes";
 import { hasMeaningfulUpdate } from "@/lib/structuredDataDates";
 
-const IMAGE_SIZES = "(max-width: 1023px) 100vw, 1400px";
+export const GUIDE_HERO_SIZES = "(max-width: 1023px) 100vw, 1320px";
 
-const DANGEROUS_ANIMALS_RELATED = new Set([
-  "gyurza-bite",
-  "scorpion-sting",
-  "snake-bite",
-  "tick-bite",
-  "wasp-nest",
-]);
+const BODY_TEXT =
+  "text-[16.5px] leading-[1.7] text-[#2a332d] lg:text-[18px] lg:leading-[1.72] dark:text-(--nw-soft)";
+const SECTION_HEADING =
+  "mb-3.5 font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.012em] lg:mb-4 lg:text-[30px]";
+const WORDS_PER_MINUTE = 150;
+const SPECIES_CARD_LIMIT = 3;
+const PROGRESS_TARGET_ID = "guide-article-body";
 
 type GuideArticlePageProps = {
   article: PublishedGuide;
@@ -47,330 +57,284 @@ type GuideArticlePageProps = {
   related: readonly GuideArticleSummary[];
 };
 
+type GuideTranslations = Awaited<ReturnType<typeof loadGuideTranslations>>;
+
 export async function GuideArticlePage({
   article,
   dates,
   locale,
   related,
 }: GuideArticlePageProps) {
-  const parent = GROUP_HUBS[article.parentHub];
-  const [t, tShared, tParent, tNews, tNav, catalog] = await Promise.all([
-    getTranslations({ locale, namespace: "guideArticle" }),
-    getTranslations({ locale, namespace: "groupHubShared" }),
-    getTranslations({ locale, namespace: parent.messageKey }),
-    getTranslations({ locale, namespace: "news" }),
-    getTranslations({ locale, namespace: "nav" }),
+  const [tr, catalog] = await Promise.all([
+    loadGuideTranslations(locale),
     getSpeciesCatalog(locale),
   ]);
   const copy = article.copy[locale];
-  const parentLabel = tParent("breadcrumbCurrent");
   const sections = copy.sections.map((section, index) => ({
     anchor: guideArticleSectionAnchor(section.heading, locale),
     index,
     section,
   }));
-  const byId = new Map(catalog.map((item) => [item.id, item]));
-  const relatedSpecies = (article.relatedSpeciesIds ?? []).flatMap((id) => {
-    const item = byId.get(id);
-    return item ? [item] : [];
-  });
+  const tocItems = sections.map(({ anchor, section }) => ({
+    id: anchor,
+    label: section.heading,
+  }));
+  const relatedSpecies = guideRelatedSpecies(article, catalog).slice(
+    0,
+    SPECIES_CARD_LIMIT,
+  );
+  const showToc = sections.length > 2;
 
   return (
-    <div className="min-h-screen bg-background">
-      <article className="mx-auto max-w-[1400px] px-6 pt-30 pb-16 sm:pt-33 sm:pb-24 lg:px-10">
-        <nav aria-label={tNav("breadcrumbAria")} className="sr-only">
-          <ol className="flex flex-wrap gap-x-2 gap-y-1">
-            <li>
-              <Link className="hover:text-foreground" href="/">
-                {tShared("breadcrumbHome")}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link className="hover:text-foreground" href={parent.path}>
-                {parentLabel}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-foreground">
-              {copy.title}
-            </li>
-          </ol>
-        </nav>
-        <p className="text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-          <Link
-            className="tap-target transition-colors hover:text-foreground"
-            href={parent.path}
-          >
-            {parentLabel}
-          </Link>
-          <span aria-hidden="true"> · </span>
-          <time dateTime={dates.datePublished}>
-            {tNews("published", {
-              date: formatContentDate(dates.datePublished, locale),
-            })}
-          </time>
-          {hasMeaningfulUpdate(dates.datePublished, dates.dateModified) ? (
-            <>
-              <span aria-hidden="true"> · </span>
-              <time dateTime={dates.dateModified}>
-                {tNews("updated", {
-                  date: formatContentDate(dates.dateModified, locale),
-                })}
-              </time>
-            </>
-          ) : null}
-        </p>
-        <h1 className="mt-5 font-display text-display-lead font-semibold text-foreground">
-          {copy.title}
-        </h1>
-        {copy.intro ? (
-          <p className="mt-6 max-w-3xl text-[17px] leading-[1.75] text-muted-foreground sm:text-[19px]">
-            <PhoneLinkedText>{copy.intro}</PhoneLinkedText>
-          </p>
-        ) : null}
-        {copy.quickActions ? (
-          <GuideQuickActions actions={copy.quickActions} locale={locale} />
-        ) : null}
-        {copy.notice ? (
-          <aside className="mt-6 max-w-3xl rounded-card border-l-4 border-primary bg-card px-5 py-4 text-[15px] leading-[1.7] text-foreground sm:text-[16px]">
-            <PhoneLinkedText>{copy.notice}</PhoneLinkedText>
-          </aside>
-        ) : null}
-        {copy.quickSteps ? (
-          <section
-            aria-labelledby={`${article.id}-quick-steps`}
-            className="mt-8 max-w-3xl"
-          >
-            <h2
-              className="font-display text-xl font-semibold text-foreground"
-              id={`${article.id}-quick-steps`}
-            >
-              {copy.quickSteps.heading}
-            </h2>
-            <ol className="mt-3 list-decimal space-y-2 pl-6 text-[15px] leading-relaxed text-muted-foreground sm:text-[16px]">
-              {copy.quickSteps.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ol>
-          </section>
-        ) : null}
-        <figure
-          className="mt-8 sm:mt-10"
-          style={
-            article.heroPosition
-              ? ({ "--hero-position": article.heroPosition } as CSSProperties)
-              : undefined
-          }
-        >
-          <CoverImage
-            alt={article.hero.alt[locale]}
-            className="h-auto w-full rounded-card max-sm:max-h-[calc((100vw-3rem)*0.5625)] max-sm:object-cover lg:h-[clamp(360px,55vh,520px)] lg:object-cover lg:object-(--hero-position,50%_50%)"
-            fill={false}
-            priority
-            sizes={IMAGE_SIZES}
-            src={article.hero.src}
-          />
-          <GuideImageCredit image={article.hero} locale={locale} />
-        </figure>
-
-        <GuideArticleSectionNav
-          items={sections.map(({ anchor, section }) => ({
-            id: anchor,
-            label: section.heading,
-          }))}
-          label={t("contents")}
+    <div className="editorial-page min-h-screen bg-background text-(--nw-ink)">
+      <GuideReadingProgress targetId={PROGRESS_TARGET_ID} />
+      <article>
+        <GuideArticleHeader
+          article={article}
+          dates={dates}
+          locale={locale}
+          tr={tr}
         />
 
-        {sections.length > 2 ? (
-          <GuideArticleContents
-            countLabel={t("contentsCount", { count: sections.length })}
-            headingId={`${article.id}-contents`}
-            items={sections.map(({ anchor, index, section }) => ({
-              anchor,
-              label: section.heading,
-            }))}
-            label={t("contents")}
-          />
-        ) : null}
+        <div className="mx-auto max-w-[1440px] px-5 pt-4 lg:px-[60px] xl:pt-14">
+          <div className="xl:grid xl:grid-cols-[240px_minmax(0,700px)_280px] xl:items-start xl:justify-between xl:gap-10">
+            <aside className="sticky top-[100px] hidden xl:block">
+              {showToc ? (
+                <GuideArticleToc
+                  heading={tr.t("contents")}
+                  items={tocItems}
+                  navLabel={tr.t("contents")}
+                />
+              ) : null}
+            </aside>
 
-        <div className="mt-10 space-y-14 sm:mt-16">
-          {sections.map(({ anchor, index, section }) => (
-            <GuideArticleSectionView
-              anchor={anchor}
-              article={article}
-              index={index}
-              key={anchor}
-              locale={locale}
-              section={section}
-            />
-          ))}
+            <div className="mx-auto max-w-[700px] xl:mx-0">
+              <div className="space-y-2 xl:hidden">
+                <GuideEmergencyCard tr={tr} variant="inline" />
+                {showToc ? (
+                  <GuideArticleTocDisclosure
+                    items={tocItems}
+                    navLabel={tr.t("contents")}
+                    summary={`${tr.t("contents")} · ${tr.t("contentsCount", { count: sections.length })}`}
+                  />
+                ) : null}
+              </div>
+
+              <GuideArticleBody
+                article={article}
+                locale={locale}
+                relatedSpecies={relatedSpecies}
+                sections={sections}
+                tr={tr}
+              />
+            </div>
+
+            <aside className="sticky top-[100px] hidden flex-col gap-3 xl:flex">
+              <GuideEmergencyCard tr={tr} variant="stacked" />
+              <GuideSpeciesCards
+                label={tr.t("speciesProfile")}
+                locale={locale}
+                species={relatedSpecies}
+              />
+            </aside>
+          </div>
         </div>
 
-        <aside
-          aria-labelledby={`${article.id}-summary`}
-          className="mt-16 rounded-card border border-border bg-card p-6 sm:p-8"
-        >
-          <h2
-            className="text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase"
-            id={`${article.id}-summary`}
-          >
-            {t("summary")}
-          </h2>
-          <p className="mt-4 border-l-4 border-primary pl-5 text-[17px] leading-[1.75] text-foreground">
-            <PhoneLinkedText>{copy.summary}</PhoneLinkedText>
-          </p>
-        </aside>
-
-        {copy.faq.length > 0 ? (
-          <section className="mt-16 border-t border-border pt-10">
-            <h2 className="font-display text-display-card font-semibold text-foreground">
-              {t("faq")}
-            </h2>
-            <GuideFaqItems id={article.id} items={copy.faq} />
-          </section>
-        ) : null}
-
-        <GuideArticleRelated
-          articleId={article.id}
-          dangerousAnimalsLabel={tShared("cluster.dangerousAnimals.title")}
-          hubLabel={tShared(`hubs.${article.parentHub}`)}
-          locale={locale}
-          parentHref={parent.path}
-          related={related}
-          relatedLabel={t("related")}
-          relatedSpecies={relatedSpecies}
-          relatedSpeciesLabel={t("relatedSpecies")}
-        />
-
-        <GuideSources
-          heading={t("sources")}
-          locale={locale}
-          sources={article.sources}
-        />
+        <GuideRelatedGuides locale={locale} related={related} tr={tr} />
       </article>
-      <ContentAttribution
-        locale={locale}
-        publishedAt={dates.datePublished}
-        sourcesHref="#sources"
-        updatedAt={dates.dateModified}
-      />
     </div>
   );
 }
 
-function GuideArticleRelated({
-  articleId,
-  dangerousAnimalsLabel,
-  hubLabel,
+function GuideArticleBody({
+  article,
   locale,
-  parentHref,
-  related,
-  relatedLabel,
   relatedSpecies,
-  relatedSpeciesLabel,
+  sections,
+  tr,
 }: {
-  articleId: string;
-  dangerousAnimalsLabel: string;
-  hubLabel: string;
+  article: PublishedGuide;
   locale: AppLocale;
-  parentHref: ComponentProps<typeof Link>["href"];
-  related: readonly GuideArticleSummary[];
-  relatedLabel: string;
-  relatedSpecies: ReadonlyArray<{
-    commonName: string;
-    id: string;
-    scientificName: string;
-  }>;
-  relatedSpeciesLabel: string;
+  relatedSpecies: readonly SpeciesSummary[];
+  sections: readonly {
+    anchor: string;
+    index: number;
+    section: GuideArticleSection;
+  }[];
+  tr: GuideTranslations;
 }) {
+  const copy = article.copy[locale];
+
   return (
-    <section className="mt-16 border-t border-border pt-10">
-      <h2 className="font-display text-display-card font-semibold text-foreground">
-        {relatedLabel}
-      </h2>
-      <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {related.map((item) => (
-          <li className="flex" key={item.id}>
-            <Link
-              className="group flex w-full flex-col justify-between gap-6 rounded-card border border-border bg-card p-6 transition-colors hover:bg-background"
-              href={guideArticleHref(item)}
-            >
-              <span className="font-display text-[18px] font-semibold text-foreground transition-colors group-hover:text-primary">
-                {item.copy[locale].title}
-              </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 text-muted-foreground"
-              />
-            </Link>
-          </li>
-        ))}
-        <li className="flex">
-          <Link
-            className="group flex w-full flex-col justify-between gap-6 rounded-card border border-border bg-card p-6 transition-colors hover:bg-background"
-            href={parentHref}
-          >
-            <span className="font-display text-[18px] font-semibold text-foreground transition-colors group-hover:text-primary">
-              {hubLabel}
-            </span>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="size-4 text-muted-foreground"
-            />
-          </Link>
-        </li>
-        {DANGEROUS_ANIMALS_RELATED.has(articleId) ? (
-          <li className="flex">
-            <Link
-              className="group flex w-full flex-col justify-between gap-6 rounded-card border border-border bg-card p-6 transition-colors hover:bg-background"
-              href="/dangerous-animals"
-            >
-              <span className="font-display text-[18px] font-semibold text-foreground transition-colors group-hover:text-primary">
-                {dangerousAnimalsLabel}
-              </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 text-muted-foreground"
-              />
-            </Link>
-          </li>
-        ) : null}
-      </ul>
-      {relatedSpecies.length > 0 ? (
-        <>
-          <h3 className="mt-10 text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-            {relatedSpeciesLabel}
-          </h3>
-          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px]">
-            {relatedSpecies.map((item) => (
-              <li key={item.id}>
-                <Link
-                  className="text-foreground/80 underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary/40"
-                  href={speciesHref(item, locale)}
-                >
-                  {item.commonName}{" "}
-                  <i className="text-muted-foreground">{item.scientificName}</i>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </>
+    <div
+      className="pt-[26px] pb-10 xl:py-0 [&_p_a]:font-semibold [&_p_a]:text-(--nw-ink) [&_p_a]:decoration-(--nw-accent)/45 [&_p_a]:decoration-2 [&_p_a]:underline-offset-4 [&_p_a:hover]:text-(--nw-accent) [&_p_a:hover]:decoration-(--nw-accent)"
+      id={PROGRESS_TARGET_ID}
+    >
+      <GuideArticleLead article={article} locale={locale} />
+
+      {sections.map(({ anchor, index, section }) => (
+        <GuideArticleSectionView
+          anchor={anchor}
+          article={article}
+          index={index}
+          key={anchor}
+          locale={locale}
+          section={section}
+        />
+      ))}
+
+      <aside
+        aria-labelledby={`${article.id}-summary`}
+        className="mt-10 rounded-[22px] bg-(--nw-card) p-5 lg:mt-11 lg:p-6"
+      >
+        <h2
+          className="text-[11px] font-semibold tracking-[0.16em] text-(--nw-muted) uppercase"
+          id={`${article.id}-summary`}
+        >
+          {tr.t("summary")}
+        </h2>
+        <p className="mt-3 text-[16.5px] leading-[1.65] text-(--nw-ink) lg:text-[17px]">
+          <PhoneLinkedText>{copy.summary}</PhoneLinkedText>
+        </p>
+      </aside>
+
+      {copy.faq.length > 0 ? (
+        <section className="pt-10 lg:pt-11">
+          <h2 className="mb-3 font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.012em] lg:mb-4 lg:text-[30px]">
+            {tr.t("faq")}
+          </h2>
+          <GuideFaqItems id={article.id} items={copy.faq} />
+        </section>
       ) : null}
-    </section>
+
+      <GuideSources article={article} locale={locale} tr={tr} />
+
+      {relatedSpecies.length > 0 ? (
+        <div className="mt-8 space-y-3 xl:hidden">
+          <GuideSpeciesCards
+            label={tr.t("speciesProfile")}
+            locale={locale}
+            species={relatedSpecies}
+          />
+        </div>
+      ) : null}
+    </div>
   );
 }
 
-function GuideArticleSectionNav({
-  items,
-  label,
-}: {
-  items: Array<{ id: string; label: string }>;
-  label: string;
-}) {
-  if (items.length <= 2) return null;
+function GuideArticleHeader({
+  article,
+  dates,
+  locale,
+  tr,
+}: Omit<GuideArticlePageProps, "related"> & { tr: GuideTranslations }) {
+  const copy = article.copy[locale];
+  const updated = hasMeaningfulUpdate(dates.datePublished, dates.dateModified);
+  const shownDate = updated ? dates.dateModified : dates.datePublished;
+  const formattedDate = formatContentDate(shownDate, locale);
+  const readMinutes = guideReadMinutes(copy);
 
-  return <SectionNav ariaLabel={label} floating items={items} />;
+  return (
+    <header className="mx-auto max-w-[1440px] px-5 pt-[104px] lg:px-[60px] lg:pt-32">
+      <nav aria-label={tr.tNav("breadcrumbAria")} className="sr-only">
+        <ol>
+          <li>
+            <Link href="/">{tr.tShared("breadcrumbHome")}</Link>
+          </li>
+          <li>
+            <Link href={GUIDES_INDEX_PATHS.all}>
+              {tr.tIndex("breadcrumbGuides")}
+            </Link>
+          </li>
+          <li aria-current="page">{copy.title}</li>
+        </ol>
+      </nav>
+      <Link className="sr-only" href={GUIDES_INDEX_PATHS.all}>
+        {tr.tIndex("breadcrumbGuides")}
+      </Link>
+      <div className="lg:mx-auto lg:max-w-[920px] lg:text-center">
+        <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-(--nw-muted) lg:justify-center lg:gap-2.5 lg:text-[13.5px]">
+          <Link
+            className="inline-flex h-[26px] items-center rounded-full bg-(--nw-surface) px-2.5 text-[12px] font-semibold text-(--nw-accent) lg:h-7 lg:px-3 lg:text-[12.5px]"
+            href={GROUP_HUBS[article.parentHub].path}
+          >
+            {tr.tNav(article.parentHub)}
+          </Link>
+          <time dateTime={shownDate}>
+            {updated
+              ? tr.tNews("updated", { date: formattedDate })
+              : formattedDate}
+          </time>
+          <span
+            aria-hidden="true"
+            className="size-[3px] rounded-full bg-(--nw-sep)"
+          />
+          <span className="lg:hidden">
+            {tr.tNews("readTimeShort", { minutes: readMinutes })}
+          </span>
+          <span className="hidden lg:inline">
+            {tr.tNews("readTime", { minutes: readMinutes })}
+          </span>
+        </div>
+        <h1 className="mt-3.5 font-display text-[34px] leading-[1.12] font-semibold tracking-[-0.02em] text-balance lg:mt-[22px] lg:text-[60px] lg:leading-[1.06] lg:tracking-[-0.028em]">
+          {copy.title}
+        </h1>
+        <GuideAuthorRow article={article} locale={locale} tr={tr} />
+      </div>
+      <figure
+        className="-mx-5 mt-5 lg:mx-0 lg:mt-10"
+        style={heroPositionStyle(article.heroPosition)}
+      >
+        <span className="relative block h-[260px] overflow-hidden bg-(--nw-cover) lg:h-[600px] lg:rounded-[36px]">
+          <CoverImage
+            alt={article.hero.alt[locale]}
+            className="object-cover object-(--hero-position,50%_20%) lg:object-(--hero-position,50%_12%)"
+            priority
+            sizes={GUIDE_HERO_SIZES}
+            src={article.hero.src}
+          />
+        </span>
+        <GuideImageCredit image={article.hero} locale={locale} />
+      </figure>
+    </header>
+  );
+}
+
+function GuideArticleLead({
+  article,
+  locale,
+}: {
+  article: PublishedGuide;
+  locale: AppLocale;
+}) {
+  const copy = article.copy[locale];
+  const quickStepsId = `${article.id}-quick-steps`;
+
+  return (
+    <>
+      {copy.intro ? (
+        <p className="mb-4 text-[18px] leading-[1.6] font-medium text-(--nw-ink) lg:mb-5 lg:text-[21px] lg:leading-[1.62]">
+          <PhoneLinkedText>{copy.intro}</PhoneLinkedText>
+        </p>
+      ) : null}
+      {copy.notice ? (
+        <p className={cn(BODY_TEXT, "mb-[18px] lg:mb-5")}>
+          <PhoneLinkedText>{copy.notice}</PhoneLinkedText>
+        </p>
+      ) : null}
+      {copy.quickActions ? (
+        <GuideQuickActions actions={copy.quickActions} locale={locale} />
+      ) : null}
+      {copy.quickSteps ? (
+        <section aria-labelledby={quickStepsId} className="pt-8 lg:pt-9">
+          <h2 className={SECTION_HEADING} id={quickStepsId}>
+            {copy.quickSteps.heading}
+          </h2>
+          <NumberedSteps items={copy.quickSteps.items} />
+        </section>
+      ) : null}
+    </>
+  );
 }
 
 function GuideArticleSectionView({
@@ -387,83 +351,202 @@ function GuideArticleSectionView({
   section: GuideArticleSection;
 }) {
   const image = section.image ? article.images?.[section.image] : undefined;
-  const ListTag = section.list?.ordered ? "ol" : "ul";
 
   return (
-    <section aria-labelledby={anchor}>
+    <section aria-labelledby={anchor} className="pt-8 lg:pt-9">
+      <span
+        aria-hidden="true"
+        className="mb-2 block font-display text-[12.5px] leading-[1.2] font-bold text-(--nw-accent) tabular-nums"
+        data-markdown-skip=""
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
       <h2
-        className="scroll-mt-40 font-display text-display-card font-semibold text-foreground"
+        className="mb-3.5 scroll-mt-[136px] font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.012em] lg:mb-4 lg:text-[30px]"
         id={anchor}
       >
         {section.heading}
       </h2>
-      <div className="mt-5 space-y-4 text-[16px] leading-[1.8] text-muted-foreground sm:text-[17px]">
-        {section.paragraphs.map((paragraph, paragraphIndex) => (
-          <p key={paragraph}>
-            <PhoneLinkedText>{paragraph}</PhoneLinkedText>
-          </p>
-        ))}
-        {section.list ? (
-          <ListTag
-            className={
-              section.list.ordered
-                ? "list-decimal space-y-2 pl-6"
-                : "list-disc space-y-2 pl-6"
-            }
-          >
-            {section.list.items.map((item, itemIndex) => (
-              <li key={item}>
+      {section.paragraphs.map((paragraph) => (
+        <p className={cn(BODY_TEXT, "mb-[18px] lg:mb-5")} key={paragraph}>
+          <PhoneLinkedText>{paragraph}</PhoneLinkedText>
+        </p>
+      ))}
+      {section.list ? (
+        section.list.ordered ? (
+          <NumberedSteps items={section.list.items} />
+        ) : (
+          <ul className="mb-6 list-disc pl-[22px] text-[16.5px] leading-[1.65] text-[#2a332d] lg:text-[18px] dark:text-(--nw-soft)">
+            {section.list.items.map((item) => (
+              <li className="mb-2.5 pl-1.5" key={item}>
                 <PhoneLinkedText>{item}</PhoneLinkedText>
               </li>
             ))}
-          </ListTag>
-        ) : null}
-        {section.table ? (
-          <div className="overflow-x-auto rounded-card border border-border">
-            <table
-              className={`w-full border-collapse text-left text-sm ${section.table.headers.length === 3 ? "min-w-[620px]" : ""}`}
-            >
-              <thead className="bg-card text-foreground">
-                <tr>
-                  {section.table.headers.map((header) => (
-                    <th
-                      className="px-4 py-3 font-semibold"
-                      key={header}
-                      scope="col"
+          </ul>
+        )
+      ) : null}
+      {section.table ? (
+        <div className="mb-6 overflow-x-auto">
+          <table
+            className={cn(
+              "w-full border-collapse text-left",
+              section.table.headers.length === 3 && "min-w-[560px]",
+            )}
+          >
+            <thead>
+              <tr>
+                {section.table.headers.map((header) => (
+                  <th
+                    className="border-b border-(--nw-line) py-3 pr-4 text-[15px] leading-normal font-semibold"
+                    key={header}
+                    scope="col"
+                  >
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, cellIndex) => (
+                    <td
+                      className="border-b border-(--nw-line) py-3 pr-4 align-top text-[15px] leading-normal"
+                      key={cellIndex}
                     >
-                      {header}
-                    </th>
+                      <PhoneLinkedText>{cell}</PhoneLinkedText>
+                    </td>
                   ))}
                 </tr>
-              </thead>
-              <tbody>
-                {section.table.rows.map((row) => (
-                  <tr className="border-t border-border" key={row[0]}>
-                    {row.map((cell, cellIndex) => (
-                      <td className="px-4 py-3 align-top" key={cellIndex}>
-                        <PhoneLinkedText>{cell}</PhoneLinkedText>
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : null}
-      </div>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
       {image ? (
-        <figure className="mt-7">
-          <CoverImage
-            alt={image.alt[locale]}
-            className="h-auto w-full rounded-card"
-            fill={false}
-            sizes={IMAGE_SIZES}
-            src={image.src}
-          />
+        <figure className="mt-1 mb-2">
+          <span className="relative block h-[200px] overflow-hidden rounded-[22px] bg-(--nw-rule) lg:h-[400px]">
+            <CoverImage
+              alt={image.alt[locale]}
+              className="object-cover object-[50%_40%]"
+              defer
+              sizes="(max-width: 1023px) calc(100vw - 40px), 700px"
+              src={image.src}
+            />
+          </span>
           <GuideImageCredit image={image} locale={locale} />
         </figure>
       ) : null}
     </section>
+  );
+}
+
+function GuideAuthorRow({
+  article,
+  locale,
+  tr,
+}: {
+  article: PublishedGuide;
+  locale: AppLocale;
+  tr: GuideTranslations;
+}) {
+  const url = absoluteUrl(localePath(locale, guideArticleHref(article)));
+  const hasSources = article.sources.length > 0;
+
+  return (
+    <div className="mt-[18px] flex items-center gap-2.5 lg:mt-[26px] lg:justify-center lg:gap-3.5">
+      <span className="inline-flex items-center gap-2.5 text-[13px] lg:text-[14px]">
+        <Logo alt="" size={32} />
+        <b className="font-semibold">{tr.t("editorial")}</b>
+      </span>
+      {hasSources ? (
+        <>
+          <span
+            aria-hidden="true"
+            className="text-[13px] text-(--nw-muted) lg:hidden"
+          >
+            ·
+          </span>
+          <span
+            aria-hidden="true"
+            className="hidden h-[22px] w-px bg-(--nw-rule) lg:block"
+          />
+          <a
+            className="inline-flex flex-1 items-center gap-1.5 text-[13px] font-medium text-(--nw-accent) lg:flex-none lg:text-[14px]"
+            href="#sources"
+          >
+            <FileText
+              aria-hidden="true"
+              className="hidden size-[15px] lg:block"
+              strokeWidth={1.75}
+            />
+            {tr.tNews("sourceCount", { count: article.sources.length })}
+          </a>
+        </>
+      ) : (
+        <span className="flex-1 lg:hidden" />
+      )}
+      <span
+        aria-hidden="true"
+        className="hidden h-[22px] w-px bg-(--nw-rule) lg:block"
+      />
+      <span className="hidden lg:inline-flex">
+        <NewsShareButtons
+          copiedLabel={tr.tNews("linkCopied")}
+          copyLabel={tr.tNews("copyLink")}
+          facebookLabel={tr.tNews("shareFacebook")}
+          url={url}
+        />
+      </span>
+      <span className="lg:hidden">
+        <GuideShareButton
+          copiedLabel={tr.tNews("linkCopied")}
+          label={tr.t("share")}
+          title={article.copy[locale].title}
+          url={url}
+        />
+      </span>
+    </div>
+  );
+}
+
+function GuideEmergencyCard({
+  tr,
+  variant,
+}: {
+  tr: GuideTranslations;
+  variant: "inline" | "stacked";
+}) {
+  const inline = variant === "inline";
+  return (
+    <div
+      className={
+        inline
+          ? "flex items-center justify-between gap-4 rounded-[20px] bg-(--nw-card) px-[18px] py-4"
+          : "rounded-[24px] bg-(--nw-card) p-[22px]"
+      }
+    >
+      <p
+        className={
+          inline
+            ? "text-[14px] leading-[1.55] text-(--nw-soft)"
+            : "mb-3.5 text-[14.5px] leading-[1.55] text-(--nw-soft)"
+        }
+      >
+        {tr.tIndex("emergencyQuestion")}{" "}
+        <b className="font-semibold text-(--nw-ink)">
+          {tr.tIndex("emergencyAction")}
+        </b>
+      </p>
+      <a
+        aria-label={tr.tIndex("emergencyCall")}
+        className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-destructive pr-4 pl-[13px] text-[15px] font-semibold tracking-[0.02em] text-white transition-[filter] hover:brightness-110"
+        href="tel:112"
+      >
+        <Phone aria-hidden="true" className="size-[15px]" strokeWidth={2} />
+        112
+      </a>
+    </div>
   );
 }
 
@@ -476,7 +559,7 @@ function GuideImageCredit({
 }) {
   if (!image.credit) return null;
   return (
-    <figcaption className="mt-3 text-right text-[12px] text-muted-foreground">
+    <figcaption className="mt-2 px-5 text-right text-[12px] text-(--nw-muted) lg:px-0">
       {image.creditUrl ? (
         <a href={image.creditUrl} rel="noopener noreferrer" target="_blank">
           {image.credit[locale]}
@@ -504,15 +587,15 @@ function GuideQuickActions({
   locale: AppLocale;
 }) {
   return (
-    <aside className="mt-5 rounded-card border border-border bg-card p-4 sm:p-6">
-      <h2 className="font-display text-[17px] font-semibold text-foreground sm:text-[19px]">
+    <aside className="mb-2 rounded-[22px] bg-(--nw-card) p-5 lg:p-6">
+      <h2 className="font-display text-[17px] font-semibold lg:text-[19px]">
         {actions.heading}
       </h2>
       {actions.links ? (
-        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[14px]">
           {actions.links.map((link) => (
             <a
-              className="font-semibold text-primary underline underline-offset-4"
+              className="font-semibold text-(--nw-accent) underline decoration-2 underline-offset-4"
               href={`#${guideArticleSectionAnchor(link.heading, locale)}`}
               key={link.heading}
             >
@@ -521,14 +604,256 @@ function GuideQuickActions({
           ))}
         </div>
       ) : null}
-      <ol className="mt-2 grid gap-x-8 gap-y-1 pl-5 text-[14px] leading-snug text-foreground/85 marker:font-semibold marker:text-primary sm:grid-cols-2 sm:gap-y-2 sm:text-[15px]">
-        {actions.items.map((item) => (
-          <li key={item}>{item}</li>
+      <ol className="mt-3">
+        {actions.items.map((item, index) => (
+          <li
+            className="flex items-start gap-3.5 border-t border-(--nw-line-soft) py-3 text-[15px] leading-[1.55] first:border-t-0 lg:text-[16px]"
+            key={item}
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex size-[30px] shrink-0 items-center justify-center rounded-[10px] bg-(--nw-surface) text-[13px] font-bold text-(--nw-accent)"
+            >
+              {index + 1}
+            </span>
+            <span className="pt-0.5">{item}</span>
+          </li>
         ))}
       </ol>
-      <p className="mt-3 border-l-4 border-primary pl-3 text-sm font-semibold text-foreground">
+      <p className="mt-2 border-l-4 border-(--nw-accent) pl-3 text-[14px] font-semibold">
         {actions.warning}
       </p>
     </aside>
+  );
+}
+
+function guideReadMinutes(copy: GuideArticleCopy) {
+  const texts: string[] = [copy.title, copy.intro ?? "", copy.summary];
+  for (const section of copy.sections) {
+    texts.push(section.heading, ...section.paragraphs);
+    if (section.list) texts.push(...section.list.items);
+    if (section.table) texts.push(...section.table.rows.flat());
+  }
+  for (const item of copy.faq) texts.push(item.question, item.answer);
+  const words = texts.join(" ").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
+function GuideRelatedGuides({
+  locale,
+  related,
+  tr,
+}: {
+  locale: AppLocale;
+  related: readonly GuideArticleSummary[];
+  tr: GuideTranslations;
+}) {
+  if (related.length === 0) return null;
+  return (
+    <section className="mx-auto max-w-[1440px] px-5 pt-4 pb-14 lg:px-[60px] lg:py-[88px]">
+      <div className="flex items-end justify-between gap-4">
+        <h2 className="font-display text-[26px] leading-[1.1] font-semibold tracking-[-0.015em] lg:text-[36px]">
+          {tr.t("otherGuides")}
+        </h2>
+        <Link
+          className="inline-flex shrink-0 items-center gap-2 text-[14px] font-semibold hover:text-(--nw-accent)"
+          href={GUIDES_INDEX_PATHS.all}
+        >
+          {tr.tIndex("all.chip")}
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 text-(--nw-muted)"
+            strokeWidth={1.75}
+          />
+        </Link>
+      </div>
+      <ul className="mt-6 grid gap-3 lg:mt-7 lg:grid-cols-2 lg:gap-4">
+        {related.map((item) => (
+          <li key={item.id}>
+            <Link
+              className="group grid grid-cols-[112px_minmax(0,1fr)] items-center gap-4 rounded-[24px] bg-(--nw-card) p-3 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-[22px] lg:rounded-[28px] lg:p-3.5"
+              href={guideArticleHref(item)}
+            >
+              <span
+                className="relative block aspect-4/3 overflow-hidden rounded-[16px] bg-(--nw-cover) lg:rounded-[20px]"
+                style={heroPositionStyle(item.heroPosition)}
+              >
+                <CoverImage
+                  alt={item.hero.alt[locale]}
+                  className="object-cover object-(--hero-position,50%_50%) transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
+                  defer
+                  sizes="(max-width: 1023px) 112px, 220px"
+                  src={item.hero.src}
+                />
+              </span>
+              <span className="flex flex-col gap-1.5 pr-2.5 lg:gap-2.5">
+                <span className="text-[12px] font-semibold text-(--nw-accent) lg:text-[12.5px]">
+                  {tr.tNav(item.parentHub)}
+                </span>
+                <span className="font-display text-[16.5px] leading-[1.3] font-semibold group-hover:text-(--nw-accent) lg:text-[20px]">
+                  {item.copy[locale].title}
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function GuideSources({
+  article,
+  locale,
+  tr,
+}: {
+  article: PublishedGuide;
+  locale: AppLocale;
+  tr: GuideTranslations;
+}) {
+  if (article.sources.length === 0) return null;
+  return (
+    <aside
+      className="mt-8 border-t-2 border-(--nw-ink) pt-6 lg:mt-9"
+      id="sources"
+    >
+      <h2 className="font-display text-[22px] font-semibold lg:text-[26px]">
+        {tr.t("sources")}
+      </h2>
+      <ol className="mt-3">
+        {article.sources.map((source, index) => (
+          <li
+            className="border-t border-(--nw-line) first:border-t-0"
+            key={source.url}
+          >
+            <a
+              className="group grid grid-cols-[32px_minmax(0,1fr)_auto] items-start gap-3 py-3"
+              href={source.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span className="pt-0.5 text-[13px] font-bold text-(--nw-muted) tabular-nums">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="text-[15px] leading-normal">
+                <span className="group-hover:text-(--nw-accent)">
+                  {source.name}
+                </span>
+                <span className="mt-1 block text-[13.5px] leading-normal text-(--nw-muted)">
+                  {source.supports[locale]}
+                </span>
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="mt-0.5 size-4 text-(--nw-sep)"
+                strokeWidth={1.75}
+              />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </aside>
+  );
+}
+
+function GuideSpeciesCards({
+  label,
+  locale,
+  species,
+}: {
+  label: string;
+  locale: AppLocale;
+  species: readonly SpeciesSummary[];
+}) {
+  return species.map((item) => (
+    <SpeciesCard
+      cover={getSpeciesCoverSrc(item) ?? null}
+      href={speciesHref(item, locale)}
+      key={item.id}
+      label={label}
+      name={item.commonName}
+    />
+  ));
+}
+
+function heroPositionStyle(position: string | undefined) {
+  return position
+    ? ({ "--hero-position": position } as CSSProperties)
+    : undefined;
+}
+
+async function loadGuideTranslations(locale: AppLocale) {
+  const [t, tShared, tNews, tNav, tIndex] = await Promise.all([
+    getTranslations({ locale, namespace: "guideArticle" }),
+    getTranslations({ locale, namespace: "groupHubShared" }),
+    getTranslations({ locale, namespace: "news" }),
+    getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "guidesIndex" }),
+  ]);
+  return { t, tIndex, tNav, tNews, tShared };
+}
+
+function NumberedSteps({ items }: { items: readonly string[] }) {
+  return (
+    <ol className="mt-1 mb-6 rounded-[22px] bg-(--nw-card) px-5 py-2 shadow-[0_1px_2px_rgba(14,20,17,0.04)] lg:px-6">
+      {items.map((item, index) => (
+        <li
+          className="flex items-start gap-3.5 border-t border-(--nw-line-soft) py-3.5 text-[15.5px] leading-[1.55] first:border-t-0 lg:text-[16.5px]"
+          key={item}
+        >
+          <span
+            aria-hidden="true"
+            className="inline-flex size-[30px] shrink-0 items-center justify-center rounded-[10px] bg-(--nw-surface) text-[13px] font-bold text-(--nw-accent)"
+          >
+            {index + 1}
+          </span>
+          <span className="pt-0.5">
+            <PhoneLinkedText>{item}</PhoneLinkedText>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function SpeciesCard({
+  cover,
+  href,
+  label,
+  name,
+}: {
+  cover: null | string;
+  href: ReturnType<typeof speciesHref>;
+  label: string;
+  name: string;
+}) {
+  return (
+    <Link
+      className="group flex items-center gap-3 rounded-[20px] bg-(--nw-card) py-2.5 pr-3.5 pl-2.5"
+      href={href}
+    >
+      <span className="relative block size-[52px] shrink-0 overflow-hidden rounded-[14px] bg-(--nw-cover)">
+        {cover ? (
+          <CoverImage
+            alt=""
+            className="object-cover"
+            defer
+            sizes="52px"
+            src={cover}
+          />
+        ) : null}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-semibold group-hover:text-(--nw-accent)">
+          {name}
+        </span>
+        <span className="block text-[12.5px] text-(--nw-muted)">{label}</span>
+      </span>
+      <ArrowRight
+        aria-hidden="true"
+        className="size-4 shrink-0 text-(--nw-muted)"
+        strokeWidth={1.75}
+      />
+    </Link>
   );
 }

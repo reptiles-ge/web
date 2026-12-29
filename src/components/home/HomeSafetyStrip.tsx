@@ -30,14 +30,14 @@ export async function HomeSafetyStrip({ locale }: { locale: AppLocale }) {
         >
           <Link
             className="inline-flex min-h-11 shrink-0 items-center gap-1.5 hover:text-white"
-            href="/snakes/gvelis-nakbeni"
+            href="/guides/gvelis-nakbeni"
           >
             {t("snakeBite")}
             <ArrowUpRight aria-hidden="true" className="size-3.5" />
           </Link>
           <Link
             className="inline-flex min-h-11 shrink-0 items-center gap-1.5 hover:text-white"
-            href="/scorpions/morielis-nakbeni"
+            href="/guides/morielis-nakbeni"
           >
             {t("scorpionSting")}
             <ArrowUpRight aria-hidden="true" className="size-3.5" />

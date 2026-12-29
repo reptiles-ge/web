@@ -6,7 +6,7 @@ import { adminSessionHeaders } from "../testing/adminSession";
 import { createTestDatabase } from "../testing/sqliteDatabase";
 
 describe("/v1/admin/guides", () => {
-  it("creates a draft, publishes, edits and hides it with version checks", async () => {
+  it("creates a draft and requires review to publish it", async () => {
     const { db, sqlite } = createTestDatabase();
     const siteFetch = vi.fn(async () => new Response(null, { status: 204 }));
     const env = {
@@ -69,23 +69,12 @@ describe("/v1/admin/guides", () => {
     expect(
       (await app.request(`${admin}/${id}`, { headers: session }, env)).status,
     ).toBe(200);
-    expect((await post(1, "published")).status).toBe(200);
-    expect((await post(1, "published")).status).toBe(409);
-    const edited = {
-      ...article,
-      copy: {
-        ...article.copy,
-        ka: { ...article.copy.ka, title: "განახლებული გიდი" },
-      },
-    };
-    expect((await post(2, "published", edited)).status).toBe(200);
-    const live = await app.request(publicDetail, {}, env);
+    const review = await post(1, "published");
+    expect(review.status).toBe(200);
     expect(
-      ((await live.json()) as { data: { copy: { ka: { title: string } } } })
-        .data.copy.ka.title,
-    ).toBe("განახლებული გიდი");
-    expect((await post(3, "draft", edited)).status).toBe(200);
+      ((await review.json()) as { data: { draftId: string } }).data.draftId,
+    ).toBeTruthy();
     expect((await app.request(publicDetail, {}, env)).status).toBe(404);
-    expect(siteFetch).toHaveBeenCalledTimes(3);
+    expect(siteFetch).not.toHaveBeenCalled();
   });
 });
