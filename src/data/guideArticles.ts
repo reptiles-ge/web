@@ -6,6 +6,7 @@ import type { GroupHubId } from "@/lib/groupHubs";
 import { ANTS_IN_HOUSE } from "@/content/guides/antsInHouse";
 import { BAT_IN_HOUSE } from "@/content/guides/batInHouse";
 import { BED_BUGS_AT_HOME } from "@/content/guides/bedBugsAtHome";
+import { CARP_FISHING } from "@/content/guides/carpFishing";
 import { CLOTHES_MOTH } from "@/content/guides/clothesMoth";
 import { COCKROACHES_IN_HOUSE } from "@/content/guides/cockroachesInHouse";
 import { FISHING_CALENDAR } from "@/content/guides/fishingCalendar";
@@ -55,6 +56,7 @@ const GUIDE_ARTICLES: readonly GuideArticle[] = [
   GYURZA_BITE,
   TICK_BITE,
   VENOMOUS_FISH,
+  CARP_FISHING,
   FISHING_CALENDAR,
   FISHING_RULES,
 ];
