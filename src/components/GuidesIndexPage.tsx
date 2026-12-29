@@ -33,7 +33,14 @@ export async function GuidesIndexPage({ guides, locale, view }: Props) {
   const hero = GUIDES_INDEX_HEROES[view];
   const isAll = view === "all";
   const list = guidesForView(guides, view);
-  const lineBreak = { br: () => <br /> };
+  const lineBreak = {
+    br: () => (
+      <>
+        {" "}
+        <br />
+      </>
+    ),
+  };
 
   return (
     <div className="overflow-hidden bg-background text-foreground lg:overflow-visible">
@@ -114,7 +121,7 @@ export async function GuidesIndexPage({ guides, locale, view }: Props) {
             >
               {t.rich(`${view}.title`, lineBreak)}
             </h1>
-            <p className="mt-3 text-[15px] leading-[1.6] text-white/76 lg:mt-5 lg:max-w-[480px] lg:text-[16.5px]">
+            <p className="mt-3 text-[15px] leading-[1.6] text-white/76 lg:mt-5 lg:max-w-[560px] lg:text-[16.5px]">
               {t(`${view}.subtitle`)}
             </p>
           </div>
@@ -234,6 +241,22 @@ export async function GuidesIndexPage({ guides, locale, view }: Props) {
           searchable={isAll}
           searchLabel={t("searchLabel")}
         />
+        {view === "all" ? null : (
+          <section
+            aria-labelledby="guides-about"
+            className="mt-10 max-w-[760px] px-6 lg:mt-14 lg:px-0"
+          >
+            <h2
+              className="font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] lg:text-[28px]"
+              id="guides-about"
+            >
+              {t(`${view}.aboutTitle`)}
+            </h2>
+            <p className="mt-3 text-[15.5px] leading-[1.7] text-muted-foreground lg:mt-4 lg:text-[17px]">
+              {t(`${view}.about`)}
+            </p>
+          </section>
+        )}
       </main>
     </div>
   );
