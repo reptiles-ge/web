@@ -3,7 +3,6 @@ import { DatabaseSync } from "node:sqlite";
 
 import type { GuideArticle } from "@/data/guideArticleTypes";
 import type { GroupHubId } from "@/lib/groupHubs";
-import type { PublishedGuide } from "@/lib/guideArticlesApi";
 
 const sqlite = new DatabaseSync(":memory:");
 sqlite.exec(
@@ -28,7 +27,7 @@ const articles = sqlite
     },
     publishedAt: String(row.published_at),
     updatedAt: String(row.updated_at),
-  })) as Array<GuideArticle & PublishedGuide>;
+  })) as Array<GuideArticle & { publishedAt: string; updatedAt: string }>;
 sqlite.close();
 
 export function getGuideArticles() {
