@@ -12,7 +12,7 @@ import {
   Tabs,
   Typography,
 } from "antd";
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 
 import { locales } from "@/i18n/locales";
 import { GROUP_HUBS } from "@/lib/groupHubs";
@@ -239,8 +239,8 @@ function GuideEditor({
   const [draft, setDraft] = useState(article);
   const [status, setStatus] = useState(initialStatus);
   const [version, setVersion] = useState(initialVersion);
-  const [pending, setPending] = useState(false);
-  const saveRequest = useRef<null | symbol>(null);
+  const [pending, startSave] = useTransition();
+  const saveRequest = useRef(false);
   const [notice, setNotice] = useState<null | {
     text: string;
     type: "error" | "success" | "warning";
@@ -251,50 +251,47 @@ function GuideEditor({
     setDraft({ ...draft, copy: { ...draft.copy, [locale]: next } });
   }
 
-  async function submit() {
+  function submit() {
     if (saveRequest.current) return;
-    const request = Symbol();
-    saveRequest.current = request;
-    setPending(true);
+    saveRequest.current = true;
     setNotice(null);
-    try {
-      const input =
-        advanced === null ? draft : (JSON.parse(advanced) as GuideDocument);
-      const saved = await saveAdminGuide(input, version, status);
-      setDraft(input);
-      setVersion(saved.version);
-      setAdvanced(null);
-      if (initialVersion === 0)
-        navigate(`/guides/${saved.id}`, { replace: true });
-      setNotice(
-        saved.cacheCleared === false
-          ? {
-              text: "Saved. The public cache could not be refreshed yet. Use Clear guide cache on the guides page.",
-              type: "warning",
-            }
-          : { text: "Guide saved.", type: "success" },
-      );
-    } catch (error) {
-      if (error instanceof SessionExpiredError) onSessionExpired();
-      else {
-        const details =
-          error instanceof AdminSaveError ? error.details.join("\n") : "";
-        setNotice({
-          text: [
-            error instanceof Error ? error.message : "Cannot save the guide",
-            details,
-          ]
-            .filter(Boolean)
-            .join("\n"),
-          type: "error",
-        });
+    startSave(async () => {
+      try {
+        const input =
+          advanced === null ? draft : (JSON.parse(advanced) as GuideDocument);
+        const saved = await saveAdminGuide(input, version, status);
+        setDraft(input);
+        setVersion(saved.version);
+        setAdvanced(null);
+        if (initialVersion === 0)
+          navigate(`/guides/${saved.id}`, { replace: true });
+        setNotice(
+          saved.cacheCleared === false
+            ? {
+                text: "Saved. The public cache could not be refreshed yet. Use Clear guide cache on the guides page.",
+                type: "warning",
+              }
+            : { text: "Guide saved.", type: "success" },
+        );
+      } catch (error) {
+        if (error instanceof SessionExpiredError) onSessionExpired();
+        else {
+          const details =
+            error instanceof AdminSaveError ? error.details.join("\n") : "";
+          setNotice({
+            text: [
+              error instanceof Error ? error.message : "Cannot save the guide",
+              details,
+            ]
+              .filter(Boolean)
+              .join("\n"),
+            type: "error",
+          });
+        }
+      } finally {
+        saveRequest.current = false;
       }
-    } finally {
-      if (saveRequest.current === request) {
-        saveRequest.current = null;
-        setPending(false);
-      }
-    }
+    });
   }
 
   return (
@@ -312,7 +309,7 @@ function GuideEditor({
           type={notice.type}
         />
       ) : null}
-      <Form disabled={pending} layout="vertical" onFinish={() => void submit()}>
+      <Form disabled={pending} layout="vertical" onFinish={submit}>
         <Card>
           <Form.Item label="Status">
             <Select
