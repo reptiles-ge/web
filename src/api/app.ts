@@ -18,6 +18,7 @@ import { accessRequests } from "./routes/accessRequests";
 import { adminApiKeys } from "./routes/adminApiKeys";
 import { adminAuthors } from "./routes/adminAuthors";
 import { adminDrafts } from "./routes/adminDrafts";
+import { adminGuideDrafts } from "./routes/adminGuideDrafts";
 import { adminGuides } from "./routes/adminGuides";
 import { adminImages } from "./routes/adminImages";
 import { adminNews } from "./routes/adminNews";
@@ -97,6 +98,7 @@ export const app = new Hono<ApiEnv>()
   .route("/v1/admin/api-keys", adminApiKeys)
   .route("/v1/admin/authors", adminAuthors)
   .route("/v1/admin/drafts", adminDrafts)
+  .route("/v1/admin/guide-drafts", adminGuideDrafts)
   .route("/v1/admin/guides", adminGuides)
   .route("/v1/admin/images", adminImages)
   .route("/v1/admin/news", adminNews)

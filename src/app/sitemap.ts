@@ -18,6 +18,12 @@ import {
 import { GROUP_HUB_LIST } from "@/lib/groupHubs";
 import { guideArticleHref } from "@/lib/guideArticleHref";
 import { getPublishedGuides } from "@/lib/guideArticlesApi";
+import {
+  GUIDES_INDEX_HEROES,
+  GUIDES_INDEX_PATHS,
+  GUIDES_INDEX_VIEWS,
+  guidesForView,
+} from "@/lib/guidesIndex";
 import { LEGAL_PATHS } from "@/lib/legalPages";
 import {
   newsArticleAlternates,
@@ -142,6 +148,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ).then((entry) => ({
           ...entry,
           images: guidePageImageUrls([article.hero.src]),
+        })),
+      );
+    }
+    for (const view of GUIDES_INDEX_VIEWS) {
+      const members = guidesForView(guides, view);
+      const updated = members
+        .map((guide) => guide.updatedAt)
+        .toSorted()
+        .at(-1);
+      add(
+        page(GUIDES_INDEX_PATHS[view], updated).then((entry) => ({
+          ...entry,
+          images: guidePageImageUrls([GUIDES_INDEX_HEROES[view].src]),
         })),
       );
     }

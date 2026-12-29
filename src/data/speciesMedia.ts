@@ -108,6 +108,13 @@ export const images = {
     "https://cdn.reptiles.ge/images/guides/fishing-rules-release.jpg",
   fleaAdultMacro: "/images/guides/flea-adult-macro-fedaro.jpg",
   fleasInHouseHero: "/images/guides/fleas-home-pet-care-hero.jpg",
+  guidesHubAll: "https://cdn.reptiles.ge/images/guides/guides-hub-all.jpg",
+  guidesHubAnglers:
+    "https://cdn.reptiles.ge/images/guides/guides-hub-anglers.jpg",
+  guidesHubHikers:
+    "https://cdn.reptiles.ge/images/guides/guides-hub-hikers.jpg",
+  guidesHubHunters:
+    "https://cdn.reptiles.ge/images/guides/guides-hub-hunters.jpg",
   gyurzaBiteClinicalAssessment:
     "/images/guides/gyurza-bite-clinical-assessment.jpg",
   gyurzaBiteFieldPhoto:

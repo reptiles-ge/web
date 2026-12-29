@@ -1,3 +1,4 @@
+import { GUIDE_ARTICLE_ROUTES } from "@/data/guideArticleRoutes";
 import { locales } from "@/i18n/locales";
 import { pathnames } from "@/i18n/pathnames";
 import { SPECIES_HUB_BY_PAGE, type SpeciesHubId } from "@/lib/speciesHubs";
@@ -43,6 +44,11 @@ const STATIC_PATHNAMES: ReadonlyMap<string, PathnameKey> = (() => {
   for (const key of staticKeys) {
     for (const form of localizedForms(key)) {
       if (!map.has(form)) map.set(form, key);
+    }
+  }
+  for (const [legacy, entry] of Object.entries(GUIDE_ARTICLE_ROUTES)) {
+    for (const form of [legacy, entry.legacyKa, entry.legacyLatin]) {
+      map.set(form, entry.route);
     }
   }
   return map;

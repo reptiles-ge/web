@@ -92,7 +92,7 @@ function BiteGuideLink({ className }: { className: string }) {
         focusClass,
         className,
       )}
-      href="/snakes/gvelis-nakbeni"
+      href="/guides/gvelis-nakbeni"
     >
       <span className="lg:border-b lg:border-(--nw-ink)/30 lg:pb-0.5">
         {t("biteGuideLink")}

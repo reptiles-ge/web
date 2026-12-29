@@ -9,7 +9,7 @@ metadata:
 
 Open **Guides** in `admin.reptiles.ge` to create an article or edit an existing one. Enter a stable ID, select the relevant group, and fill in the four locale tabs. New guides use the ID in the localized guide URL. The original guide URLs keep their localized paths.
 
-Save a draft for review. Publish when the four translations, photographs and sources have been checked. The site reads the published guide from the API and refreshes it after publication. The **Edit full document** option also exposes tables, FAQs, source credits and inline images.
+Save new guides as drafts. When the four translations, photographs and sources have been checked, submit for review. Edits to a published guide also go through **Drafts → Guide drafts**, where an admin can compare and approve or reject them. The site reads the published guide from the API and refreshes it after publication. The **Edit full document** option also exposes tables, FAQs, source credits and inline images.
 
 AI-prepared guide copy stays a draft until the owner reviews it. The API validates the document and its expected version before saving. Do not create source files for new articles.
 

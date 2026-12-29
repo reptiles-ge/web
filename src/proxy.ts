@@ -149,7 +149,6 @@ const TEMPORARY_REDIRECTS: Record<string, string> = {
 };
 
 const PREFIXED_PERMANENT_REDIRECTS: Record<string, string> = {
-  ...GUIDE_REDIRECTS.prefixed,
   "/amfibiebi": "/amphibians",
   "/amfibiebi/bayayi": "/amphibians/frogs",
   "/amfibiebi/bayayi/saxeoebebi": "/amphibians/frogs/species",
@@ -304,7 +303,7 @@ function configuredRedirectPath(pathname: string): [string, 301 | 302] | null {
   if (temporary) return [temporary, 302];
 
   const permanent = PERMANENT_REDIRECTS[pathname];
-  if (permanent) return [permanent, 301];
+  if (permanent) return [GUIDE_REDIRECTS.ka[permanent] ?? permanent, 301];
 
   const contributor = pathname.match(
     /^\/(?:avtorebi|authors|contributors|fotografebi|photographers)\/([^/]+)$/,
@@ -320,8 +319,14 @@ function configuredRedirectPath(pathname: string): [string, 301 | 302] | null {
     const temporary = PREFIXED_TEMPORARY_REDIRECTS[prefixedPath];
     if (temporary) return [`/${prefix}${temporary}`, 302];
 
+    const guide = GUIDE_REDIRECTS.prefixed[prefix][prefixedPath];
+    if (guide) return [`/${prefix}${guide}`, 301];
+
     const permanent = PREFIXED_PERMANENT_REDIRECTS[prefixedPath];
-    if (permanent) return [`/${prefix}${permanent}`, 301];
+    if (permanent) {
+      const target = GUIDE_REDIRECTS.prefixed[prefix][permanent] ?? permanent;
+      return [`/${prefix}${target}`, 301];
+    }
 
     const contributor = prefixedPath.match(
       /^\/(?:avtorebi|authors|fotografebi|kontributorebi|photographers)\/([^/]+)$/,

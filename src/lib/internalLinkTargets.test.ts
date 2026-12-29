@@ -58,15 +58,15 @@ describe("resolveInternalLinkTarget", () => {
 
   it("maps a public locale path back to its internal pathname", () => {
     expect(resolveInternalLinkTarget("/snakes-in-the-yard")).toEqual({
-      href: "/snakes/gveli-ezoshi",
+      href: "/guides/gveli-ezoshi",
       type: "route",
     });
     expect(resolveInternalLinkTarget("/gvelebi/gveli-ezoshi")).toEqual({
-      href: "/snakes/gveli-ezoshi",
+      href: "/guides/gveli-ezoshi",
       type: "route",
     });
     expect(resolveInternalLinkTarget("/snakes/bite")).toEqual({
-      href: "/snakes/gvelis-nakbeni",
+      href: "/guides/gvelis-nakbeni",
       type: "route",
     });
     expect(resolveInternalLinkTarget("/birds/saxeoebebi")).toEqual({
@@ -84,7 +84,7 @@ describe("resolveInternalLinkTarget", () => {
 
   it("drops a locale prefix and resolves in the page locale", () => {
     expect(resolveInternalLinkTarget("/en/snakes/bite")).toEqual({
-      href: "/snakes/gvelis-nakbeni",
+      href: "/guides/gvelis-nakbeni",
       type: "route",
     });
     expect(resolveInternalLinkTarget("/ru/birds/apus-apus")).toEqual({
@@ -138,10 +138,10 @@ describe("resolveInternalLinkTarget", () => {
       `/prinvelebi/${INDEX.kaSlugById["apus-apus"]}`,
     );
     expect(localizedHref("/snakes-in-the-yard", "ka")).toBe(
-      "/gvelebi/gveli-ezoshi",
+      "/gidebi/gveli-ezoshi",
     );
     expect(localizedHref("/snakes-in-the-yard", "en")).toBe(
-      "/en/snakes-in-the-yard",
+      "/en/guides/snakes-in-the-yard",
     );
     expect(localizedHref("/gvelebi/giurza", "en")).toBe(
       "/en/snakes/macrovipera-lebetina",

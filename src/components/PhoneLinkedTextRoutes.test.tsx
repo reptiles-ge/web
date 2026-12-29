@@ -44,7 +44,7 @@ describe("PhoneLinkedText internal links", () => {
 
   it("maps a public English path to its internal pathname", () => {
     renderKa("Read [the yard guide](/snakes-in-the-yard).");
-    expect(hrefOf("the yard guide")).toBe("/snakes/gveli-ezoshi");
+    expect(hrefOf("the yard guide")).toBe("/guides/gveli-ezoshi");
   });
 
   it("keeps region parameters", () => {
@@ -81,7 +81,7 @@ describe("PhoneLinkedText internal links", () => {
     renderKa(
       "See [the bite guide](/en/snakes/bite) and [all](/species?danger=harmless).",
     );
-    expect(hrefOf("the bite guide")).toBe("/snakes/gvelis-nakbeni");
+    expect(hrefOf("the bite guide")).toBe("/guides/gvelis-nakbeni");
     expect(hrefOf("all")).toEqual({
       pathname: "/species",
       query: { danger: "harmless" },

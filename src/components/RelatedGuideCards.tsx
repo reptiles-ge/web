@@ -17,17 +17,17 @@ import { speciesHref } from "@/lib/speciesRoutes";
 const PAGE_CARD_IMAGES: Partial<
   Record<Extract<HubClusterCard, { kind: "page" }>["href"], string>
 > = {
-  "/snakes/gveli-ezoshi": "https://cdn.reptiles.ge/natrix-natrix-louis-1.jpg",
+  "/guides/gveli-ezoshi": "https://cdn.reptiles.ge/natrix-natrix-louis-1.jpg",
   "/venomous-snakes": "/images/guides/identify-venomous-cover.png",
 };
 
 const GUIDE_HERO_IMAGES: Partial<
   Record<Extract<HubClusterCard, { kind: "page" }>["href"], string>
 > = {
+  "/guides/gvelis-nakbeni":
+    "https://cdn.reptiles.ge/macrovipera-lebetina-laura-1.jpg",
   "/snakes/didi-gvelebi": "/images/guides/largest-snakes-cover.png",
   "/snakes/gavrtseleba": "/images/guides/snake-range-cover.png",
-  "/snakes/gvelis-nakbeni":
-    "https://cdn.reptiles.ge/macrovipera-lebetina-laura-1.jpg",
   "/snakes/shxamiani-gvelis-amocnoba":
     "/images/guides/identify-venomous-cover.png",
 };

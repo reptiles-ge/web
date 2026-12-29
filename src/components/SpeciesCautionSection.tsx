@@ -70,7 +70,7 @@ export async function SpeciesCautionSection({
             {group === "snake" ? (
               <Link
                 className="group/bite mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium whitespace-nowrap text-foreground lg:mt-0"
-                href="/snakes/gvelis-nakbeni"
+                href="/guides/gvelis-nakbeni"
               >
                 <span className="text-[13.5px] font-normal text-muted-foreground">
                   {t("cautionBiteLead")}

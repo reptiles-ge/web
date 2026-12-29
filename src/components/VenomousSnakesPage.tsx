@@ -64,7 +64,7 @@ export async function VenomousSnakesPage({
 
   const faqRich = {
     bite: (chunks: ReactNode) => (
-      <Link className={faqInlineLinkClassName} href="/snakes/gvelis-nakbeni">
+      <Link className={faqInlineLinkClassName} href="/guides/gvelis-nakbeni">
         {chunks}
       </Link>
     ),

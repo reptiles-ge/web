@@ -275,7 +275,7 @@ describe("RegionProfile venomous section", () => {
       within(section).getAllByRole("link", {
         name: "Snake bite — what to do",
       })[0],
-    ).toHaveAttribute("href", "/snakes/gvelis-nakbeni");
+    ).toHaveAttribute("href", "/guides/gvelis-nakbeni");
   });
 });
 

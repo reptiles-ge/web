@@ -1,4 +1,4 @@
-import type { GuideArticlePath } from "@/data/guideArticlePaths";
+import type { GuideArticleRoute } from "@/data/guideArticleRoutes";
 import type { GuideArticleMessageKey } from "@/data/guideArticleTypes";
 import type { SpeciesSummary } from "@/data/speciesTypes";
 import type { AppLocale } from "@/i18n/routing";
@@ -600,7 +600,7 @@ export type HubClusterCard =
         | "/spiders"
         | "/venomous-snakes"
         | ClusterGuidePath
-        | GuideArticlePath;
+        | GuideArticleRoute;
       key:
         | "amphibianIndex"
         | "bearEncounter"
@@ -686,48 +686,52 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
   birds: [{ href: "/birds/saxeoebebi", key: "birdIndex", kind: "page" }],
   fish: [
     { href: "/fish/saxeoebebi", key: "fishIndex", kind: "page" },
-    { href: "/fish/kobris-tevzaoba", key: "carpFishing", kind: "page" },
-    { href: "/fish/tevzaobis-kalendari", key: "fishingCalendar", kind: "page" },
-    { href: "/fish/tevzaobis-tsesebi", key: "fishingRules", kind: "page" },
-    { href: "/fish/shxamiani-tevzebi", key: "venomousFish", kind: "page" },
+    { href: "/guides/kobris-tevzaoba", key: "carpFishing", kind: "page" },
+    {
+      href: "/guides/tevzaobis-kalendari",
+      key: "fishingCalendar",
+      kind: "page",
+    },
+    { href: "/guides/tevzaobis-tsesebi", key: "fishingRules", kind: "page" },
+    { href: "/guides/shxamiani-tevzebi", key: "venomousFish", kind: "page" },
   ],
   insects: [
     { href: "/insects/saxeoebebi", key: "insectIndex", kind: "page" },
-    { href: "/insects/tkipis-nakbeni", key: "tickBite", kind: "page" },
-    { href: "/insects/rtsqilebi-sakhlshi", key: "fleasInHouse", kind: "page" },
-    { href: "/insects/krazanis-bude", key: "waspNest", kind: "page" },
+    { href: "/guides/tkipis-nakbeni", key: "tickBite", kind: "page" },
+    { href: "/guides/rtsqilebi-sakhlshi", key: "fleasInHouse", kind: "page" },
+    { href: "/guides/krazanis-bude", key: "waspNest", kind: "page" },
     {
-      href: "/insects/koghoebi-sakhlshi-da-ezoshi",
+      href: "/guides/koghoebi-sakhlshi-da-ezoshi",
       key: "mosquitoesAtHome",
       kind: "page",
     },
     {
-      href: "/insects/farosana-sakhlshi",
+      href: "/guides/farosana-sakhlshi",
       key: "stinkBugInHouse",
       kind: "page",
     },
     {
-      href: "/insects/chiamaiebi-sakhlshi",
+      href: "/guides/chiamaiebi-sakhlshi",
       key: "ladybirdsInHouse",
       kind: "page",
     },
     {
-      href: "/insects/chianchvelebi-sakhlshi",
+      href: "/guides/chianchvelebi-sakhlshi",
       key: "antsInHouse",
       kind: "page",
     },
     {
-      href: "/insects/chrchili-tansatsmelshi",
+      href: "/guides/chrchili-tansatsmelshi",
       key: "clothesMoth",
       kind: "page",
     },
     {
-      href: "/insects/taraknebi-sakhlshi",
+      href: "/guides/taraknebi-sakhlshi",
       key: "cockroachesInHouse",
       kind: "page",
     },
     {
-      href: "/insects/baghlinjo-sakhlshi",
+      href: "/guides/baghlinjo-sakhlshi",
       key: "bedBugsAtHome",
       kind: "page",
     },
@@ -753,12 +757,12 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
       kind: "page",
     },
     { href: "/mammals/saxeoebebi", key: "mammalIndex", kind: "page" },
-    { href: "/mammals/ghamura-sakhlshi", key: "batInHouse", kind: "page" },
-    { href: "/mammals/tagvi-sakhlshi", key: "mouseInHouse", kind: "page" },
+    { href: "/guides/ghamura-sakhlshi", key: "batInHouse", kind: "page" },
+    { href: "/guides/tagvi-sakhlshi", key: "mouseInHouse", kind: "page" },
     { href: "/mammals/tura-ezoshi", key: "jackalYard", kind: "page" },
     { href: "/mammals/datvi-shekhvedra", key: "bearEncounter", kind: "page" },
     {
-      href: "/mammals/zgharbi-zamtarshi",
+      href: "/guides/zgharbi-zamtarshi",
       key: "hedgehogInWinter",
       kind: "page",
     },
@@ -770,11 +774,11 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
       kind: "page",
     },
     {
-      href: "/scorpions/morieli-sakhlshi",
+      href: "/guides/morieli-sakhlshi",
       key: "scorpionInHouse",
       kind: "page",
     },
-    { href: "/scorpions/morielis-nakbeni", key: "scorpionSting", kind: "page" },
+    { href: "/guides/morielis-nakbeni", key: "scorpionSting", kind: "page" },
   ],
   snakes: [
     {
@@ -789,11 +793,11 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
       key: "identify",
       kind: "page",
     },
-    { href: "/snakes/gvelis-nakbeni", key: "bite", kind: "page" },
-    { href: "/snakes/giurzas-nakbeni", key: "gyurzaBite", kind: "page" },
+    { href: "/guides/gvelis-nakbeni", key: "bite", kind: "page" },
+    { href: "/guides/giurzas-nakbeni", key: "gyurzaBite", kind: "page" },
     { href: "/snakes/gavrtseleba", key: "range", kind: "page" },
     { href: "/snakes/didi-gvelebi", key: "largest", kind: "page" },
-    { href: "/snakes/gveli-ezoshi", key: "yard", kind: "page" },
+    { href: "/guides/gveli-ezoshi", key: "yard", kind: "page" },
     { id: "macrovipera-lebetina", key: "giurza", kind: "species" },
   ],
   spiders: [
@@ -809,7 +813,7 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
       kind: "page",
     },
     { href: "/spiders/obobis-nakbeni", key: "spiderBite", kind: "page" },
-    { href: "/spiders/oboba-sakhlshi", key: "spiderInHouse", kind: "page" },
+    { href: "/guides/oboba-sakhlshi", key: "spiderInHouse", kind: "page" },
   ],
   turtles: [
     { href: "/turtles/saxeoebebi", key: "turtleIndex", kind: "page" },
@@ -1025,12 +1029,12 @@ export function getSpeciesGuideLinks(
         kind: "page",
       });
       links.push({
-        href: "/snakes/gvelis-nakbeni",
+        href: "/guides/gvelis-nakbeni",
         key: "bite",
         kind: "page",
       });
       links.push({
-        href: "/snakes/gveli-ezoshi",
+        href: "/guides/gveli-ezoshi",
         key: "yard",
         kind: "page",
       });
@@ -1041,7 +1045,7 @@ export function getSpeciesGuideLinks(
         kind: "page",
       });
       links.push({
-        href: "/snakes/gveli-ezoshi",
+        href: "/guides/gveli-ezoshi",
         key: "yard",
         kind: "page",
       });

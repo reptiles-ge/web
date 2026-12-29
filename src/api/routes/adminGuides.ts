@@ -3,11 +3,11 @@ import { z } from "zod";
 
 import type { ApiEnv } from "../env";
 
+import { createGuideDraft } from "../db/guideDrafts";
 import { listAdminGuides, readGuide, saveGuide } from "../db/guides";
 import { NO_STORE } from "../lib/cache";
 import { ApiError } from "../lib/errors";
 import { clearCaches, ensureSiteRevalidated } from "../lib/revalidateSite";
-import { scheduleCacheClear } from "../lib/scheduledCacheClear";
 import { validate } from "../lib/validate";
 import { rateLimitAdmin } from "../middleware/rateLimitAdmin";
 import { requireAdmin } from "../middleware/requireAdmin";
@@ -76,24 +76,64 @@ export const adminGuides = new Hono<ApiEnv>()
           "Guide navigation metadata cannot be changed",
         );
       }
+      if (expectedVersion === 0 && status === "published") {
+        throw new ApiError(
+          400,
+          "invalid_request",
+          "Save a new guide as a draft before submitting it for publication",
+        );
+      }
       const now = new Date().toISOString();
-      if (!(await saveGuide(c.env.DB, article, status, expectedVersion, now))) {
+      if (
+        previous &&
+        (previous.status === "published" || status === "published")
+      ) {
+        const draft = await createGuideDraft(
+          c.env.DB,
+          article,
+          expectedVersion,
+          previous.article,
+          status,
+          c.var.user!.name,
+          now,
+        );
+        if (!draft)
+          throw new ApiError(
+            409,
+            "version_conflict",
+            "The guide changed before the draft was submitted",
+          );
+        c.header("Cache-Control", NO_STORE);
+        return c.json(
+          {
+            data: {
+              cacheCleared: null,
+              draftId: draft.id,
+              id: article.id,
+              version: expectedVersion,
+            },
+          },
+          200,
+        );
+      }
+      if (
+        !(await saveGuide(c.env.DB, article, "draft", expectedVersion, now))
+      ) {
         throw new ApiError(
           409,
           "version_conflict",
           "A newer version exists or this guide ID is already in use",
         );
       }
-      const affectsSite =
-        status === "published" || previous?.status === "published";
-      const cacheCleared = affectsSite
-        ? await clearCaches(c.env, ["guides"])
-        : null;
-      if (cacheCleared === false) await scheduleCacheClear(c.env);
       c.header("Cache-Control", NO_STORE);
       return c.json(
         {
-          data: { cacheCleared, id: article.id, version: expectedVersion + 1 },
+          data: {
+            cacheCleared: null,
+            draftId: null,
+            id: article.id,
+            version: expectedVersion + 1,
+          },
         },
         200,
       );

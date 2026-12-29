@@ -185,7 +185,7 @@ export function RiskLevelList({ speciesByLevel }: RiskLevelListProps) {
                     </Link>
                     <Link
                       className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-[14px] font-medium text-foreground"
-                      href="/snakes/gvelis-nakbeni"
+                      href="/guides/gvelis-nakbeni"
                     >
                       {t("linkBite")}
                       <ArrowUpRight className="size-4" />
