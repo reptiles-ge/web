@@ -34,6 +34,24 @@ describe("guides index", () => {
     expect(ids.slice(-2)).toEqual(["zz-newer", "zz-older"]);
   });
 
+  it("adds new fish guides for anglers without changing the other audiences", () => {
+    const base = guides[0] as GuideArticleSummary;
+    const fish = { ...base, parentHub: "fish" as const };
+    const catalog = [
+      { ...fish, id: "older", publishedAt: "2026-01-01" },
+      { ...fish, id: "fishing-rules" },
+      { ...base, id: "other", parentHub: "snakes" as const },
+      { ...fish, id: "newer", publishedAt: "2026-12-01" },
+    ];
+    expect(guidesForView(catalog, "anglers").map((guide) => guide.id)).toEqual([
+      "fishing-rules",
+      "newer",
+      "older",
+    ]);
+    expect(guidesForView(catalog, "hikers")).toEqual([]);
+    expect(guidesForView(catalog, "hunters")).toEqual([]);
+  });
+
   it("only lists existing guides for each audience, in the curated order", () => {
     const known = new Set(guides.map((guide) => guide.id));
     for (const audience of GUIDE_AUDIENCE_IDS) {
