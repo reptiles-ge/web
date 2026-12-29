@@ -167,6 +167,12 @@ wrangler.api.jsonc    Worker config: main src/api/index.ts, D1 binding DB.
 - No API key (`/v1/mcp` is in `KEYLESS_PATHS`), `MCP_LIMITER` 60/min per IP (`middleware/rateLimitMcp.ts`), `no-store`, not edge-cached, out of the OpenAPI paths (`UNDOCUMENTED_PATH_PREFIXES`) but described in `DESCRIPTION`. The site lists it in llms.txt (`MCP_SERVER_PATH`).
 - The server `INSTRUCTIONS` carry the content rules: published profiles only, empty means unpublished, cite the url and photographer, call 112 in an emergency. Keep them when adding a tool. A new tool stays read-only.
 
+## Guide articles
+
+Migration `0033` imports the guide articles into D1 with their public paths and four translations. `GET /v1/guides` gives a paged catalog without the article body. `GET /v1/guides/:id` supplies the complete published document. Drafts are available only through the admin API.
+
+The Guides admin uses the existing session, origin and rate-limit guards. A save supplies the current version. Publishing or hiding a guide refreshes the public `guides` cache tag. If the cache refresh fails, the save remains committed and the scheduled content clear retries it. The admin also has a manual cache refresh.
+
 ## Pagination
 
 - Page-numbered lists (admin tables) use the shared helper. Do not write offset, page count or limit code per route.

@@ -1,8 +1,11 @@
 import type { NewsSummary } from "@/data/newsTypes";
 import type { Species } from "@/data/species";
 import type { CatalogFullSpecies } from "@/data/speciesCatalogTypes";
+import type {
+  GuideArticleSummary,
+  PublishedGuide,
+} from "@/lib/guideArticlesApi";
 
-import { getGuideArticles } from "@/data/guideArticles";
 import { newsSourceName } from "@/data/news";
 import { regions } from "@/data/regions";
 import { type AnimalGroup } from "@/data/speciesAtlasMeta";
@@ -17,14 +20,17 @@ import {
   OPENAPI_SPEC_PATH,
 } from "@/lib/apiDocsPaths";
 import { GROUP_HUBS, type GroupHubId } from "@/lib/groupHubs";
+import { guideArticleHref } from "@/lib/guideArticleHref";
 import { llmsFullPath, llmsIndexPath } from "@/lib/llmsPaths";
 import { quizHref } from "@/lib/quizzes";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, localePath } from "@/lib/site";
 import { speciesHref, type SpeciesRouteSource } from "@/lib/speciesRoutes";
 import { resolveSpeciesIdInHub } from "@/lib/speciesSlugTable";
 
 export type LlmsSpecies = {
   base: readonly CatalogFullSpecies[];
+  guideDetails: readonly PublishedGuide[];
+  guides: readonly GuideArticleSummary[];
   ids: ReadonlySet<string>;
   localized: (item: Species, locale: AppLocale) => Species;
   news: readonly NewsSummary[];
@@ -33,6 +39,8 @@ export type LlmsSpecies = {
 export function createLlmsSpecies(
   catalogs: Partial<Record<AppLocale, readonly CatalogFullSpecies[]>>,
   news: readonly NewsSummary[],
+  guides: readonly GuideArticleSummary[] = [],
+  guideDetails: readonly PublishedGuide[] = [],
 ): LlmsSpecies {
   const base = catalogs[routing.defaultLocale] ?? [];
   const byLocale = new Map(
@@ -43,6 +51,8 @@ export function createLlmsSpecies(
   );
   return {
     base,
+    guideDetails,
+    guides,
     ids: new Set(base.map((item) => item.id)),
     localized: (item, locale) => byLocale.get(locale)?.get(item.id) ?? item,
     news,
@@ -226,14 +236,21 @@ export function buildLlmsFullText(
 
   parts.push("## Practical guides");
   parts.push("");
-  for (const article of getGuideArticles()) {
+  for (const article of catalog.guideDetails) {
     const copy = article.copy[locale];
     const english = canonical ? article.copy.en : undefined;
     parts.push(`### ${copy.title}`);
     parts.push("");
-    parts.push(`- URL: ${pageUrl(locale, article.pathname)}`);
     parts.push(
-      alternateLine(locale, pageUrl(alternateLocale(locale), article.pathname)),
+      `- URL: ${absoluteUrl(localePath(locale, guideArticleHref(article)))}`,
+    );
+    parts.push(
+      alternateLine(
+        locale,
+        absoluteUrl(
+          localePath(alternateLocale(locale), guideArticleHref(article)),
+        ),
+      ),
     );
     if (english) parts.push(`- English title: ${english.title}`);
     parts.push(`- ${absoluteLinks(copy.summary, locale, catalog)}`);
@@ -393,9 +410,9 @@ export function buildLlmsIndexText(
     "",
     `- [Venomous snakes in Georgia](${url("/venomous-snakes")}): Medically significant vipers in the atlas, plus identification links. Educational.`,
     `- [Risk to humans](${url("/risk-to-humans")}): What Harmless, Moderate, and High mean on atlas profiles.`,
-    ...getGuideArticles().map(
+    ...catalog.guides.map(
       (article) =>
-        `- [${article.copy[prose].title}](${url(article.pathname)}): ${article.copy[prose].description}`,
+        `- [${article.copy[prose].title}](${absoluteUrl(localePath(locale, guideArticleHref(article)))}): ${article.copy[prose].description}`,
     ),
     "",
     "## Regions",

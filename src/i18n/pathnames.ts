@@ -135,6 +135,12 @@ export const pathnames = {
     "/dzuzumtsovrebi/zgharbi-zamtarshi",
     "/mammals/hedgehog-in-winter",
   ),
+  "/guides/[slug]": {
+    en: "/guides/[slug]",
+    ka: "/gidebi/[slug]",
+    ru: "/guides/[slug]",
+    tr: "/rehberler/[slug]",
+  },
   "/news": "/news",
   "/news/[slug]": "/news/[slug]",
   "/news/page/[page]": "/news/page/[page]",

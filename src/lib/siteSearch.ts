@@ -32,7 +32,7 @@ export type SearchHref =
   | SpeciesHref
   | { params: { id: string }; pathname: "/regions/[id]" }
   | { params: { slug: string }; pathname: "/authors/[slug]" }
-  | { params: { slug: string }; pathname: "/news/[slug]" };
+  | { params: { slug: string }; pathname: "/guides/[slug]" | "/news/[slug]" };
 
 export type SearchIcon =
   | "atlas"
@@ -54,6 +54,7 @@ export type SearchPageHref = Exclude<
   | "/authors/[slug]"
   | "/birds/[slug]"
   | "/fish/[slug]"
+  | "/guides/[slug]"
   | "/insects/[slug]"
   | "/lizards/[slug]"
   | "/mammals/[slug]"
@@ -75,6 +76,7 @@ type SpeciesHref = {
     | "/amphibians/[slug]"
     | "/birds/[slug]"
     | "/fish/[slug]"
+    | "/guides/[slug]"
     | "/insects/[slug]"
     | "/lizards/[slug]"
     | "/mammals/[slug]"

@@ -17,6 +17,7 @@ import { overlayPhotoCredit, resolvePhotoCredit } from "@/data/speciesMedia";
 import { getContributorDirectory } from "@/lib/authorsApi";
 import { getHubIndexTitleKey } from "@/lib/clusterGuides";
 import { GROUP_HUBS } from "@/lib/groupHubs";
+import { getPublishedGuides } from "@/lib/guideArticlesApi";
 import {
   buildSpeciesBreadcrumbs,
   getSpeciesParentHub,
@@ -97,7 +98,10 @@ export async function SpeciesProfile({
     getSpeciesFieldRecords(species.id),
     getContributorDirectory(locale),
   ]);
-  const guideLinks = getSpeciesProfileGuideLinks(species);
+  const guideLinks = getSpeciesProfileGuideLinks(
+    species,
+    await getPublishedGuides(),
+  );
   const parent = getSpeciesParentHub(species);
   const tParent = await getTranslations({
     locale,

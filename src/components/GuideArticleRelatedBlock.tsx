@@ -1,17 +1,17 @@
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import type { GuideArticle } from "@/data/guideArticles";
 import type { AppLocale } from "@/i18n/routing";
+import type { GuideArticleSummary } from "@/lib/guideArticlesApi";
 
 import { CoverImage } from "@/components/CoverImage";
-import { guideArticleDatePublished } from "@/data/guideArticles";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { formatContentDate } from "@/lib/formatDate";
+import { guideArticleHref } from "@/lib/guideArticleHref";
 
 type GuideArticleRelatedBlockProps = {
-  articles: readonly GuideArticle[];
+  articles: readonly GuideArticleSummary[];
   id?: string;
   locale: AppLocale;
 };
@@ -58,7 +58,7 @@ async function GuideArticleCard({
   article,
   locale,
 }: {
-  article: GuideArticle;
+  article: GuideArticleSummary;
   locale: AppLocale;
 }) {
   const [t, tNews] = await Promise.all([
@@ -66,13 +66,13 @@ async function GuideArticleCard({
     getTranslations({ locale, namespace: "news" }),
   ]);
   const copy = article.copy[locale];
-  const datePublished = guideArticleDatePublished(article);
+  const datePublished = article.publishedAt;
 
   return (
     <article className="h-full">
       <Link
         className="group flex h-full flex-col focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
-        href={article.pathname}
+        href={guideArticleHref(article)}
       >
         <div className="relative aspect-16/10 overflow-hidden rounded-xl bg-ink">
           <CoverImage
@@ -84,8 +84,12 @@ async function GuideArticleCard({
         </div>
         <div className="mt-5 flex flex-1 flex-col">
           <p className="text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-            <span>{t(`cluster.${article.messageKey}.eyebrow`)}</span>
-            <span aria-hidden="true"> · </span>
+            {article.messageKey ? (
+              <>
+                <span>{t(`cluster.${article.messageKey}.eyebrow`)}</span>
+                <span aria-hidden="true"> · </span>
+              </>
+            ) : null}
             <time dateTime={datePublished}>
               {formatContentDate(datePublished, locale)}
             </time>

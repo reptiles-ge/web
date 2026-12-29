@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { getGuideArticles } from "@/data/guideArticles";
 import { getSpeciesAtlasMeta } from "@/data/speciesAtlasMetaTable";
 import {
   buildLlmsFullText,
@@ -10,6 +9,7 @@ import {
 import { llmsLinkHeader } from "@/lib/llmsPaths";
 import { AI_CITATION_USER_AGENTS, buildRobotsTxt } from "@/lib/robotsTxt";
 
+import { getGuideArticles } from "../../tests/fixtures/guideArticles";
 import { getPublishedNewsArticles } from "../../tests/fixtures/newsSeed";
 import {
   catalogSpeciesFixture,
@@ -26,6 +26,8 @@ const LLMS = createLlmsSpecies(
     tr: speciesCatalogFixture("tr"),
   },
   getPublishedNewsArticles(),
+  getGuideArticles(),
+  getGuideArticles(),
 );
 
 const PREFIXED_LOCALES = ["en", "ru", "tr"] as const;
@@ -46,6 +48,8 @@ const LLMS_WITH_FISH = createLlmsSpecies(
     tr: withFishFixture("tr"),
   },
   getPublishedNewsArticles(),
+  getGuideArticles(),
+  getGuideArticles(),
 );
 const DEEP_GROUPS = new Set([
   "amphibian",

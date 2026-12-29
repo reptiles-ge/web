@@ -1,11 +1,11 @@
 import type { CatalogCard } from "@/data/speciesCatalogTypes";
+import type { GuideArticleSummary } from "@/lib/guideArticlesApi";
 
 import {
   type AuthorRole,
   type ContributorProfile,
   creditAuthorHref,
 } from "@/data/authors";
-import { getGuideArticles } from "@/data/guideArticles";
 import {
   newsLocalizedDek,
   newsLocalizedTitle,
@@ -39,6 +39,7 @@ import {
   GROUP_HUB_LIST,
   type GroupHubId,
 } from "@/lib/groupHubs";
+import { guideArticleHref } from "@/lib/guideArticleHref";
 import { newsArticleHref } from "@/lib/newsHrefs";
 import { quizHref } from "@/lib/quizzes";
 import { speciesAliasKeywords } from "@/lib/seoKeywords";
@@ -1048,6 +1049,7 @@ export function buildSearchIndex(
   catalogs: SearchCatalogs,
   contributors: SearchContributors,
   news: readonly NewsSummary[],
+  guides: readonly GuideArticleSummary[] = [],
 ): SearchDocument[] {
   const base = catalogs[routing.defaultLocale];
   const byLocale = Object.fromEntries(
@@ -1074,11 +1076,11 @@ export function buildSearchIndex(
         coverFromSpecies(page.heroSpeciesId, page.heroImage),
       ),
     ),
-    ...getGuideArticles().map((article) =>
+    ...guides.map((article) =>
       toPageDocument(
         locale,
         article.id,
-        article.pathname,
+        guideArticleHref(article),
         { ...article.search, suggested: true },
         article.hero.src,
       ),
