@@ -10,6 +10,7 @@ import { routing } from "@/i18n/routing";
 import { guideArticleHref } from "@/lib/guideArticleHref";
 import { getPublishedGuides } from "@/lib/guideArticlesApi";
 import {
+  GUIDES_INDEX_HEROES,
   GUIDES_INDEX_PATHS,
   guidesForView,
   type GuidesIndexView,
@@ -23,6 +24,8 @@ import {
 import {
   absoluteUrl,
   localePath,
+  ogImageUrlFromSrc,
+  openGraphJpeg,
   SITE_OG_IMAGE_URL,
   siteEntityId,
 } from "@/lib/site";
@@ -38,13 +41,16 @@ export function createGuidesIndexRoute(view: GuidesIndexView) {
     if (!hasLocale(routing.locales, locale)) return {};
     const t = await getTranslations({ locale, namespace: "guidesIndex" });
     const title = t(`${view}.metaTitle`);
+    const ogImageUrl =
+      ogImageUrlFromSrc(GUIDES_INDEX_HEROES[view].src) ?? SITE_OG_IMAGE_URL;
 
     return buildPageMetadata({
       description: t(`${view}.metaDescription`),
       indexable: true,
       locale,
       metadataTitle: locale === "ka" ? { absolute: title } : title,
-      ogImageUrl: SITE_OG_IMAGE_URL,
+      ogImageUrl,
+      openGraphImage: openGraphJpeg(ogImageUrl, t(`${view}.heroAlt`)),
       pagePath,
       title,
     });

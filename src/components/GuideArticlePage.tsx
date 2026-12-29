@@ -348,13 +348,17 @@ function GuideArticleSectionView({
 
   return (
     <section aria-labelledby={anchor} className="pt-8 lg:pt-9">
+      <span
+        aria-hidden="true"
+        className="mb-2 block font-display text-[12.5px] leading-[1.2] font-bold text-(--nw-accent) tabular-nums"
+        data-markdown-skip=""
+      >
+        {String(index + 1).padStart(2, "0")}
+      </span>
       <h2
-        className="mb-3.5 scroll-mt-28 font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.012em] lg:mb-4 lg:text-[30px]"
+        className="mb-3.5 scroll-mt-[136px] font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.012em] lg:mb-4 lg:text-[30px]"
         id={anchor}
       >
-        <span className="mb-2 block text-[12.5px] font-bold text-(--nw-accent) tabular-nums">
-          {String(index + 1).padStart(2, "0")}
-        </span>
         {section.heading}
       </h2>
       {section.paragraphs.map((paragraph) => (

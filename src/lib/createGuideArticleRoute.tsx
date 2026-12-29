@@ -21,6 +21,7 @@ import {
   getPublishedGuides,
   type PublishedGuide,
 } from "@/lib/guideArticlesApi";
+import { GUIDES_INDEX_PATHS } from "@/lib/guidesIndex";
 import { guideImageRights } from "@/lib/imageRights";
 import { kaMetaDescriptionOverride } from "@/lib/kaMetaDescriptionOverrides";
 import {
@@ -123,9 +124,10 @@ function guideRoute(load: (props: Props) => Promise<null | PublishedGuide>) {
     const href = guideArticleHref(article);
     const parent = GROUP_HUBS[article.parentHub];
 
-    const [tShared, tParent] = await Promise.all([
+    const [tShared, tParent, tIndex] = await Promise.all([
       getTranslations({ locale, namespace: "groupHubShared" }),
       getTranslations({ locale, namespace: parent.messageKey }),
+      getTranslations({ locale, namespace: "guidesIndex" }),
     ]);
     const copy = article.copy[locale];
     const url = absoluteUrl(localePath(locale, href));
@@ -139,8 +141,8 @@ function guideRoute(load: (props: Props) => Promise<null | PublishedGuide>) {
     const breadcrumbLd = breadcrumbListLd([
       { item: localePageUrl(locale, "/"), name: tShared("breadcrumbHome") },
       {
-        item: localePageUrl(locale, parent.path),
-        name: tParent("breadcrumbCurrent"),
+        item: localePageUrl(locale, GUIDES_INDEX_PATHS.all),
+        name: tIndex("breadcrumbGuides"),
       },
       { item: url, name: copy.title },
     ]);
