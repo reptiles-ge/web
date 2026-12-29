@@ -686,6 +686,7 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
   birds: [{ href: "/birds/saxeoebebi", key: "birdIndex", kind: "page" }],
   fish: [
     { href: "/fish/saxeoebebi", key: "fishIndex", kind: "page" },
+    { href: "/fish/kobris-tevzaoba", key: "carpFishing", kind: "page" },
     { href: "/fish/tevzaobis-kalendari", key: "fishingCalendar", kind: "page" },
     { href: "/fish/tevzaobis-tsesebi", key: "fishingRules", kind: "page" },
     { href: "/fish/shxamiani-tevzebi", key: "venomousFish", kind: "page" },
