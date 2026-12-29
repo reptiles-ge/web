@@ -17,8 +17,6 @@ export const GUIDES_INDEX_PATHS = {
   hunters: "/guides/hunters",
 } as const satisfies Record<GuidesIndexView, string>;
 
-export type GuidesIndexPath = (typeof GUIDES_INDEX_PATHS)[GuidesIndexView];
-
 export const GUIDE_AUDIENCE_GUIDE_IDS: Record<
   GuideAudienceId,
   readonly string[]

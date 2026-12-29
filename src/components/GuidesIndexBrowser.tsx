@@ -48,10 +48,7 @@ export function GuidesIndexBrowser({
       >
         {searchable ? (
           <div className="px-6 lg:order-last lg:px-0">
-            <div
-              className="flex h-11 w-full items-center gap-2.5 rounded-full bg-white px-4 shadow-[0_1px_2px_rgba(14,20,17,0.05)] focus-within:ring-2 focus-within:ring-primary lg:w-[260px] dark:bg-card"
-              role="search"
-            >
+            <search className="flex h-11 w-full items-center gap-2.5 rounded-full bg-white px-4 shadow-[0_1px_2px_rgba(14,20,17,0.05)] focus-within:ring-2 focus-within:ring-primary lg:w-[260px] dark:bg-card">
               <Search
                 aria-hidden="true"
                 className="size-4 shrink-0 text-muted-foreground"
@@ -68,7 +65,7 @@ export function GuidesIndexBrowser({
                 type="search"
                 value={query}
               />
-            </div>
+            </search>
           </div>
         ) : null}
         {chips}
