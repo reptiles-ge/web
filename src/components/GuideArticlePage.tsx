@@ -4,11 +4,14 @@ import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import type {
-  GuideArticle,
   GuideArticleImage,
   GuideArticleSection,
 } from "@/data/guideArticles";
 import type { GuideArticleCopy } from "@/data/guideArticleTypes";
+import type {
+  GuideArticleSummary,
+  PublishedGuide,
+} from "@/lib/guideArticlesApi";
 
 import { ContentAttribution } from "@/components/ContentAttribution";
 import { CoverImage } from "@/components/CoverImage";
@@ -22,6 +25,7 @@ import { Link } from "@/i18n/navigation";
 import { type AppLocale } from "@/i18n/routing";
 import { formatContentDate } from "@/lib/formatDate";
 import { GROUP_HUBS } from "@/lib/groupHubs";
+import { guideArticleHref } from "@/lib/guideArticleHref";
 import { getSpeciesCatalog } from "@/lib/speciesCatalogApi";
 import { speciesHref } from "@/lib/speciesRoutes";
 import { hasMeaningfulUpdate } from "@/lib/structuredDataDates";
@@ -37,10 +41,10 @@ const DANGEROUS_ANIMALS_RELATED = new Set([
 ]);
 
 type GuideArticlePageProps = {
-  article: GuideArticle;
+  article: PublishedGuide;
   dates: { dateModified: string; datePublished: string };
   locale: AppLocale;
-  related: readonly GuideArticle[];
+  related: readonly GuideArticleSummary[];
 };
 
 export async function GuideArticlePage({
@@ -271,7 +275,7 @@ function GuideArticleRelated({
   hubLabel: string;
   locale: AppLocale;
   parentHref: ComponentProps<typeof Link>["href"];
-  related: readonly GuideArticle[];
+  related: readonly GuideArticleSummary[];
   relatedLabel: string;
   relatedSpecies: ReadonlyArray<{
     commonName: string;
@@ -290,7 +294,7 @@ function GuideArticleRelated({
           <li className="flex" key={item.id}>
             <Link
               className="group flex w-full flex-col justify-between gap-6 rounded-card border border-border bg-card p-6 transition-colors hover:bg-background"
-              href={item.pathname}
+              href={guideArticleHref(item)}
             >
               <span className="font-display text-[18px] font-semibold text-foreground transition-colors group-hover:text-primary">
                 {item.copy[locale].title}
@@ -377,7 +381,7 @@ function GuideArticleSectionView({
   section,
 }: {
   anchor: string;
-  article: GuideArticle;
+  article: PublishedGuide;
   index: number;
   locale: AppLocale;
   section: GuideArticleSection;

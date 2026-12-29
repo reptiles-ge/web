@@ -2,7 +2,6 @@ import type { AuthorProfile } from "@/data/authors";
 import type { AppLocale } from "@/i18n/routing";
 
 import {
-  guideArticleModifiedAt,
   messageNamespaceModifiedAt,
   pageFileModifiedAt,
 } from "@/data/contentDates.generated";
@@ -248,7 +247,6 @@ function pageMembersDate(
 function pageOwnModifiedDate(path: string, locale: AppLocale) {
   return latestDate([
     sitemapPathLastModified(path),
-    guideArticleModifiedAt[path],
     pageFileModifiedAt[path],
     messagesDate(namespacesByPath().get(path) ?? [], locale),
   ]);

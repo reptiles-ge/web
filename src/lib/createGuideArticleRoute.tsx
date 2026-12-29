@@ -9,16 +9,18 @@ import type { GuideArticlePath } from "@/data/guideArticlePaths";
 import { CoverImagePreload } from "@/components/CoverImagePreload";
 import { GuideArticlePage } from "@/components/GuideArticlePage";
 import { JsonLd } from "@/components/JsonLd";
-import {
-  getGuideArticleByPath,
-  getGuideArticles,
-  type GuideArticle,
-  type GuideArticleImage,
-} from "@/data/guideArticles";
+import { type GuideArticleImage } from "@/data/guideArticles";
 import { optimizedEntry, optimizedImgSrc } from "@/data/optimizedImages";
 import { openGraphLocale } from "@/i18n/localeMeta";
 import { type AppLocale, routing } from "@/i18n/routing";
 import { GROUP_HUBS } from "@/lib/groupHubs";
+import { guideArticleHref } from "@/lib/guideArticleHref";
+import {
+  getPublishedGuide,
+  getPublishedGuideByPath,
+  getPublishedGuides,
+  type PublishedGuide,
+} from "@/lib/guideArticlesApi";
 import { guideImageRights } from "@/lib/imageRights";
 import { kaMetaDescriptionOverride } from "@/lib/kaMetaDescriptionOverrides";
 import {
@@ -38,23 +40,49 @@ import {
   siteConfig,
   siteEntityId,
 } from "@/lib/site";
-import { pageDateFields } from "@/lib/structuredDataDates";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: string; slug?: string }> };
 
 const HERO_SIZES = "(max-width: 1023px) 100vw, 1400px";
 const RELATED_LIMIT = 5;
 
 export function createGuideArticleRoute(pathname: GuideArticlePath) {
-  const article = getGuideArticleByPath(pathname);
-  const parent = GROUP_HUBS[article.parentHub];
+  return guideRoute(() => getPublishedGuideByPath(pathname));
+}
 
-  async function generateMetadata({ params }: Props): Promise<Metadata> {
+export function createManagedGuideRoute() {
+  return guideRoute(async ({ params }) => {
+    const { slug } = await params;
+    if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
+    const found = await getPublishedGuide(slug);
+    return found?.pathname === `/guides/${slug}` ? found : null;
+  });
+}
+
+function guideImageObject(image: GuideArticleImage, locale: AppLocale) {
+  const { height, url, width } = renderedImage(image);
+  return {
+    "@type": "ImageObject",
+    caption: image.alt[locale],
+    contentUrl: url,
+    height,
+    url,
+    width,
+    ...guideImageRights(image, locale),
+  };
+}
+
+function guideRoute(load: (props: Props) => Promise<null | PublishedGuide>) {
+  async function generateMetadata(props: Props): Promise<Metadata> {
+    const { params } = props;
     const { locale: value } = await params;
     if (!hasLocale(routing.locales, value)) return {};
     const locale = value;
+    const article = await load(props);
+    if (!article) notFound();
+    const href = guideArticleHref(article);
     const copy = article.copy[locale];
-    const url = absoluteUrl(localePath(locale, pathname));
+    const url = absoluteUrl(localePath(locale, href));
     const description = kaMetaDescriptionOverride(
       locale,
       new URL(url).pathname,
@@ -63,7 +91,7 @@ export function createGuideArticleRoute(pathname: GuideArticlePath) {
     const image = guideShareImage(article, locale);
 
     return {
-      alternates: localeAlternates(locale, pathname),
+      alternates: localeAlternates(locale, href),
       description,
       openGraph: {
         description,
@@ -84,19 +112,27 @@ export function createGuideArticleRoute(pathname: GuideArticlePath) {
     };
   }
 
-  async function Page({ params }: Props) {
+  async function Page(props: Props) {
+    const { params } = props;
     const { locale: value } = await params;
     if (!hasLocale(routing.locales, value)) notFound();
     const locale = value;
     setRequestLocale(locale);
+    const article = await load(props);
+    if (!article) notFound();
+    const href = guideArticleHref(article);
+    const parent = GROUP_HUBS[article.parentHub];
 
     const [tShared, tParent] = await Promise.all([
       getTranslations({ locale, namespace: "groupHubShared" }),
       getTranslations({ locale, namespace: parent.messageKey }),
     ]);
     const copy = article.copy[locale];
-    const url = absoluteUrl(localePath(locale, pathname));
-    const dates = await pageDateFields(pathname, locale);
+    const url = absoluteUrl(localePath(locale, href));
+    const dates = {
+      dateModified: article.updatedAt,
+      datePublished: article.publishedAt,
+    };
     const shareImage = guideShareImage(article, locale);
     const heroImage = guideImageObject(article.hero, locale);
     const heroRights = guideImageRights(article.hero, locale);
@@ -150,7 +186,7 @@ export function createGuideArticleRoute(pathname: GuideArticlePath) {
           article={article}
           dates={dates}
           locale={locale}
-          related={relatedGuideArticles(article)}
+          related={await relatedGuideArticles(article)}
         />
       </>
     );
@@ -163,28 +199,17 @@ export function createGuideArticleRoute(pathname: GuideArticlePath) {
   };
 }
 
-function guideImageObject(image: GuideArticleImage, locale: AppLocale) {
-  const { height, url, width } = renderedImage(image);
-  return {
-    "@type": "ImageObject",
-    caption: image.alt[locale],
-    contentUrl: url,
-    height,
-    url,
-    width,
-    ...guideImageRights(image, locale),
-  };
-}
-
-function guideShareImage(article: GuideArticle, locale: AppLocale) {
+function guideShareImage(article: PublishedGuide, locale: AppLocale) {
   return openGraphJpeg(
     absoluteImageUrl(article.ogImage),
     article.hero.alt[locale],
   );
 }
 
-function relatedGuideArticles(article: GuideArticle) {
-  const others = getGuideArticles().filter((item) => item.id !== article.id);
+async function relatedGuideArticles(article: PublishedGuide) {
+  const others = (await getPublishedGuides()).filter(
+    (item) => item.id !== article.id,
+  );
   if (article.relatedGuideIds) {
     return article.relatedGuideIds.flatMap((id) =>
       others.filter((item) => item.id === id),

@@ -61,7 +61,7 @@ describe("clearCaches", () => {
 
   it("names the scopes the routes clear", () => {
     expect(SPECIES_LIST_SCOPE).toEqual(["species"]);
-    expect(CONTENT_SCOPE).toEqual(["species", "authors", "news"]);
+    expect(CONTENT_SCOPE).toEqual(["species", "authors", "guides", "news"]);
     expect(speciesPagesScope(["a", "b-c"])).toEqual([
       "species:a",
       "species:b-c",

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { buildSearchIndex } from "@/lib/searchIndexBuild";
 import { flattenGroups, searchIndex } from "@/lib/siteSearch";
 
+import { getGuideArticles } from "../../tests/fixtures/guideArticles";
 import { getPublishedNewsArticles } from "../../tests/fixtures/newsSeed";
 import {
   searchCatalogsFixture,
@@ -14,12 +15,14 @@ const kaIndex = buildSearchIndex(
   searchCatalogsFixture(),
   searchContributorsFixture(),
   getPublishedNewsArticles(),
+  getGuideArticles(),
 );
 const ruIndex = buildSearchIndex(
   "ru",
   searchCatalogsFixture(),
   searchContributorsFixture(),
   getPublishedNewsArticles(),
+  getGuideArticles(),
 );
 
 describe("search scoring", () => {

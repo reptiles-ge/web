@@ -1,6 +1,7 @@
 import { hasLocale } from "next-intl";
 
 import { type AppLocale, routing } from "@/i18n/routing";
+import { getPublishedGuide, getPublishedGuides } from "@/lib/guideArticlesApi";
 import {
   buildLlmsFullText,
   buildLlmsIndexText,
@@ -27,7 +28,7 @@ export async function llmsFileResponse(kind: LlmsFileKind, locale: string) {
     const path = full ? llmsFullPath(locale) : llmsIndexPath(locale);
     return Response.redirect(absoluteUrl(path), 301);
   }
-  const catalog = await loadLlmsSpecies(locale);
+  const catalog = await loadLlmsSpecies(locale, full);
   const body = full
     ? buildLlmsFullText(catalog, locale)
     : buildLlmsIndexText(catalog, locale);
@@ -42,16 +43,22 @@ export function llmsStaticParams() {
     .map((locale) => ({ locale }));
 }
 
-export async function loadLlmsSpecies(locale: AppLocale) {
+export async function loadLlmsSpecies(locale: AppLocale, full = false) {
   const locales = [
     ...new Set<AppLocale>(["en", locale, routing.defaultLocale]),
   ];
-  const [lists, news] = await Promise.all([
+  const [lists, news, guides] = await Promise.all([
     Promise.all(locales.map((item) => getSpeciesCatalog(item, "full"))),
     getNewsSummaries(),
+    getPublishedGuides(),
   ]);
+  const details = full
+    ? await Promise.all(guides.map(({ id }) => getPublishedGuide(id)))
+    : [];
   return createLlmsSpecies(
     Object.fromEntries(locales.map((item, index) => [item, lists[index]])),
     news,
+    guides,
+    details.filter((item) => item !== null),
   );
 }

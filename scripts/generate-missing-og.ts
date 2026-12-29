@@ -7,7 +7,7 @@ import {
   resolveOgImageConfig,
 } from "@reptiles-ge/img-compression";
 import type { StorageAdapter } from "@reptiles-ge/img-compression/storage";
-import { getGuideArticles } from "../src/data/guideArticles";
+import { getPublishedGuides } from "../src/lib/guideArticlesApi";
 import { OPTIMIZED_BASE_URL as optimizedBaseUrl } from "../src/lib/optimizedImageSources";
 import { optimizedEntry } from "../src/data/optimizedImages";
 import { absoluteImageUrl, CDN_BASE, speciesOgImageUrl } from "../src/lib/site";
@@ -149,9 +149,9 @@ function collectSpeciesTargets(
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
-function collectGuideTargets(ids: string[]): GuideOgTarget[] {
+async function collectGuideTargets(ids: string[]): Promise<GuideOgTarget[]> {
   const wanted = new Set(ids);
-  const articles = getGuideArticles();
+  const articles = await getPublishedGuides();
   const known = new Set(articles.map((article) => article.id));
 
   for (const id of wanted) {
@@ -171,10 +171,10 @@ function collectGuideTargets(ids: string[]): GuideOgTarget[] {
     .sort((a, b) => a.id.localeCompare(b.id));
 }
 
-function collectTargets(
+async function collectTargets(
   options: CliOptions,
   catalog: ReadonlyArray<{ id: string; image: string }>,
-): OgTarget[] {
+): Promise<OgTarget[]> {
   const hasSpeciesFilter = options.speciesIds.length > 0;
   const hasGuideFilter = options.guideIds.length > 0;
 
@@ -185,7 +185,7 @@ function collectTargets(
   const guides =
     hasSpeciesFilter && !hasGuideFilter
       ? []
-      : collectGuideTargets(options.guideIds);
+      : await collectGuideTargets(options.guideIds);
 
   return [...species, ...guides];
 }
@@ -305,7 +305,7 @@ async function main() {
 
   const og = resolveOgImageConfig();
   const config = resolveImageConfig();
-  const targets = collectTargets(
+  const targets = await collectTargets(
     options,
     (await getSpeciesCatalog("ka")).filter(
       (item): item is typeof item & { image: string } => Boolean(item.image),

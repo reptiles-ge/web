@@ -3,11 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { GUIDE_ARTICLE_PATHS } from "@/data/guideArticlePaths";
-import {
-  getGuideArticles,
-  getGuideArticlesForHub,
-  guideArticleSectionAnchor,
-} from "@/data/guideArticles";
+import { guideArticleSectionAnchor } from "@/data/guideArticles";
 import { optimizedEntry } from "@/data/optimizedImages";
 import { sitemapPathDatePublished } from "@/data/pageLastModified";
 import { images as siteMedia } from "@/data/speciesMedia";
@@ -20,6 +16,10 @@ import { findPageReferences } from "@/lib/pageTalkProse";
 import { SPECIES_HUBS } from "@/lib/speciesHubs";
 import { pageDateFields } from "@/lib/structuredDataDates";
 
+import {
+  getGuideArticles,
+  getGuideArticlesForHub,
+} from "../../tests/fixtures/guideArticles";
 import { speciesFixture } from "../../tests/fixtures/speciesCatalog";
 import { liveSpeciesGroups } from "../../tests/support/liveSpeciesGroups";
 

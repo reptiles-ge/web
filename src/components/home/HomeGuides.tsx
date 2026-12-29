@@ -3,8 +3,9 @@ import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 
 import { CoverImage } from "@/components/CoverImage";
-import { getGuideArticles } from "@/data/guideArticles";
 import { Link } from "@/i18n/navigation";
+import { guideArticleHref } from "@/lib/guideArticleHref";
+import { getPublishedGuides } from "@/lib/guideArticlesApi";
 
 const FEATURED_GUIDE_IDS = [
   "bat-in-house",
@@ -15,7 +16,7 @@ const FEATURED_GUIDE_IDS = [
 
 export async function HomeGuides({ locale }: { locale: AppLocale }) {
   const t = await getTranslations({ locale, namespace: "home.guides" });
-  const articles = getGuideArticles();
+  const articles = await getPublishedGuides();
   const featured = FEATURED_GUIDE_IDS.map((id) =>
     articles.find((article) => article.id === id),
   ).filter((article) => article != null);
@@ -52,7 +53,7 @@ export async function HomeGuides({ locale }: { locale: AppLocale }) {
             >
               <Link
                 className="group block h-full rounded-[26px] bg-card p-2.5 pb-5 shadow-[0_16px_40px_rgba(14,20,17,0.06)] transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary lg:rounded-[30px] lg:p-3 lg:pb-[22px]"
-                href={article.pathname}
+                href={guideArticleHref(article)}
               >
                 <span className="relative block aspect-3/2 overflow-hidden rounded-[20px] bg-ink">
                   <CoverImage
@@ -88,7 +89,7 @@ export async function HomeGuides({ locale }: { locale: AppLocale }) {
               <li className="shrink-0" key={article.id}>
                 <Link
                   className="inline-flex min-h-11 items-center rounded-full border border-transparent bg-card px-[18px] text-[13px] font-medium whitespace-nowrap text-foreground shadow-[0_1px_2px_rgba(14,20,17,0.05)] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  href={article.pathname}
+                  href={guideArticleHref(article)}
                 >
                   {article.search.title[locale]}
                 </Link>

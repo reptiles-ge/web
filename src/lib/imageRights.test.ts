@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 
-import { getGuideArticles } from "@/data/guideArticles";
 import { photoLicenses } from "@/data/photoLicenses";
 import { pathnames } from "@/i18n/pathnames";
 import { routing } from "@/i18n/routing";
@@ -18,6 +17,7 @@ import { newsImageRights } from "@/lib/newsVisual";
 import { galleryImageObject } from "@/lib/photoMeta";
 import { speciesOgImageUrl, speciesPageUrl } from "@/lib/site";
 
+import { getGuideArticles } from "../../tests/fixtures/guideArticles";
 import { getPublishedNewsArticles } from "../../tests/fixtures/newsSeed";
 import {
   catalogSpeciesFixture,

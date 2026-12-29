@@ -3,10 +3,11 @@ import { getTranslations } from "next-intl/server";
 
 import type { AppLocale } from "@/i18n/routing";
 
-import { getGuideArticles } from "@/data/guideArticles";
 import { Link } from "@/i18n/navigation";
+import { guideArticleHref } from "@/lib/guideArticleHref";
+import { getPublishedGuides } from "@/lib/guideArticlesApi";
 
-const hubs = [
+const mainLinks = [
   { href: "/species", key: "species" as const },
   { href: "/snakes", key: "snakes" as const },
   { href: "/lizards", key: "lizards" as const },
@@ -21,10 +22,8 @@ const hubs = [
   { href: "/spiders/obobis-nakbeni", key: "spiderBite" as const },
   { href: "/mammals/tura-ezoshi", key: "jackalYard" as const },
   { href: "/mammals/datvi-shekhvedra", key: "bearEncounter" as const },
-  ...getGuideArticles().map((article) => ({
-    href: article.pathname,
-    key: article.messageKey,
-  })),
+] as const;
+const extraLinks = [
   { href: "/lizards/xvliki-sakhlshi", key: "lizardHouse" as const },
   { href: "/lizards/identifikacia", key: "lizardIdentify" as const },
   { href: "/amphibians/bayayi", key: "frogs" as const },
@@ -34,6 +33,25 @@ const hubs = [
 
 export async function HomeSeo({ locale }: { locale: AppLocale }) {
   const t = await getTranslations({ locale, namespace: "home.seo" });
+  const hubs = [
+    ...mainLinks.map((item) => ({
+      href: item.href,
+      key: item.key,
+      label: t(`links.${item.key}`),
+    })),
+    ...(await getPublishedGuides()).map((article) => ({
+      href: guideArticleHref(article),
+      key: article.id,
+      label: article.messageKey
+        ? t(`links.${article.messageKey}`)
+        : article.copy[locale].title,
+    })),
+    ...extraLinks.map((item) => ({
+      href: item.href,
+      key: item.key,
+      label: t(`links.${item.key}`),
+    })),
+  ];
   const columns = [
     { links: hubs.slice(0, 10), title: t("directoryExplore") },
     { links: hubs.slice(10, 22), title: t("directoryGuides") },
@@ -69,7 +87,7 @@ export async function HomeSeo({ locale }: { locale: AppLocale }) {
                         className="block py-1.5 text-[13px] leading-[1.35] text-foreground/85 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         href={hub.href}
                       >
-                        {t(`links.${hub.key}`)}
+                        {hub.label}
                       </Link>
                     </li>
                   ))}
@@ -97,7 +115,7 @@ export async function HomeSeo({ locale }: { locale: AppLocale }) {
                         className="block min-h-10 py-2 text-[14px] leading-snug text-foreground/80"
                         href={hub.href}
                       >
-                        {t(`links.${hub.key}`)}
+                        {hub.label}
                       </Link>
                     </li>
                   ))}

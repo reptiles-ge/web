@@ -10,9 +10,10 @@ import { BackToTop, FooterLanguageSwitch } from "@/components/FooterControls";
 import { LocalizedLink } from "@/components/LocalizedLink";
 import { Logo } from "@/components/Logo";
 import { FacebookGlyph, InstagramGlyph } from "@/components/SocialGlyphs";
-import { getGuideArticles } from "@/data/guideArticles";
 import { releaseVersion } from "@/data/releaseVersion.generated";
 import { cn } from "@/lib/cn";
+import { guideArticleHref } from "@/lib/guideArticleHref";
+import { getPublishedGuides } from "@/lib/guideArticlesApi";
 import { STATUS_PAGE_URL } from "@/lib/site";
 
 type FooterHref = ComponentProps<typeof LocalizedLink>["href"];
@@ -49,16 +50,14 @@ const footerGuideIds = new Set([
   "tick-bite",
 ]);
 
-const guideLinks = [
+const beforeGuideLinks = [
   {
     href: "/snakes/shxamiani-gvelis-amocnoba" as const,
     labelKey: "snakeIdentify" as const,
   },
-  ...getGuideArticles().flatMap((article) =>
-    footerGuideIds.has(article.id)
-      ? [{ href: article.pathname, labelKey: article.messageKey }]
-      : [],
-  ),
+];
+
+const afterGuideLinks = [
   {
     href: "/mammals/datvi-shekhvedra" as const,
     labelKey: "bearEncounter" as const,
@@ -79,10 +78,6 @@ const companyLinks = [
   { href: "/photo-use" as const, labelKey: "photoUse" as const },
   { href: "/developers" as const, labelKey: "developers" as const },
 ];
-
-const biteGuide = getGuideArticles().find(
-  (article) => article.id === "snake-bite",
-);
 
 const eyebrowClass =
   "text-[11px] font-medium tracking-[0.18em] text-white/50 uppercase";
@@ -106,7 +101,20 @@ export async function Footer({
       labelKey: Parameters<typeof t>[0];
     }>,
   ) => items.map((item) => ({ href: item.href, label: t(item.labelKey) }));
-  const guides = toLinks(guideLinks);
+  const articles = await getPublishedGuides();
+  const biteGuide = articles.find((article) => article.id === "snake-bite");
+  const guides = [
+    ...toLinks(beforeGuideLinks),
+    ...articles
+      .filter((article) => footerGuideIds.has(article.id))
+      .map((article) => ({
+        href: guideArticleHref(article),
+        label: article.messageKey
+          ? t(article.messageKey)
+          : article.copy[locale].title,
+      })),
+    ...toLinks(afterGuideLinks),
+  ];
   const venomousLinks = venomous.map((item) => ({
     href: item.href,
     label: item.commonName,
@@ -208,7 +216,7 @@ export async function Footer({
           {biteGuide ? (
             <LocalizedLink
               className="tap-target inline-flex h-10 shrink-0 items-center gap-1.5 px-3.5 text-[14px] font-medium text-white/86 transition-colors hover:text-white"
-              href={biteGuide.pathname}
+              href={guideArticleHref(biteGuide)}
               locale={locale}
             >
               {t("biteGuide")}

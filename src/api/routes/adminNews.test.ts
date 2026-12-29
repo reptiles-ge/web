@@ -385,7 +385,7 @@ describe("POST /v1/admin/news/:slug/revalidate", () => {
     expect(request.url).toBe("https://reptiles.ge/api/revalidate");
     expect(request.headers.get("Authorization")).toBe("Bearer site-secret");
     expect(JSON.parse(await request.clone().text())).toEqual({
-      tags: ["species", "authors", "news"],
+      tags: ["species", "authors", "guides", "news"],
     });
   });
 
@@ -458,7 +458,7 @@ describe("POST /v1/admin/news/revalidate", () => {
     const [request] = siteFetch.mock.calls[0]!;
     expect(request.url).toBe("https://reptiles.ge/api/revalidate");
     expect(JSON.parse(await request.clone().text())).toEqual({
-      tags: ["species", "authors", "news"],
+      tags: ["species", "authors", "guides", "news"],
     });
   });
 

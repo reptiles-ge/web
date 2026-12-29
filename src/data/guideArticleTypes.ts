@@ -107,9 +107,3 @@ type GuideArticleSearch = {
   subtitle: Record<AppLocale, string>;
   title: Record<AppLocale, string>;
 };
-
-export function defineGuideArticle<ImageKey extends string = never>(
-  article: GuideArticle<ImageKey>,
-): GuideArticle<ImageKey> {
-  return article;
-}
