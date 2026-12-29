@@ -3,6 +3,10 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { GUIDE_ARTICLE_PATHS } from "@/data/guideArticlePaths";
+import {
+  GUIDE_ARTICLE_ROUTES,
+  guideArticleRoute,
+} from "@/data/guideArticleRoutes";
 import { guideArticleSectionAnchor } from "@/data/guideArticles";
 import { optimizedEntry } from "@/data/optimizedImages";
 import { sitemapPathDatePublished } from "@/data/pageLastModified";
@@ -90,10 +94,12 @@ describe("guide article registry", () => {
     for (const locale of routing.locales) {
       for (const key of [
         "contents",
+        "editorial",
         "faq",
-        "related",
-        "relatedSpecies",
+        "otherGuides",
+        "share",
         "sources",
+        "speciesProfile",
         "summary",
       ]) {
         expect(
@@ -343,27 +349,45 @@ describe.each(articles.map((article) => [article.id, article] as const))(
       }
     });
 
-    it("is routed with localized pathnames, reserved slugs, and redirects", () => {
+    it("is routed under the guides section with redirects from its old URLs", () => {
+      const route = guideArticleRoute(article.pathname);
+      const legacy = GUIDE_ARTICLE_ROUTES[article.pathname];
       const localized: Record<"en" | "ka" | "ru" | "tr", string> =
-        pathnames[article.pathname];
+        pathnames[route];
+      expect(route.startsWith("/guides/")).toBe(true);
+      expect(localized.ka.startsWith("/gidebi/")).toBe(true);
       expect(localized.en).toBe(localized.ru);
-      expect(localized.en).toBe(localized.tr);
+      expect(localized.tr).toBe(
+        localized.en.replace("/guides/", "/rehberler/"),
+      );
       const reserved = RESERVED_HUB_SLUGS[article.parentHub];
-      for (const value of [article.pathname, localized.ka, localized.en]) {
+      for (const value of [
+        article.pathname,
+        legacy.legacyKa,
+        legacy.legacyLatin,
+      ]) {
         const slug = value.split("/").at(-1) ?? "";
         expect(reserved, value).toContain(slug);
       }
 
       const redirects = guideArticleRedirects();
-      if (localized.en !== localized.ka) {
-        expect(redirects.ka[localized.en]).toBe(localized.ka);
-        expect(redirects.prefixed[localized.ka]).toBe(localized.en);
+      for (const from of [
+        article.pathname,
+        legacy.legacyKa,
+        legacy.legacyLatin,
+      ]) {
+        expect(redirects.ka[from], from).toBe(localized.ka);
+        for (const locale of ["en", "ru", "tr"] as const) {
+          expect(redirects.prefixed[locale][from], from).toBe(
+            localized[locale],
+          );
+        }
       }
 
       const page = path.join(
         process.cwd(),
         "src/app/[locale]",
-        article.pathname,
+        route,
         "page.tsx",
       );
       expect(fs.existsSync(page), page).toBe(true);
@@ -388,7 +412,7 @@ describe.each(articles.map((article) => [article.id, article] as const))(
 
     it("is linked from its hub, the footer, and the home SEO block", () => {
       expect(HUB_CLUSTER_CARDS[article.parentHub]).toContainEqual({
-        href: article.pathname,
+        href: guideArticleRoute(article.pathname),
         key: article.messageKey,
         kind: "page",
       });

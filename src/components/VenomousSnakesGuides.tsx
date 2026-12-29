@@ -175,7 +175,7 @@ export async function VenomousSnakesGuides({
                       bite: (chunks) => (
                         <Link
                           className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                          href="/snakes/gvelis-nakbeni"
+                          href="/guides/gvelis-nakbeni"
                         >
                           {chunks}
                         </Link>
@@ -217,7 +217,7 @@ export async function VenomousSnakesGuides({
             <div>
               <Link
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-medium text-white transition-opacity hover:opacity-90 dark:text-ink"
-                href="/snakes/gveli-ezoshi"
+                href="/guides/gveli-ezoshi"
               >
                 {t("yardCta")}
                 <ArrowUpRight className="size-4" />
@@ -244,7 +244,7 @@ export async function VenomousSnakesGuides({
                 body={t("biteBody")}
                 cta={t("biteCta")}
                 eyebrow={t("biteEyebrow")}
-                href="/snakes/gvelis-nakbeni"
+                href="/guides/gvelis-nakbeni"
                 title={t("biteTitle")}
               />
             </div>

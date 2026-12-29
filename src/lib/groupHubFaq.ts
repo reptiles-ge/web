@@ -13,9 +13,9 @@ const HUB_FAQ_LINKS: Partial<
   },
   insects: {
     2: {
-      bedbug: "/insects/baghlinjo-sakhlshi",
-      cockroach: "/insects/taraknebi-sakhlshi",
-      stinkbug: "/insects/farosana-sakhlshi",
+      bedbug: "/guides/baghlinjo-sakhlshi",
+      cockroach: "/guides/taraknebi-sakhlshi",
+      stinkbug: "/guides/farosana-sakhlshi",
     },
   },
   lizards: {
@@ -27,13 +27,13 @@ const HUB_FAQ_LINKS: Partial<
     5: { bear: "/mammals/datvi-shekhvedra", jackal: "/mammals/tura-ezoshi" },
   },
   scorpions: {
-    5: { sting: "/scorpions/morielis-nakbeni" },
+    5: { sting: "/guides/morielis-nakbeni" },
   },
   snakes: {
     2: { venomous: "/venomous-snakes" },
     3: { identify: "/snakes/shxamiani-gvelis-amocnoba" },
     4: { range: "/snakes/gavrtseleba" },
-    5: { bite: "/snakes/gvelis-nakbeni", yard: "/snakes/gveli-ezoshi" },
+    5: { bite: "/guides/gvelis-nakbeni", yard: "/guides/gveli-ezoshi" },
   },
   spiders: {
     5: {

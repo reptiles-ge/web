@@ -133,7 +133,7 @@ export async function VenomousSnakesSpecies({
                     bite: (chunks) => (
                       <Link
                         className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                        href="/snakes/gvelis-nakbeni"
+                        href="/guides/gvelis-nakbeni"
                       >
                         {chunks}
                       </Link>

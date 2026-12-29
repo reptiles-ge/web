@@ -14,7 +14,7 @@ const GUIDES = [
     href: "/snakes/shxamiani-gvelis-amocnoba" as const,
     key: "identify" as const,
   },
-  { href: "/snakes/gveli-ezoshi" as const, key: "yard" as const },
+  { href: "/guides/gveli-ezoshi" as const, key: "yard" as const },
   { href: null, key: "quiz" as const },
 ];
 
@@ -105,7 +105,7 @@ export async function HomeField({ locale }: { locale: AppLocale }) {
               </Link>
               <Link
                 className="inline-flex min-h-12 items-center rounded-full border border-border bg-card px-5 text-[14px] font-medium text-foreground hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                href="/snakes/gvelis-nakbeni"
+                href="/guides/gvelis-nakbeni"
               >
                 {tSafety("bite")}
               </Link>

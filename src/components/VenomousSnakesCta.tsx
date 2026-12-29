@@ -53,13 +53,13 @@ export async function VenomousSnakesCta({
             </Link>
             <Link
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-[14px] font-medium text-white/85 backdrop-blur-md transition-colors hover:border-white/35 hover:text-white"
-              href="/snakes/gvelis-nakbeni"
+              href="/guides/gvelis-nakbeni"
             >
               {t("ctaBite")}
             </Link>
             <Link
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3.5 text-[14px] font-medium text-white/85 backdrop-blur-md transition-colors hover:border-white/35 hover:text-white"
-              href="/snakes/gveli-ezoshi"
+              href="/guides/gveli-ezoshi"
             >
               {t("yardCta")}
             </Link>

@@ -5,11 +5,11 @@ import { speciesGroup } from "@/data/speciesAtlasMetaTable";
 import { type CatalogCard } from "@/lib/speciesCatalogApi";
 
 export const BITE_GUIDES = [
-  { href: "/snakes/gvelis-nakbeni", key: "snakeBite" },
-  { href: "/snakes/giurzas-nakbeni", key: "gyurzaBite" },
+  { href: "/guides/gvelis-nakbeni", key: "snakeBite" },
+  { href: "/guides/giurzas-nakbeni", key: "gyurzaBite" },
   { href: "/spiders/obobis-nakbeni", key: "spiderBite" },
-  { href: "/scorpions/morielis-nakbeni", key: "scorpionSting" },
-  { href: "/insects/tkipis-nakbeni", key: "tickBite" },
+  { href: "/guides/morielis-nakbeni", key: "scorpionSting" },
+  { href: "/guides/tkipis-nakbeni", key: "tickBite" },
 ] as const;
 
 type DangerousAnimalGuide = (typeof BITE_GUIDES)[number];

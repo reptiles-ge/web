@@ -1,5 +1,7 @@
 import type { GuideArticlePath } from "@/data/guideArticlePaths";
 
+import { guideArticleRoute } from "@/data/guideArticleRoutes";
+
 export function guideArticleHref(article: { id: string; pathname: string }) {
   if (article.pathname === `/guides/${article.id}`) {
     return {
@@ -7,5 +9,5 @@ export function guideArticleHref(article: { id: string; pathname: string }) {
       pathname: "/guides/[slug]" as const,
     };
   }
-  return article.pathname as GuideArticlePath;
+  return guideArticleRoute(article.pathname as GuideArticlePath);
 }

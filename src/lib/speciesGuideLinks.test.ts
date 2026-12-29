@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { guideArticleRoute } from "@/data/guideArticleRoutes";
 import { routing } from "@/i18n/routing";
 import {
   getSpeciesProfileGuideLinks,
@@ -46,7 +47,7 @@ describe("species profile guide links", () => {
           getGuideArticles(),
         ).map((link) => (link.kind === "page" ? link.href : null));
         expect(hrefs, `${id} -> ${article.pathname}`).toContain(
-          article.pathname,
+          guideArticleRoute(article.pathname),
         );
       }
     }
@@ -57,7 +58,7 @@ describe("species profile guide links", () => {
       for (const id of article.profileSpeciesIds ?? []) {
         const hrefs = profileHrefs(id);
         expect(hrefs, `${id} -> ${article.pathname}`).toContain(
-          article.pathname,
+          guideArticleRoute(article.pathname),
         );
       }
     }
@@ -70,10 +71,10 @@ describe("species profile guide links", () => {
       "rhinolophus-blasii",
       "rhinolophus-mehelyi",
     ]) {
-      expect(profileHrefs(id), id).not.toContain("/mammals/ghamura-sakhlshi");
+      expect(profileHrefs(id), id).not.toContain("/guides/ghamura-sakhlshi");
     }
     expect(profileHrefs("rattus-norvegicus")).not.toContain(
-      "/mammals/tagvi-sakhlshi",
+      "/guides/tagvi-sakhlshi",
     );
   });
 
@@ -81,9 +82,9 @@ describe("species profile guide links", () => {
     const pairs = [
       ["canis-aureus", "/mammals/tura-ezoshi"],
       ["ursus-arctos", "/mammals/datvi-shekhvedra"],
-      ["blatta-orientalis", "/insects/taraknebi-sakhlshi"],
-      ["cimex-lectularius", "/insects/baghlinjo-sakhlshi"],
-      ["halyomorpha-halys", "/insects/farosana-sakhlshi"],
+      ["blatta-orientalis", "/guides/taraknebi-sakhlshi"],
+      ["cimex-lectularius", "/guides/baghlinjo-sakhlshi"],
+      ["halyomorpha-halys", "/guides/farosana-sakhlshi"],
     ] as const;
     for (const [id, href] of pairs) {
       const [first] = getSpeciesProfileGuideLinks(

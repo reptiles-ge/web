@@ -53,7 +53,7 @@ describe("SpeciesCautionSection", () => {
     expect(terms).toEqual(["Where", "When", "Why it bites", "If you meet it"]);
     expect(screen.getByRole("link", { name: /Snake bite/ })).toHaveAttribute(
       "href",
-      "/snakes/gvelis-nakbeni",
+      "/guides/gvelis-nakbeni",
     );
     const list = screen.getAllByRole("term")[0]!.closest("dl")!;
     expect(list.className).toContain("lg:grid-cols-4");

@@ -1,18 +1,34 @@
-import { GUIDE_ARTICLE_PATHS } from "../data/guideArticlePaths";
+import type { PrefixedLocale } from "./localeMeta";
+
+import { GUIDE_ARTICLE_ROUTES } from "../data/guideArticleRoutes";
 import { pathnames } from "./pathnames";
 
 export function guideArticleRedirects() {
   const ka: Record<string, string> = {};
-  const prefixed: Record<string, string> = {};
+  const prefixed: Record<PrefixedLocale, Record<string, string>> = {
+    en: {},
+    ru: {},
+    tr: {},
+  };
 
-  for (const path of GUIDE_ARTICLE_PATHS) {
-    const { en: latin, ka: kaPath }: Record<"en" | "ka", string> =
-      pathnames[path];
-    for (const from of [path, latin]) {
-      if (from !== kaPath) ka[from] = kaPath;
+  for (const [legacy, entry] of Object.entries(GUIDE_ARTICLE_ROUTES)) {
+    const target = pathnames[entry.route];
+    const sources = [
+      legacy,
+      entry.legacyKa,
+      entry.legacyLatin,
+      entry.route,
+      target.ka,
+      target.en,
+      target.tr,
+    ];
+    for (const from of sources) {
+      if (from !== target.ka) ka[from] = target.ka;
     }
-    for (const from of [path, kaPath]) {
-      if (from !== latin) prefixed[from] = latin;
+    for (const locale of ["en", "ru", "tr"] as const) {
+      for (const from of sources) {
+        if (from !== target[locale]) prefixed[locale][from] = target[locale];
+      }
     }
   }
 

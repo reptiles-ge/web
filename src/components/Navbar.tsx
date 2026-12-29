@@ -12,13 +12,14 @@ import {
   type NavGroup,
   type NavLink,
 } from "@/components/NavbarMenu";
-import { GUIDE_ARTICLE_PATHS } from "@/data/guideArticlePaths";
+import { GUIDE_ARTICLE_ROUTE_PATHS } from "@/data/guideArticleRoutes";
 import { usePathname } from "@/i18n/navigation";
 import { NAVBAR_SCROLL_OFFSET } from "@/lib/chromeStyles";
 import { GROUP_HUBS, type GroupHubId } from "@/lib/groupHubs";
+import { isGuidesIndexPath } from "@/lib/guidesIndex";
 import { quizHref } from "@/lib/quizzes";
 
-const GUIDE_ARTICLE_PATH_SET = new Set<string>(GUIDE_ARTICLE_PATHS);
+const GUIDE_ARTICLE_PATH_SET = new Set<string>(GUIDE_ARTICLE_ROUTE_PATHS);
 const MOBILE_MAX_WIDTH = 1023;
 const HEADER_HIDE_OFFSET = 160;
 const HEADER_HIDE_DELTA = 8;
@@ -47,6 +48,7 @@ export function Navbar({ images, stats }: NavbarData) {
 
   const links: NavLink[] = [
     { href: "/regions", label: t("regions") },
+    { href: "/guides", label: t("guides") },
     { href: "/quiz", label: t("quizzes") },
     { href: "/news", label: t("news") },
   ];
@@ -169,7 +171,7 @@ export function Navbar({ images, stats }: NavbarData) {
             label: t("venomousSnakes"),
           },
           {
-            href: "/snakes/gveli-ezoshi",
+            href: "/guides/gveli-ezoshi",
             icon: "yard",
             label: t("snakeYard"),
           },
@@ -205,6 +207,7 @@ export function Navbar({ images, stats }: NavbarData) {
         primaryLinks={[
           { count: stats.total, href: "/species", label: t("species") },
           { count: stats.regions, href: "/regions", label: t("regions") },
+          { href: "/guides", label: t("guides") },
           { href: "/quiz", label: t("quizzes") },
           { href: "/news", label: t("news") },
         ]}
@@ -218,6 +221,7 @@ function hasDarkHeroTop(pathname: string) {
   if (GUIDE_ARTICLE_PATH_SET.has(pathname)) return false;
   if (pathname === "/") return true;
   if (pathname === "/developers") return true;
+  if (isGuidesIndexPath(pathname)) return true;
   if (pathname === "/venomous-snakes") return true;
   if (
     pathname === "/snakes" ||
