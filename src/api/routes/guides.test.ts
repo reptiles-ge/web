@@ -11,15 +11,20 @@ describe("/v1/guides", () => {
     const articles = getGuideArticles();
     const listResponse = await app.request("/v1/guides?limit=1", {}, env);
     expect(listResponse.status).toBe(200);
-    const list = await listResponse.json();
+    const list = (await listResponse.json()) as {
+      data: Array<{ copy: { ka: unknown } }>;
+      total: number;
+    };
     expect(list.total).toBe(articles.length);
     expect(list.data).toHaveLength(1);
-    expect(list.data[0].copy.ka).not.toHaveProperty("sections");
+    expect(list.data[0]?.copy.ka).not.toHaveProperty("sections");
 
     for (const article of articles) {
       const response = await app.request(`/v1/guides/${article.id}`, {}, env);
       expect(response.status).toBe(200);
-      expect((await response.json()).data).toEqual(article);
+      expect(((await response.json()) as { data: unknown }).data).toEqual(
+        article,
+      );
     }
 
     expect((await app.request("/v1/guides?limit=0", {}, env)).status).toBe(400);

@@ -18,12 +18,12 @@ const articles = sqlite
   )
   .all()
   .map((row) => ({
-    ...JSON.parse(String(row.metadata)),
+    ...(JSON.parse(String(row.metadata)) as Omit<GuideArticle, "copy">),
     copy: {
-      en: JSON.parse(String(row.copy_en)),
-      ka: JSON.parse(String(row.copy_ka)),
-      ru: JSON.parse(String(row.copy_ru)),
-      tr: JSON.parse(String(row.copy_tr)),
+      en: JSON.parse(String(row.copy_en)) as GuideArticle["copy"]["en"],
+      ka: JSON.parse(String(row.copy_ka)) as GuideArticle["copy"]["ka"],
+      ru: JSON.parse(String(row.copy_ru)) as GuideArticle["copy"]["ru"],
+      tr: JSON.parse(String(row.copy_tr)) as GuideArticle["copy"]["tr"],
     },
     publishedAt: String(row.published_at),
     updatedAt: String(row.updated_at),

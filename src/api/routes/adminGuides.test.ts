@@ -65,7 +65,7 @@ describe("/v1/admin/guides", () => {
       { headers: session },
       env,
     );
-    expect((await found.json()).total).toBe(1);
+    expect(((await found.json()) as { total: number }).total).toBe(1);
     expect(
       (await app.request(`${admin}/${id}`, { headers: session }, env)).status,
     ).toBe(200);
@@ -80,7 +80,10 @@ describe("/v1/admin/guides", () => {
     };
     expect((await post(2, "published", edited)).status).toBe(200);
     const live = await app.request(publicDetail, {}, env);
-    expect((await live.json()).data.copy.ka.title).toBe("განახლებული გიდი");
+    expect(
+      ((await live.json()) as { data: { copy: { ka: { title: string } } } })
+        .data.copy.ka.title,
+    ).toBe("განახლებული გიდი");
     expect((await post(3, "draft", edited)).status).toBe(200);
     expect((await app.request(publicDetail, {}, env)).status).toBe(404);
     expect(siteFetch).toHaveBeenCalledTimes(3);
