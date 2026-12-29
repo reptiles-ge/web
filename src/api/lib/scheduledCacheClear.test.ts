@@ -99,7 +99,7 @@ describe("runDueCacheClear", () => {
     expect(siteFetch).toHaveBeenCalledOnce();
     const [request] = siteFetch.mock.calls[0]!;
     expect(JSON.parse(await request.clone().text())).toEqual({
-      tags: ["species", "authors", "news"],
+      tags: ["species", "authors", "guides", "news"],
     });
     expect(await readCacheGeneration(env.DB)).toBe(1);
     expect(await readPendingCacheClear(env.DB)).toBeNull();

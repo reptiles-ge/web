@@ -9,6 +9,8 @@ import { AuthorsPage } from "./AuthorsPage";
 import { CachePage } from "./CachePage";
 import { DraftDetailPage } from "./DraftDetailPage";
 import { DraftsPage } from "./DraftsPage";
+import { GuideDetailPage } from "./GuideDetailPage";
+import { GuidesPage } from "./GuidesPage";
 import { NewsDetailPage } from "./NewsDetailPage";
 import { NewsPage } from "./NewsPage";
 import { PageViewsPage } from "./PageViewsPage";
@@ -38,6 +40,7 @@ const HOME_SECTION: Section = {
 const SECTIONS: Section[] = [
   HOME_SECTION,
   { label: "Drafts", page: DraftsPage, path: "/drafts" },
+  { label: "Guides", page: GuidesPage, path: "/guides" },
   { label: "News", page: NewsPage, path: "/news" },
   { label: "Authors", page: AuthorsPage, path: "/authors" },
   { label: "Cache", page: CachePage, path: "/cache" },
@@ -57,6 +60,7 @@ const DETAILS: Array<{
   path: string;
 }> = [
   { page: SpeciesDetailPage, path: "/species" },
+  { page: GuideDetailPage, path: "/guides" },
   { page: NewsDetailPage, path: "/news" },
   { page: DraftDetailPage, path: "/drafts" },
   { page: AuthorDetailPage, path: "/authors" },
