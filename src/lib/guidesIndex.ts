@@ -105,19 +105,21 @@ export function guidesForView(
   guides: readonly GuideArticleSummary[],
   view: GuidesIndexView,
 ): GuideArticleSummary[] {
-  const byId = new Map(guides.map((guide) => [guide.id, guide]));
-  if (view !== "all") {
-    return GUIDE_AUDIENCE_GUIDE_IDS[view].flatMap((id) => {
-      const guide = byId.get(id);
-      return guide ? [guide] : [];
-    });
-  }
-  const ordered = GUIDES_INDEX_ORDER.flatMap((id) => {
+  const candidates =
+    view === "anglers"
+      ? guides.filter((guide) => guide.parentHub === "fish")
+      : guides;
+  const order =
+    view === "all" ? GUIDES_INDEX_ORDER : GUIDE_AUDIENCE_GUIDE_IDS[view];
+  const byId = new Map(candidates.map((guide) => [guide.id, guide]));
+  const ordered = order.flatMap((id) => {
     const guide = byId.get(id);
     return guide ? [guide] : [];
   });
-  const listed = new Set(GUIDES_INDEX_ORDER);
-  const added = guides
+  if (view !== "all" && view !== "anglers") return ordered;
+
+  const listed = new Set(order);
+  const added = candidates
     .filter((guide) => !listed.has(guide.id))
     .toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return [...ordered, ...added];
