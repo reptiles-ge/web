@@ -3,6 +3,8 @@ import { z } from "zod";
 import { GUIDE_ARTICLE_PATHS } from "@/data/guideArticlePaths";
 import { GROUP_HUBS } from "@/lib/groupHubs";
 
+import { pageQuery } from "./common";
+
 const text = z.string().min(1);
 const localized = <T extends z.ZodType>(value: T) =>
   z.strictObject({ en: value, ka: value, ru: value, tr: value });
@@ -121,12 +123,12 @@ const articleMetadata = z.strictObject({
 export const guideMetadataSchema = articleMetadata.describe(
   "Routing, images, search and sources for a guide.",
 );
-const guideArticleSchema = articleMetadata.extend({
+export const guideDocumentSchema = articleMetadata.extend({
   copy: localized(guideCopySchema),
 });
 
 export const guideInput = z.strictObject({
-  article: guideArticleSchema.superRefine((article, ctx) => {
+  article: guideDocumentSchema.superRefine((article, ctx) => {
     for (const [locale, copy] of Object.entries(article.copy)) {
       for (const [index, item] of copy.sections.entries()) {
         if (item.image && !Object.hasOwn(article.images ?? {}, item.image)) {
@@ -154,8 +156,16 @@ export const guideSummarySchema = articleMetadata
       .describe("Publication time, or null for a never-published guide."),
     updatedAt: z.string().describe("Last content update time."),
   });
-export const guideDetailSchema = guideArticleSchema.extend({
+export const guideDetailSchema = guideDocumentSchema.extend({
   publishedAt: z.string().describe("Publication time."),
   updatedAt: z.string().describe("Last content update time."),
 });
-export type GuideDocument = z.infer<typeof guideArticleSchema>;
+export type GuideDocument = z.infer<typeof guideDocumentSchema>;
+
+export const guideDraftParam = z.object({ id: z.uuid() });
+export const guideDraftQuery = pageQuery.extend({
+  state: z.enum(["approved", "pending", "rejected"]).default("pending"),
+});
+export const guideDraftDecision = z.strictObject({
+  decision: z.enum(["approved", "rejected"]),
+});

@@ -161,6 +161,7 @@ export function DraftsPage({
       <AdminListView<AdminDraft>
         actions={
           <>
+            <AdminLink path="/drafts/guides">Guide drafts</AdminLink>
             <Segmented<DraftStatus>
               onChange={(value) => {
                 setSelected([]);
