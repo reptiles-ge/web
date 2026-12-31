@@ -2072,6 +2072,8 @@
     "empty": "No guide matches your search",
     "showAll": "Show all guides",
     "emergencyCall": "Emergency help — call 112",
+    "dogEmergencyQuestion": "Is a dog attacking you or are you bleeding heavily from a bite?",
+    "dogEmergencyAction": "Call 112.",
     "emergencyQuestion": "Bitten by a snake, scorpion or spider?",
     "emergencyAction": "Call 112 right away.",
     "all": {

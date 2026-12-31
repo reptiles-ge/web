@@ -2072,6 +2072,8 @@
     "empty": "Böyle bir rehber bulunamadı",
     "showAll": "Tüm rehberleri göster",
     "emergencyCall": "Acil yardım — 112'yi arayın",
+    "dogEmergencyQuestion": "Köpek size saldırıyor mu veya ısırılan yerde şiddetli kanama var mı?",
+    "dogEmergencyAction": "112’yi arayın.",
     "emergencyQuestion": "Yılan, akrep veya örümcek mi soktu?",
     "emergencyAction": "Hemen 112'yi ara.",
     "all": {

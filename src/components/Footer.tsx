@@ -7,6 +7,7 @@ import type { AppLocale } from "@/i18n/routing";
 import type { FooterData } from "@/lib/footerData";
 
 import { BackToTop, FooterLanguageSwitch } from "@/components/FooterControls";
+import { FooterEmergency } from "@/components/FooterEmergency";
 import { LocalizedLink } from "@/components/LocalizedLink";
 import { Logo } from "@/components/Logo";
 import { FacebookGlyph, InstagramGlyph } from "@/components/SocialGlyphs";
@@ -14,7 +15,8 @@ import { releaseVersion } from "@/data/releaseVersion.generated";
 import { cn } from "@/lib/cn";
 import { guideArticleHref } from "@/lib/guideArticleHref";
 import { getPublishedGuides } from "@/lib/guideArticlesApi";
-import { STATUS_PAGE_URL } from "@/lib/site";
+import { GUARDIAN_DOG_GUIDE_ID } from "@/lib/guideEmergency";
+import { localePath, STATUS_PAGE_URL } from "@/lib/site";
 
 type FooterHref = ComponentProps<typeof LocalizedLink>["href"];
 
@@ -94,7 +96,22 @@ export async function Footer({
   stats,
   venomous,
 }: FooterProps) {
-  const t = await getTranslations({ locale, namespace: "footer" });
+  const [t, guidesIndex] = await Promise.all([
+    getTranslations({ locale, namespace: "footer" }),
+    getTranslations({ locale, namespace: "guidesIndex" }),
+  ]);
+  const dogGuidePath = localePath(locale, {
+    params: { slug: GUARDIAN_DOG_GUIDE_ID },
+    pathname: "/guides/[slug]",
+  });
+  const dogMessage = (
+    <span className="flex-1 text-[15px] text-white/86">
+      {guidesIndex("dogEmergencyQuestion")}{" "}
+      <strong className="font-semibold text-white">
+        {guidesIndex("dogEmergencyAction")}
+      </strong>
+    </span>
+  );
   const toLinks = (
     items: ReadonlyArray<{
       href: FooterHref;
@@ -163,14 +180,16 @@ export async function Footer({
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#b84336]">
                 <Phone aria-hidden="true" className="size-[18px]" />
               </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[15px] font-bold">
-                  {t("emergencyShort")}
+              <FooterEmergency dogGuidePath={dogGuidePath} message={dogMessage}>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] font-bold">
+                    {t("emergencyShort")}
+                  </span>
+                  <span className="mt-0.5 block text-[13px] leading-[1.45] text-white/72">
+                    {t("emergencyHint")}
+                  </span>
                 </span>
-                <span className="mt-0.5 block text-[13px] leading-[1.45] text-white/72">
-                  {t("emergencyHint")}
-                </span>
-              </span>
+              </FooterEmergency>
             </a>
           </div>
 
@@ -207,22 +226,24 @@ export async function Footer({
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#b84336]">
             <Phone aria-hidden="true" className="size-[17px]" strokeWidth={2} />
           </span>
-          <p className="flex-1 text-[15px] text-white/86">
-            {t("emergencyLead")}{" "}
-            <strong className="font-semibold text-white">
-              {t("emergencyCall")}
-            </strong>
-          </p>
-          {biteGuide ? (
-            <LocalizedLink
-              className="tap-target inline-flex h-10 shrink-0 items-center gap-1.5 px-3.5 text-[14px] font-medium text-white/86 transition-colors hover:text-white"
-              href={guideArticleHref(biteGuide)}
-              locale={locale}
-            >
-              {t("biteGuide")}
-              <ArrowUpRight aria-hidden="true" className="size-3.5" />
-            </LocalizedLink>
-          ) : null}
+          <FooterEmergency dogGuidePath={dogGuidePath} message={dogMessage}>
+            <p className="flex-1 text-[15px] text-white/86">
+              {t("emergencyLead")}{" "}
+              <strong className="font-semibold text-white">
+                {t("emergencyCall")}
+              </strong>
+            </p>
+            {biteGuide ? (
+              <LocalizedLink
+                className="tap-target inline-flex h-10 shrink-0 items-center gap-1.5 px-3.5 text-[14px] font-medium text-white/86 transition-colors hover:text-white"
+                href={guideArticleHref(biteGuide)}
+                locale={locale}
+              >
+                {t("biteGuide")}
+                <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              </LocalizedLink>
+            ) : null}
+          </FooterEmergency>
           <a
             className="tap-target inline-flex h-10 shrink-0 items-center rounded-full bg-[#b84336] px-[18px] text-[15px] font-bold text-white"
             href="tel:112"

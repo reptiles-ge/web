@@ -32,6 +32,7 @@ import { cn } from "@/lib/cn";
 import { formatContentDate } from "@/lib/formatDate";
 import { GROUP_HUBS } from "@/lib/groupHubs";
 import { guideArticleHref } from "@/lib/guideArticleHref";
+import { GUARDIAN_DOG_GUIDE_ID } from "@/lib/guideEmergency";
 import { guideRelatedSpecies } from "@/lib/guideRelatedSpecies";
 import { GUIDES_INDEX_PATHS } from "@/lib/guidesIndex";
 import { absoluteUrl, localePath } from "@/lib/site";
@@ -110,7 +111,11 @@ export async function GuideArticlePage({
 
             <div className="mx-auto max-w-[700px] xl:mx-0">
               <div className="space-y-2 xl:hidden">
-                <GuideEmergencyCard tr={tr} variant="inline" />
+                <GuideEmergencyCard
+                  dogGuide={article.id === GUARDIAN_DOG_GUIDE_ID}
+                  tr={tr}
+                  variant="inline"
+                />
                 {showToc ? (
                   <GuideArticleTocDisclosure
                     items={tocItems}
@@ -130,7 +135,11 @@ export async function GuideArticlePage({
             </div>
 
             <aside className="sticky top-[100px] hidden flex-col gap-3 xl:flex">
-              <GuideEmergencyCard tr={tr} variant="stacked" />
+              <GuideEmergencyCard
+                dogGuide={article.id === GUARDIAN_DOG_GUIDE_ID}
+                tr={tr}
+                variant="stacked"
+              />
               <GuideSpeciesCards
                 label={tr.t("speciesProfile")}
                 locale={locale}
@@ -511,9 +520,11 @@ function GuideAuthorRow({
 }
 
 function GuideEmergencyCard({
+  dogGuide,
   tr,
   variant,
 }: {
+  dogGuide: boolean;
   tr: GuideTranslations;
   variant: "inline" | "stacked";
 }) {
@@ -533,9 +544,13 @@ function GuideEmergencyCard({
             : "mb-3.5 text-[14.5px] leading-[1.55] text-(--nw-soft)"
         }
       >
-        {tr.tIndex("emergencyQuestion")}{" "}
+        {dogGuide
+          ? tr.tIndex("dogEmergencyQuestion")
+          : tr.tIndex("emergencyQuestion")}{" "}
         <b className="font-semibold text-(--nw-ink)">
-          {tr.tIndex("emergencyAction")}
+          {dogGuide
+            ? tr.tIndex("dogEmergencyAction")
+            : tr.tIndex("emergencyAction")}
         </b>
       </p>
       <a
