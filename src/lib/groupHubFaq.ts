@@ -24,7 +24,7 @@ const HUB_FAQ_LINKS: Partial<
     5: { house: "/lizards/xvliki-sakhlshi" },
   },
   mammals: {
-    5: { bear: "/mammals/datvi-shekhvedra", jackal: "/mammals/tura-ezoshi" },
+    5: { bear: "/guides/datvtan-shekhvedra", jackal: "/mammals/tura-ezoshi" },
   },
   scorpions: {
     5: { sting: "/guides/morielis-nakbeni" },

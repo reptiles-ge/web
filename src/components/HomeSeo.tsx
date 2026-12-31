@@ -21,7 +21,6 @@ const mainLinks = [
   { href: "/spiders/shxamiani-obobebi", key: "spiderVenomous" as const },
   { href: "/spiders/obobis-nakbeni", key: "spiderBite" as const },
   { href: "/mammals/tura-ezoshi", key: "jackalYard" as const },
-  { href: "/mammals/datvi-shekhvedra", key: "bearEncounter" as const },
 ] as const;
 const extraLinks = [
   { href: "/lizards/xvliki-sakhlshi", key: "lizardHouse" as const },

@@ -83,9 +83,6 @@ describe("bird and mammal indexes", () => {
     expect(CLUSTER_GUIDES["mammal-jackal-yard"].pathname).toBe(
       "/mammals/tura-ezoshi",
     );
-    expect(CLUSTER_GUIDES["mammal-bear"].pathname).toBe(
-      "/mammals/datvi-shekhvedra",
-    );
     expect(CLUSTER_GUIDES["spider-venomous"].pathname).toBe(
       "/spiders/shxamiani-obobebi",
     );

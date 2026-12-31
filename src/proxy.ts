@@ -88,8 +88,6 @@ const PERMANENT_REDIRECTS: Record<string, string> = {
   "/lizards/xvliki-saxlshi": "/xvlikebi/xvliki-sakhlshi",
   "/lizards/xvlikis-da-gvelxokeras-gansxvaveba":
     "/xvlikebi/xvlikis-da-gvelxokeras-gansxvaveba",
-  "/mammals/bear-encounter": "/dzuzumtsovrebi/datvi-shekhvedra",
-  "/mammals/datvi-shekhvedra": "/dzuzumtsovrebi/datvi-shekhvedra",
   "/mammals/ghamura-saxlshi": "/dzuzumtsovrebi/ghamura-sakhlshi",
   "/mammals/jackal-in-the-yard": "/dzuzumtsovrebi/tura-ezoshi",
   "/mammals/saxeoebebi": "/dzuzumtsovrebi/saxeoebebi",
@@ -162,7 +160,6 @@ const PREFIXED_PERMANENT_REDIRECTS: Record<string, string> = {
   "/avtorebi": "/contributors",
   "/birds/saxeoebebi": "/birds/species",
   "/dzuzumtsovrebi": "/mammals",
-  "/dzuzumtsovrebi/datvi-shekhvedra": "/mammals/bear-encounter",
   "/dzuzumtsovrebi/ghamura-saxlshi": "/mammals/bat-in-the-house",
   "/dzuzumtsovrebi/saxeoebebi": "/mammals/species",
   "/dzuzumtsovrebi/tura-ezoshi": "/mammals/jackal-in-the-yard",
@@ -193,7 +190,6 @@ const PREFIXED_PERMANENT_REDIRECTS: Record<string, string> = {
   "/lizards/xvliki-saxlshi": "/lizards/in-the-house",
   "/lizards/xvlikis-da-gvelxokeras-gansxvaveba":
     "/lizards/lizard-or-glass-lizard",
-  "/mammals/datvi-shekhvedra": "/mammals/bear-encounter",
   "/mammals/ghamura-saxlshi": "/mammals/bat-in-the-house",
   "/mammals/saxeoebebi": "/mammals/species",
   "/mammals/tura-ezoshi": "/mammals/jackal-in-the-yard",

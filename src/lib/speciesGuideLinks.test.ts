@@ -81,7 +81,7 @@ describe("species profile guide links", () => {
   it("leads with the practical guide written for that animal", () => {
     const pairs = [
       ["canis-aureus", "/mammals/tura-ezoshi"],
-      ["ursus-arctos", "/mammals/datvi-shekhvedra"],
+      ["ursus-arctos", "/guides/datvtan-shekhvedra"],
       ["blatta-orientalis", "/guides/taraknebi-sakhlshi"],
       ["cimex-lectularius", "/guides/baghlinjo-sakhlshi"],
       ["halyomorpha-halys", "/guides/farosana-sakhlshi"],
