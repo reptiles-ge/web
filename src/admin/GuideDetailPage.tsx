@@ -2,6 +2,7 @@ import {
   Alert,
   Button,
   Card,
+  Checkbox,
   Form,
   Input,
   InputNumber,
@@ -16,10 +17,20 @@ import { useRef, useState, useTransition } from "react";
 
 import { locales } from "@/i18n/locales";
 import { GROUP_HUBS } from "@/lib/groupHubs";
+import {
+  GUIDE_AUDIENCE_IDS,
+  type GuideAudienceId,
+  guideAudiences,
+} from "@/lib/guideAudiences";
 
 import { AdminLink } from "./AdminLink";
 import { AdminSaveError, SessionExpiredError } from "./adminResponse";
-import { fetchAdminGuide, type GuideDocument, saveAdminGuide } from "./guides";
+import {
+  audienceLabels,
+  fetchAdminGuide,
+  type GuideDocument,
+  saveAdminGuide,
+} from "./guides";
 import { navigate } from "./router";
 import { useAdminData } from "./useAdminList";
 
@@ -369,6 +380,40 @@ function GuideEditor({
                           }))}
                           value={draft.parentHub}
                         />
+                      </Form.Item>
+                      <Form.Item
+                        extra="Applies to all languages. Clear all to keep this guide off audience pages. It will still appear in All guides and its group."
+                        label="Audiences"
+                      >
+                        <Space wrap>
+                          <Checkbox.Group<GuideAudienceId>
+                            aria-label="Audiences"
+                            onChange={(audiences) =>
+                              setDraft({ ...draft, audiences })
+                            }
+                            options={GUIDE_AUDIENCE_IDS.map((value) => ({
+                              label: audienceLabels[value],
+                              value,
+                            }))}
+                            value={[...guideAudiences(draft)]}
+                          />
+                          {draft.audiences === undefined ? (
+                            <Typography.Text type="secondary">
+                              Automatic
+                            </Typography.Text>
+                          ) : (
+                            <Button
+                              onClick={() => {
+                                const { audiences: _audiences, ...rest } =
+                                  draft;
+                                setDraft(rest);
+                              }}
+                              size="small"
+                            >
+                              Restore defaults
+                            </Button>
+                          )}
+                        </Space>
                       </Form.Item>
                       <Form.Item label="Cover image URL">
                         <Input

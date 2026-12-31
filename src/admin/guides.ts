@@ -1,8 +1,15 @@
+import type { GuideAudienceId } from "@/lib/guideAudiences";
 import type { PageParams } from "@/lib/pagination";
 
 import { checkAdminResponse, checkAdminSave } from "./adminResponse";
 import { api } from "./apiClient";
 import { toQueryParams } from "./pagination";
+
+export const audienceLabels: Record<GuideAudienceId, string> = {
+  anglers: "Anglers",
+  hikers: "Hikers",
+  hunters: "Hunters",
+};
 
 export type GuideDocument = Awaited<
   ReturnType<typeof fetchAdminGuide>

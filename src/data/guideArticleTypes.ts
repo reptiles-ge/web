@@ -1,9 +1,11 @@
 import type { GuideArticlePath } from "@/data/guideArticlePaths";
 import type { AppLocale } from "@/i18n/routing";
 import type { GroupHubId } from "@/lib/groupHubs";
+import type { GuideAudienceId } from "@/lib/guideAudiences";
 import type { SearchIcon } from "@/lib/siteSearch";
 
 export type GuideArticle<ImageKey extends string = string> = {
+  audiences?: readonly GuideAudienceId[];
   copy: Record<AppLocale, GuideArticleCopy<ImageKey>>;
   hero: GuideArticleImage;
   heroPosition?: GuideArticleHeroPosition;
