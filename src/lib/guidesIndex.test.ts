@@ -53,21 +53,57 @@ describe("guides index", () => {
   });
 
   it("only lists existing guides for each audience, in the curated order", () => {
-    const known = new Set(guides.map((guide) => guide.id));
+    // The trail guide was published after the migration used by the fixture.
+    const catalog = [
+      ...guides,
+      {
+        ...(guides[0] as GuideArticleSummary),
+        id: "gvelis-nakbeni-mtashi",
+        parentHub: "snakes" as const,
+      },
+    ];
+    const known = new Set(catalog.map((guide) => guide.id));
     for (const audience of GUIDE_AUDIENCE_IDS) {
       for (const id of GUIDE_AUDIENCE_GUIDE_IDS[audience]) {
         expect(known.has(id), `${audience}: ${id}`).toBe(true);
       }
-      expect(guidesForView(guides, audience).map((guide) => guide.id)).toEqual(
+      expect(guidesForView(catalog, audience).map((guide) => guide.id)).toEqual(
         GUIDE_AUDIENCE_GUIDE_IDS[audience],
       );
     }
+    expect(guidesForView(catalog, "hikers")[0]?.id).toBe(
+      "gvelis-nakbeni-mtashi",
+    );
     expect(
       guidesForView(
         guides.filter((guide) => guide.id !== "tick-bite"),
         "hunters",
       ).map((guide) => guide.id),
     ).toEqual(["snake-bite", "gyurza-bite"]);
+  });
+
+  it("uses manual choices across groups, including an explicit empty list", () => {
+    const base = guides[0] as GuideArticleSummary;
+    const custom = {
+      ...base,
+      audiences: ["anglers", "hikers"],
+      id: "new-trail-guide",
+      parentHub: "snakes",
+    } as const;
+    const catalog = [
+      custom,
+      { ...base, audiences: [], id: "tick-bite" },
+      {
+        ...base,
+        audiences: [],
+        id: "fishing-rules",
+        parentHub: "fish" as const,
+      },
+    ];
+    expect(guidesForView(catalog, "hikers")).toEqual([custom]);
+    expect(guidesForView(catalog, "anglers")).toEqual([custom]);
+    expect(guidesForView(catalog, "hunters")).toEqual([]);
+    expect(guidesForView(catalog, "all")).toHaveLength(3);
   });
 
   it("has a localized pathname for every view", () => {
