@@ -76,17 +76,17 @@ export const pathnames = {
     ru: "/guides/clothes-moths",
     tr: "/rehberler/clothes-moths",
   },
-  "/guides/farosana-sakhlshi": {
-    en: "/guides/stink-bug-in-house",
-    ka: "/gidebi/farosana-sakhlshi",
-    ru: "/guides/stink-bug-in-house",
-    tr: "/rehberler/stink-bug-in-house",
-  },
   "/guides/datvtan-shekhvedra": {
     en: "/guides/datvtan-shekhvedra",
     ka: "/gidebi/datvtan-shekhvedra",
     ru: "/guides/datvtan-shekhvedra",
     tr: "/rehberler/datvtan-shekhvedra",
+  },
+  "/guides/farosana-sakhlshi": {
+    en: "/guides/stink-bug-in-house",
+    ka: "/gidebi/farosana-sakhlshi",
+    ru: "/guides/stink-bug-in-house",
+    tr: "/rehberler/stink-bug-in-house",
   },
   "/guides/ghamura-sakhlshi": {
     en: "/guides/bat-in-the-house",

@@ -578,6 +578,7 @@ export type HubClusterCard =
       href:
         | "/birds"
         | "/dangerous-animals"
+        | "/guides/datvtan-shekhvedra"
         | "/insects"
         | "/lizards"
         | "/mammals"
@@ -586,7 +587,6 @@ export type HubClusterCard =
         | "/spiders"
         | "/venomous-snakes"
         | ClusterGuidePath
-        | "/guides/datvtan-shekhvedra"
         | GuideArticleRoute;
       key:
         | "amphibianIndex"
