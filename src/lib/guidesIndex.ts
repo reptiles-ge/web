@@ -27,7 +27,13 @@ export const GUIDE_AUDIENCE_GUIDE_IDS: Record<
     "carp-fishing",
     "venomous-fish",
   ],
-  hikers: ["snake-bite", "tick-bite", "gyurza-bite", "scorpion-sting"],
+  hikers: [
+    "gvelis-nakbeni-mtashi",
+    "snake-bite",
+    "tick-bite",
+    "gyurza-bite",
+    "scorpion-sting",
+  ],
   hunters: ["tick-bite", "snake-bite", "gyurza-bite"],
 };
 
