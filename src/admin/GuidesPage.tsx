@@ -1,9 +1,11 @@
 import { Button, Space, Tag, Typography } from "antd";
 
+import { guideAudiences } from "@/lib/guideAudiences";
+
 import { AdminLink } from "./AdminLink";
 import { AdminListView } from "./AdminListView";
 import { ClearCacheButton } from "./ClearCacheButton";
-import { clearGuideCache, fetchAdminGuides } from "./guides";
+import { audienceLabels, clearGuideCache, fetchAdminGuides } from "./guides";
 import { followLink } from "./router";
 import { serverPaging, usePagedList } from "./usePagedList";
 
@@ -54,6 +56,14 @@ export function GuidesPage({
           title: "Guide",
         },
         { dataIndex: "parentHub", title: "Group" },
+        {
+          key: "audiences",
+          render: (_, guide) =>
+            guideAudiences(guide)
+              .map((id) => audienceLabels[id])
+              .join(", ") || "None",
+          title: "Audiences",
+        },
         {
           dataIndex: "status",
           render: (status) => (

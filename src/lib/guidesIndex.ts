@@ -1,8 +1,13 @@
 import type { GuideArticleSummary } from "@/lib/guideArticlesApi";
 
-export const GUIDE_AUDIENCE_IDS = ["hikers", "anglers", "hunters"] as const;
+import {
+  GUIDE_AUDIENCE_GUIDE_IDS,
+  GUIDE_AUDIENCE_IDS,
+  type GuideAudienceId,
+  guideAudiences,
+} from "@/lib/guideAudiences";
 
-export type GuideAudienceId = (typeof GUIDE_AUDIENCE_IDS)[number];
+export { GUIDE_AUDIENCE_GUIDE_IDS, GUIDE_AUDIENCE_IDS, type GuideAudienceId };
 export type GuidesIndexView = "all" | GuideAudienceId;
 
 export const GUIDES_INDEX_VIEWS: readonly GuidesIndexView[] = [
@@ -16,26 +21,6 @@ export const GUIDES_INDEX_PATHS = {
   hikers: "/guides/hikers",
   hunters: "/guides/hunters",
 } as const satisfies Record<GuidesIndexView, string>;
-
-export const GUIDE_AUDIENCE_GUIDE_IDS: Record<
-  GuideAudienceId,
-  readonly string[]
-> = {
-  anglers: [
-    "fishing-rules",
-    "fishing-calendar",
-    "carp-fishing",
-    "venomous-fish",
-  ],
-  hikers: [
-    "gvelis-nakbeni-mtashi",
-    "snake-bite",
-    "tick-bite",
-    "gyurza-bite",
-    "scorpion-sting",
-  ],
-  hunters: ["tick-bite", "snake-bite", "gyurza-bite"],
-};
 
 const GUIDES_INDEX_ORDER = [
   "snake-bite",
@@ -112,9 +97,9 @@ export function guidesForView(
   view: GuidesIndexView,
 ): GuideArticleSummary[] {
   const candidates =
-    view === "anglers"
-      ? guides.filter((guide) => guide.parentHub === "fish")
-      : guides;
+    view === "all"
+      ? guides
+      : guides.filter((guide) => guideAudiences(guide).includes(view));
   const order =
     view === "all" ? GUIDES_INDEX_ORDER : GUIDE_AUDIENCE_GUIDE_IDS[view];
   const byId = new Map(candidates.map((guide) => [guide.id, guide]));
@@ -122,7 +107,6 @@ export function guidesForView(
     const guide = byId.get(id);
     return guide ? [guide] : [];
   });
-  if (view !== "all" && view !== "anglers") return ordered;
 
   const listed = new Set(order);
   const added = candidates

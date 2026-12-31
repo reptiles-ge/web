@@ -82,6 +82,30 @@ describe("guides index", () => {
     ).toEqual(["snake-bite", "gyurza-bite"]);
   });
 
+  it("uses manual choices across groups, including an explicit empty list", () => {
+    const base = guides[0] as GuideArticleSummary;
+    const custom = {
+      ...base,
+      audiences: ["anglers", "hikers"],
+      id: "new-trail-guide",
+      parentHub: "snakes",
+    } as const;
+    const catalog = [
+      custom,
+      { ...base, audiences: [], id: "tick-bite" },
+      {
+        ...base,
+        audiences: [],
+        id: "fishing-rules",
+        parentHub: "fish" as const,
+      },
+    ];
+    expect(guidesForView(catalog, "hikers")).toEqual([custom]);
+    expect(guidesForView(catalog, "anglers")).toEqual([custom]);
+    expect(guidesForView(catalog, "hunters")).toEqual([]);
+    expect(guidesForView(catalog, "all")).toHaveLength(3);
+  });
+
   it("has a localized pathname for every view", () => {
     for (const view of GUIDES_INDEX_VIEWS) {
       expect(pathnames).toHaveProperty(GUIDES_INDEX_PATHS[view]);

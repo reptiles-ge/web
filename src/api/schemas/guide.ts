@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { GUIDE_ARTICLE_PATHS } from "@/data/guideArticlePaths";
 import { GROUP_HUBS } from "@/lib/groupHubs";
+import { GUIDE_AUDIENCE_IDS } from "@/lib/guideAudiences";
 
 import { pageQuery } from "./common";
 
@@ -76,6 +77,17 @@ const guideIdSchema = z
 export const guideParam = z.object({ id: guideIdSchema });
 
 const articleMetadata = z.strictObject({
+  audiences: z
+    .array(z.enum(GUIDE_AUDIENCE_IDS))
+    .max(GUIDE_AUDIENCE_IDS.length)
+    .refine(
+      (ids) => new Set(ids).size === ids.length,
+      "Duplicate guide audience",
+    )
+    .describe(
+      "Audience pages in every locale. Omit for defaults, use [] for none.",
+    )
+    .optional(),
   hero: image,
   heroPosition: z
     .string()

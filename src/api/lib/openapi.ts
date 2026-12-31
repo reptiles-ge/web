@@ -430,7 +430,7 @@ const OPERATIONS: Operation[] = [
   },
   {
     description:
-      "Published guides and their localized titles, without article body.",
+      "Published guides and their localized titles, without article body. Optional audiences override the default guide lists across all locales. An empty array excludes the guide from all audience pages.",
     errors: [400],
     header: localeHeader,
     method: "get",
