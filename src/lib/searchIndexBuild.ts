@@ -517,33 +517,6 @@ const CLUSTER_COPY: Record<ClusterGuideId, PageCopy> = {
       ka: "საქართველოს ხვლიკების სახეობები",
     },
   },
-  "mammal-bear": {
-    icon: "safety",
-    keywords: [
-      "დათვი",
-      "მურა დათვი",
-      "bear",
-      "შეხვედრა",
-      "encounter",
-      "медведь",
-      "ayı",
-      "112",
-    ],
-    rank: 5,
-    subtitle: {
-      en: "Brown bear only — stay back, call 112 if injured",
-      ka: "მხოლოდ მურა დათვი — არ მიუახლოვდე, დაზიანებისას 112",
-      ru: "Только бурый медведь — не подходите, при травме 112",
-      tr: "Yalnızca boz ayı — yaklaşmayın, yaralanırsanız 112",
-    },
-    suggested: true,
-    title: {
-      en: "If you meet a bear in Georgia",
-      ka: "რა ვქნა თუ დათვი შემხვდა",
-      ru: "Если встретил медведя в Грузии",
-      tr: "Gürcistan’da ayı ile karşılaşırsam",
-    },
-  },
   "mammal-index": {
     icon: "atlas",
     keywords: [

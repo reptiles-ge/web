@@ -17,7 +17,6 @@ import { LizardComparePage } from "@/components/LizardComparePage";
 import { LizardHousePage } from "@/components/LizardHousePage";
 import { LizardIdentifyPage } from "@/components/LizardIdentifyPage";
 import { LizardSpeciesIndexPage } from "@/components/LizardSpeciesIndexPage";
-import { MammalBearPage } from "@/components/MammalBearPage";
 import { MammalJackalYardPage } from "@/components/MammalJackalYardPage";
 import { SnakeIdentifyPage } from "@/components/SnakeIdentifyPage";
 import { SnakeLargestPage } from "@/components/SnakeLargestPage";
@@ -69,7 +68,6 @@ const CLUSTER_PAGES: Record<
   "lizard-house": LizardHousePage,
   "lizard-identify": LizardIdentifyPage,
   "lizard-index": LizardSpeciesIndexPage,
-  "mammal-bear": MammalBearPage,
   "mammal-jackal-yard": MammalJackalYardPage,
   "snake-identify": SnakeIdentifyPage,
   "snake-largest": SnakeLargestPage,

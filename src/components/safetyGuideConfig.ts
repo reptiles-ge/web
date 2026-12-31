@@ -26,7 +26,7 @@ type SafetyLinkHref = "/lizards" | "/risk-to-humans" | ClusterGuidePath;
 
 type SafetyLinkKey = "linkHub" | "linkIndex" | "linkRisk" | "linkVenomous";
 
-type SafetyNamespace = "mammalBear" | "spiderBite";
+type SafetyNamespace = "spiderBite";
 
 export const SPIDER_BITE_CONFIG: SafetyGuideConfig = {
   dangerCount: 4,
@@ -71,47 +71,4 @@ export const SPIDER_BITE_CONFIG: SafetyGuideConfig = {
   speciesIndexHref: "/spiders",
   summaryCount: 4,
   symptomCount: 6,
-};
-
-export const BEAR_ENCOUNTER_CONFIG: SafetyGuideConfig = {
-  dangerCount: 4,
-  doCount: 5,
-  dontCount: 5,
-  externalCount: 4,
-  externalHrefs: {
-    en: {
-      1: "https://112.gov.ge/?lang=en&page_id=1686",
-      2: "https://www.bearsinmind.org/en/projecten/human-carnivore-conflict-study-in-georgia/",
-      3: "https://doi.org/10.2192/09GR017.1",
-      4: "https://matsne.gov.ge/ka/document/view/2256983/0",
-    },
-    ka: {
-      1: "https://112.gov.ge/?page_id=599",
-      2: "https://www.bearsinmind.org/en/projecten/human-carnivore-conflict-study-in-georgia/",
-      3: "https://doi.org/10.2192/09GR017.1",
-      4: "https://matsne.gov.ge/ka/document/view/2256983/0",
-    },
-    ru: {
-      1: "https://112.gov.ge/?lang=en&page_id=1686",
-      2: "https://www.bearsinmind.org/en/projecten/human-carnivore-conflict-study-in-georgia/",
-      3: "https://doi.org/10.2192/09GR017.1",
-      4: "https://matsne.gov.ge/ka/document/view/2256983/0",
-    },
-    tr: {
-      1: "https://112.gov.ge/?lang=en&page_id=1686",
-      2: "https://www.bearsinmind.org/en/projecten/human-carnivore-conflict-study-in-georgia/",
-      3: "https://doi.org/10.2192/09GR017.1",
-      4: "https://matsne.gov.ge/ka/document/view/2256983/0",
-    },
-  },
-  extraLinks: [
-    { href: "/mammals", key: "linkHub" },
-    { href: "/mammals/saxeoebebi", key: "linkIndex" },
-  ],
-  namespace: "mammalBear",
-  showSymptoms: false,
-  showUnseen: false,
-  siteSourceCount: 2,
-  speciesIndexHref: "/mammals/saxeoebebi",
-  summaryCount: 4,
 };

@@ -76,6 +76,12 @@ export const pathnames = {
     ru: "/guides/clothes-moths",
     tr: "/rehberler/clothes-moths",
   },
+  "/guides/datvtan-shekhvedra": {
+    en: "/guides/datvtan-shekhvedra",
+    ka: "/gidebi/datvtan-shekhvedra",
+    ru: "/guides/datvtan-shekhvedra",
+    tr: "/rehberler/datvtan-shekhvedra",
+  },
   "/guides/farosana-sakhlshi": {
     en: "/guides/stink-bug-in-house",
     ka: "/gidebi/farosana-sakhlshi",
@@ -223,10 +229,6 @@ export const pathnames = {
   ),
   "/mammals": kaLatin("/dzuzumtsovrebi", "/mammals"),
   "/mammals/[slug]": kaLatin("/dzuzumtsovrebi/[slug]", "/mammals/[slug]"),
-  "/mammals/datvi-shekhvedra": kaLatin(
-    "/dzuzumtsovrebi/datvi-shekhvedra",
-    "/mammals/bear-encounter",
-  ),
   "/mammals/saxeoebebi": kaLatin(
     "/dzuzumtsovrebi/saxeoebebi",
     "/mammals/species",

@@ -17,7 +17,7 @@ import { optimizedEntry, optimizedImgSrc } from "@/data/optimizedImages";
 import { openGraphLocale } from "@/i18n/localeMeta";
 import { type AppLocale, routing } from "@/i18n/routing";
 import { GROUP_HUBS } from "@/lib/groupHubs";
-import { guideArticleHref } from "@/lib/guideArticleHref";
+import { guideArticleHref, managedGuideId } from "@/lib/guideArticleHref";
 import {
   getPublishedGuide,
   getPublishedGuideByPath,
@@ -60,8 +60,9 @@ export function createManagedGuideRoute() {
   return guideRoute(async ({ params }) => {
     const { slug } = await params;
     if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
-    const found = await getPublishedGuide(slug);
-    return found?.pathname === `/guides/${slug}` ? found : null;
+    const id = managedGuideId(slug);
+    const found = await getPublishedGuide(id);
+    return found?.pathname === `/guides/${id}` ? found : null;
   });
 }
 
