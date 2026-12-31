@@ -23,7 +23,7 @@ const VENOMOUS_LINKS = [
 
 const ENCOUNTER_LINKS = [
   { href: "/guides/krazanis-bude", key: "waspNest" },
-  { href: "/guides/datvi-shekhvedra", key: "bear" },
+  { href: "/guides/datvtan-shekhvedra", key: "bear" },
   { href: "/mammals/tura-ezoshi", key: "jackal" },
 ] as const;
 

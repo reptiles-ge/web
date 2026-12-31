@@ -391,10 +391,14 @@ describe("filtered atlas requests", () => {
 
 describe("bear encounter guide migration", () => {
   it.each([
-    ["/dzuzumtsovrebi/datvi-shekhvedra", "/gidebi/datvi-shekhvedra"],
-    ["/en/mammals/bear-encounter", "/en/guides/datvi-shekhvedra"],
-    ["/ru/mammals/bear-encounter", "/ru/guides/datvi-shekhvedra"],
-    ["/tr/mammals/bear-encounter", "/tr/rehberler/datvi-shekhvedra"],
+    ["/gidebi/datvi-shekhvedra", "/gidebi/datvtan-shekhvedra"],
+    ["/en/guides/datvi-shekhvedra", "/en/guides/datvtan-shekhvedra"],
+    ["/ru/guides/datvi-shekhvedra", "/ru/guides/datvtan-shekhvedra"],
+    ["/tr/rehberler/datvi-shekhvedra", "/tr/rehberler/datvtan-shekhvedra"],
+    ["/dzuzumtsovrebi/datvi-shekhvedra", "/gidebi/datvtan-shekhvedra"],
+    ["/en/mammals/bear-encounter", "/en/guides/datvtan-shekhvedra"],
+    ["/ru/mammals/bear-encounter", "/ru/guides/datvtan-shekhvedra"],
+    ["/tr/mammals/bear-encounter", "/tr/rehberler/datvtan-shekhvedra"],
   ])("redirects %s to the local guide in one hop", (from, to) => {
     expect(location(from + "?ref=trail")).toEqual({
       location: "https://reptiles.ge" + to + "?ref=trail",

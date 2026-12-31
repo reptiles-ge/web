@@ -82,11 +82,11 @@ export const pathnames = {
     ru: "/guides/stink-bug-in-house",
     tr: "/rehberler/stink-bug-in-house",
   },
-  "/guides/datvi-shekhvedra": {
-    en: "/guides/datvi-shekhvedra",
-    ka: "/gidebi/datvi-shekhvedra",
-    ru: "/guides/datvi-shekhvedra",
-    tr: "/rehberler/datvi-shekhvedra",
+  "/guides/datvtan-shekhvedra": {
+    en: "/guides/datvtan-shekhvedra",
+    ka: "/gidebi/datvtan-shekhvedra",
+    ru: "/guides/datvtan-shekhvedra",
+    tr: "/rehberler/datvtan-shekhvedra",
   },
   "/guides/ghamura-sakhlshi": {
     en: "/guides/bat-in-the-house",

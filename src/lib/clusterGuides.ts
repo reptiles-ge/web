@@ -586,7 +586,7 @@ export type HubClusterCard =
         | "/spiders"
         | "/venomous-snakes"
         | ClusterGuidePath
-        | "/guides/datvi-shekhvedra"
+        | "/guides/datvtan-shekhvedra"
         | GuideArticleRoute;
       key:
         | "amphibianIndex"
@@ -747,7 +747,7 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
     { href: "/guides/ghamura-sakhlshi", key: "batInHouse", kind: "page" },
     { href: "/guides/tagvi-sakhlshi", key: "mouseInHouse", kind: "page" },
     { href: "/mammals/tura-ezoshi", key: "jackalYard", kind: "page" },
-    { href: "/guides/datvi-shekhvedra", key: "bearEncounter", kind: "page" },
+    { href: "/guides/datvtan-shekhvedra", key: "bearEncounter", kind: "page" },
     {
       href: "/guides/zgharbi-zamtarshi",
       key: "hedgehogInWinter",
@@ -1127,7 +1127,7 @@ export function getSpeciesGuideLinks(
     }
     if (id === "ursus-arctos") {
       links.push({
-        href: "/guides/datvi-shekhvedra",
+        href: "/guides/datvtan-shekhvedra",
         key: "bearEncounter",
         kind: "page",
       });

@@ -51,7 +51,7 @@ const STATIC_PATHNAMES: ReadonlyMap<string, PathnameKey> = (() => {
       map.set(form, entry.route);
     }
   }
-  map.set("/mammals/datvi-shekhvedra", "/guides/datvi-shekhvedra");
+  map.set("/mammals/datvi-shekhvedra", "/guides/datvtan-shekhvedra");
   return map;
 })();
 
