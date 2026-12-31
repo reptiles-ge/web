@@ -21,18 +21,25 @@ export const GUIDE_AUDIENCE_GUIDE_IDS: Record<
   hunters: ["tick-bite", "snake-bite", "gyurza-bite"],
 };
 
-// Missing metadata keeps the historical defaults. An explicit [] opts out.
-export function guideAudiences(guide: {
+type Guide = {
   audiences?: readonly GuideAudienceId[];
   id: string;
   parentHub: string;
-}): readonly GuideAudienceId[] {
-  return (
-    guide.audiences ??
-    GUIDE_AUDIENCE_IDS.filter((audience) =>
-      audience === "anglers"
-        ? guide.parentHub === "fish"
-        : GUIDE_AUDIENCE_GUIDE_IDS[audience].includes(guide.id),
-    )
-  );
+};
+
+const defaultIds = {
+  hikers: new Set(GUIDE_AUDIENCE_GUIDE_IDS.hikers),
+  hunters: new Set(GUIDE_AUDIENCE_GUIDE_IDS.hunters),
+};
+
+export function guideAudiences(guide: Guide) {
+  return GUIDE_AUDIENCE_IDS.filter((id) => hasGuideAudience(guide, id));
+}
+
+// Missing metadata keeps the historical defaults. An explicit [] opts out.
+export function hasGuideAudience(guide: Guide, audience: GuideAudienceId) {
+  if (guide.audiences) return guide.audiences.includes(audience);
+  return audience === "anglers"
+    ? guide.parentHub === "fish"
+    : defaultIds[audience].has(guide.id);
 }

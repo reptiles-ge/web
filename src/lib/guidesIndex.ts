@@ -4,7 +4,7 @@ import {
   GUIDE_AUDIENCE_GUIDE_IDS,
   GUIDE_AUDIENCE_IDS,
   type GuideAudienceId,
-  guideAudiences,
+  hasGuideAudience,
 } from "@/lib/guideAudiences";
 
 export { GUIDE_AUDIENCE_GUIDE_IDS, GUIDE_AUDIENCE_IDS, type GuideAudienceId };
@@ -99,7 +99,7 @@ export function guidesForView(
   const candidates =
     view === "all"
       ? guides
-      : guides.filter((guide) => guideAudiences(guide).includes(view));
+      : guides.filter((guide) => hasGuideAudience(guide, view));
   const order =
     view === "all" ? GUIDES_INDEX_ORDER : GUIDE_AUDIENCE_GUIDE_IDS[view];
   const byId = new Map(candidates.map((guide) => [guide.id, guide]));
