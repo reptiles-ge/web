@@ -59,7 +59,7 @@ const beforeGuideLinks = [
 
 const afterGuideLinks = [
   {
-    href: "/mammals/datvi-shekhvedra" as const,
+    href: "/guides/datvi-shekhvedra" as const,
     labelKey: "bearEncounter" as const,
   },
   {

@@ -136,7 +136,6 @@ export type ClusterGuideId =
   | "lizard-house"
   | "lizard-identify"
   | "lizard-index"
-  | "mammal-bear"
   | "mammal-index"
   | "mammal-jackal-yard"
   | "snake-identify"
@@ -167,7 +166,6 @@ export type ClusterGuidePath =
   | "/lizards/xvliki-sakhlshi"
   | "/lizards/xvlikis-da-gvelxokeras-gansxvaveba"
   | "/mammals"
-  | "/mammals/datvi-shekhvedra"
   | "/mammals/saxeoebebi"
   | "/mammals/tura-ezoshi"
   | "/scorpions"
@@ -196,7 +194,6 @@ type ClusterMessageKey =
   | "lizardHouse"
   | "lizardIdentify"
   | "lizardIndex"
-  | "mammalBear"
   | "mammalIndex"
   | "mammalJackalYard"
   | "snakeIdentify"
@@ -415,17 +412,6 @@ export const CLUSTER_GUIDES: Record<ClusterGuideId, ClusterGuideConfig> = {
     primaryCta: "hash",
     schema: "collection",
   },
-  "mammal-bear": {
-    faqCount: 6,
-    heroSpeciesId: "ursus-arctos",
-    id: "mammal-bear",
-    matches: (species) => species.id === "ursus-arctos",
-    messageKey: "mammalBear",
-    parentHub: "mammals",
-    pathname: "/mammals/datvi-shekhvedra",
-    primaryCta: "tel",
-    schema: "article",
-  },
   "mammal-index": {
     faqCount: 4,
     heroSpeciesId: "vulpes-vulpes",
@@ -600,6 +586,7 @@ export type HubClusterCard =
         | "/spiders"
         | "/venomous-snakes"
         | ClusterGuidePath
+        | "/guides/datvi-shekhvedra"
         | GuideArticleRoute;
       key:
         | "amphibianIndex"
@@ -760,7 +747,7 @@ export const HUB_CLUSTER_CARDS: Record<GroupHubId, HubClusterCard[]> = {
     { href: "/guides/ghamura-sakhlshi", key: "batInHouse", kind: "page" },
     { href: "/guides/tagvi-sakhlshi", key: "mouseInHouse", kind: "page" },
     { href: "/mammals/tura-ezoshi", key: "jackalYard", kind: "page" },
-    { href: "/mammals/datvi-shekhvedra", key: "bearEncounter", kind: "page" },
+    { href: "/guides/datvi-shekhvedra", key: "bearEncounter", kind: "page" },
     {
       href: "/guides/zgharbi-zamtarshi",
       key: "hedgehogInWinter",
@@ -1140,7 +1127,7 @@ export function getSpeciesGuideLinks(
     }
     if (id === "ursus-arctos") {
       links.push({
-        href: "/mammals/datvi-shekhvedra",
+        href: "/guides/datvi-shekhvedra",
         key: "bearEncounter",
         kind: "page",
       });

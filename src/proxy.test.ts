@@ -388,3 +388,18 @@ describe("filtered atlas requests", () => {
     }
   });
 });
+
+describe("bear encounter guide migration", () => {
+  it.each([
+    ["/dzuzumtsovrebi/datvi-shekhvedra", "/gidebi/datvi-shekhvedra"],
+    ["/en/mammals/bear-encounter", "/en/guides/datvi-shekhvedra"],
+    ["/ru/mammals/bear-encounter", "/ru/guides/datvi-shekhvedra"],
+    ["/tr/mammals/bear-encounter", "/tr/rehberler/datvi-shekhvedra"],
+  ])("redirects %s to the local guide in one hop", (from, to) => {
+    expect(location(from + "?ref=trail")).toEqual({
+      location: "https://reptiles.ge" + to + "?ref=trail",
+      status: 301,
+    });
+    expect(location(to).status).not.toBe(301);
+  });
+});

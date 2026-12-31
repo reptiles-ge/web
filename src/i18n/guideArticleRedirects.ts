@@ -32,5 +32,16 @@ export function guideArticleRedirects() {
     }
   }
 
+  const bear = pathnames["/guides/datvi-shekhvedra"];
+  for (const from of [
+    "/mammals/datvi-shekhvedra",
+    "/dzuzumtsovrebi/datvi-shekhvedra",
+    "/mammals/bear-encounter",
+  ]) {
+    ka[from] = bear.ka;
+    for (const locale of ["en", "ru", "tr"] as const) {
+      prefixed[locale][from] = bear[locale];
+    }
+  }
   return { ka, prefixed };
 }
