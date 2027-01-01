@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
-import sitemap from "./sitemap";
+import sitemap from "@/lib/sitemapEntries";
 
 vi.mock("@/i18n/navigation", async () => {
   const { fakeGetPathname } = await import("../../tests/fixtures/manyNews");
