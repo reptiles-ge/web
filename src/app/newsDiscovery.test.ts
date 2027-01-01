@@ -3,6 +3,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 import { createAdminNews, publishAdminNews } from "@/lib/adminNewsApi";
 import { llmsFileResponse } from "@/lib/llmsResponse";
+import sitemap from "@/lib/sitemapEntries";
 
 import en from "../../messages/en.json";
 import ka from "../../messages/ka.json";
@@ -20,7 +21,6 @@ import { GET as getSearchIndex } from "./api/search/[locale]/route";
 import { GET as getFeed } from "./feed.xml/route";
 import { GET as getLlmsFull } from "./llms-full.txt/route";
 import { GET as getLlmsIndex } from "./llms.txt/route";
-import sitemap from "./sitemap";
 
 const messages = { en, ka, ru, tr };
 const slug = "d1-only-news";
