@@ -247,7 +247,9 @@ describe("sitemap", () => {
 });
 
 it("serves every page once across the indexed XML routes with all its metadata", async () => {
-  const { GET } = await import("./sitemap.xml/route");
+  const { dynamic, GET, revalidate } = await import("./sitemap.xml/route");
+  expect(dynamic).toBe("force-static");
+  expect(revalidate).toBe(3600);
   const index = await (await GET()).text();
   expect(index).toContain("<sitemapindex ");
   const paths = Array.from(
@@ -256,10 +258,12 @@ it("serves every page once across the indexed XML routes with all its metadata",
   );
   const actual: string[] = [];
   for (const path of paths) {
-    const { GET: child } = (await import(`./${path.slice(1)}/route.ts`)) as {
-      GET: () => Promise<Response>;
-    };
-    const response = await child();
+    const child = (await import(
+      `./${path.slice(1)}/route.ts`
+    )) as typeof import("./sitemap.xml/route");
+    expect(child.dynamic, path).toBe("force-static");
+    expect(child.revalidate, path).toBe(3600);
+    const response = await child.GET();
     expect(response.status, path).toBe(200);
     expect(response.headers.get("Content-Type")).toContain("application/xml");
     expect(response.headers.get("Cache-Control")).toContain("s-maxage=3600");
