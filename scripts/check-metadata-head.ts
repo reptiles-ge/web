@@ -1,3 +1,4 @@
+import { sitemapPageUrls } from "./sitemapUrls";
 import { setTimeout } from "node:timers/promises";
 import { parseArgs } from "node:util";
 
@@ -49,14 +50,9 @@ type Check = {
 };
 
 async function sitemapUrls(): Promise<string[]> {
-  const response = await fetch(`${ORIGIN}/sitemap.xml`);
-  if (!response.ok) throw new Error(`sitemap responded ${response.status}`);
-  const xml = await response.text();
   const urls = new Set<string>();
-  for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    const [, loc] = match;
-    if (!loc) continue;
-    const url = new URL(loc.trim().replaceAll("&amp;", "&"));
+  for (const loc of await sitemapPageUrls(`${ORIGIN}/sitemap.xml`)) {
+    const url = new URL(loc);
     urls.add(`${ORIGIN}${url.pathname}${url.search}`);
   }
   return [...urls];

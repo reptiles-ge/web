@@ -1,3 +1,4 @@
+import { sitemapPageUrls } from "./sitemapUrls";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -2037,11 +2038,8 @@ function inspectionFamilies(
 }
 
 async function urlInspectionSample() {
-  const response = await fetch(absoluteFromPath("/sitemap.xml"));
-  if (!response.ok) throw new Error(`sitemap.xml returned ${response.status}`);
-  const xml = await response.text();
-  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) =>
-    normalizeUrl(match[1] ?? ""),
+  const urls = (await sitemapPageUrls(absoluteFromPath("/sitemap.xml"))).map(
+    (url) => normalizeUrl(url),
   );
   const families = inspectionFamilies(
     (await getSpeciesCatalog(routing.defaultLocale)).map((item) => item.id),

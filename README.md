@@ -92,7 +92,7 @@ pnpm start:vinext
 │   │   ├── [locale]/          Routes. Folder names are internal English pathnames.
 │   │   ├── admin/             Local-only editor (*.local.tsx, never in a production build)
 │   │   ├── api/               Rating API and local-only admin APIs
-│   │   └── sitemap.ts, robots.txt, llms.txt, manifest.ts
+│   │   └── sitemap.xml, sitemap-*.xml, robots.txt, llms.txt, manifest.ts
 │   ├── components/            Page components and UI
 │   ├── content/
 │   │   ├── guides/{id}.ts     Long-form guide articles, all locales in one file

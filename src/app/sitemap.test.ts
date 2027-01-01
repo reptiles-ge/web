@@ -31,6 +31,7 @@ import {
   quizPageUrl,
   speciesPageUrl,
 } from "@/lib/site";
+import sitemap from "@/lib/sitemapEntries";
 import { regionHref } from "@/lib/speciesRoutes";
 import {
   authorModifiedDate,
@@ -44,7 +45,6 @@ import {
   contributorsFixture,
   fixtureUpdatedAt,
 } from "../../tests/fixtures/speciesCatalog";
-import sitemap from "./sitemap";
 
 const PLACEHOLDER_DAY = "2026-09-16";
 const PLACEHOLDER_PAGES = [
@@ -245,3 +245,42 @@ describe("sitemap", () => {
     expect(languages).toHaveProperty("x-default");
   });
 });
+
+it("serves every page once across the indexed XML routes with all its metadata", async () => {
+  const { GET } = await import("./sitemap.xml/route");
+  const index = await (await GET()).text();
+  expect(index).toContain("<sitemapindex ");
+  const paths = Array.from(
+    index.matchAll(/<loc>([^<]+)<\/loc>/g),
+    (match) => new URL(match[1]!).pathname,
+  );
+  const actual: string[] = [];
+  for (const path of paths) {
+    const { GET: child } = (await import(`./${path.slice(1)}/route.ts`)) as {
+      GET: () => Promise<Response>;
+    };
+    const response = await child();
+    expect(response.status, path).toBe(200);
+    expect(response.headers.get("Content-Type")).toContain("application/xml");
+    expect(response.headers.get("Cache-Control")).toContain("s-maxage=3600");
+    const xml = await response.text();
+    expect(xml).toContain("<urlset ");
+    for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+      const url = block!.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? "";
+      actual.push(url);
+      const entry = entries.find((e) => e.url === url);
+      expect(entry, url).toBeDefined();
+      for (const [lang, href] of Object.entries(
+        entry?.alternates?.languages ?? {},
+      ))
+        expect(block).toContain(`hreflang="${lang}" href="${href}"`);
+      for (const image of entry?.images ?? [])
+        expect(block).toContain(`<image:loc>${image}</image:loc>`);
+      if (entry?.lastModified)
+        expect(block).toContain(
+          `<lastmod>${String(entry.lastModified)}</lastmod>`,
+        );
+    }
+  }
+  expect(actual.sort()).toEqual([...urls].sort());
+}, 30000);
